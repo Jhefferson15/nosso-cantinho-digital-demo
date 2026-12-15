@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#F6F1E9" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#14120F" media="(prefers-color-scheme: dark)">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; frame-src 'none'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; media-src 'self'; connect-src 'self'">
+    <meta name="referrer" content="no-referrer">
+    <meta name="description" content="Vitrine estática de apresentação do Nosso Cantinho Digital (Versão Demo): SPA/PWA em Vanilla JavaScript sem frameworks, identidade Caderno de Ateliê, 135 testes nativos, zero CDNs externas e dados 100% fictícios.">
+    <link rel="icon" type="image/svg+xml" href="../../assets/icons/icon.svg">
+    <link rel="stylesheet" href="../../src/css/base/tokens.css">
+    <link rel="stylesheet" href="./styles.css">
+    <title>Vitrine — Nosso Cantinho Digital (Versão Demo)</title>
+</head>
+<body class="showcase-body">
+    <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
+
+    <div class="showcase-status-bar" role="region" aria-label="Aviso de escopo e dados fictícios">
+        <div class="container status-bar-inner">
+            <p class="status-bar-text">
+                <strong>Vitrine estática de portfólio:</strong> apresenta proposta, arquitetura e capturas reais do redesign. Não executa o app.
+            </p>
+            <span class="status-pill">
+                <span class="status-pill-dot" aria-hidden="true"></span>
+                <span>Dados 100% fictícios | Pré-publicação local</span>
+            </span>
+        </div>
+    </div>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="#topo" class="brand" aria-label="Início da vitrine Nosso Cantinho Digital">
+                <svg class="brand-mark" viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v17H4.5A2.5 2.5 0 0 0 2 22z"/>
+                    <path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v17h7.5A2.5 2.5 0 0 1 22 22z"/>
+                    <circle cx="20.5" cy="4.5" r="2.75" class="brand-dot" stroke="none"/>
+                </svg>
+                <div class="brand-text">
+                    <span class="brand-name">Cantinho</span>
+                    <span class="brand-subtitle">Nosso · Digital — Vitrine</span>
+                </div>
+            </a>
+
+            <nav class="site-nav" aria-label="Navegação da vitrine">
+                <div class="nav-primary-links">
+                    <a href="#proposta" class="nav-link is-active" data-nav-target="proposta" aria-current="location">Proposta</a>
+                    <a href="#funcionalidades" class="nav-link" data-nav-target="funcionalidades">Funcionalidades</a>
+                    <a href="#capturas" class="nav-link" data-nav-target="capturas">Capturas</a>
+                    <a href="#arquitetura" class="nav-link nav-link--desktop-only" data-nav-target="arquitetura">Arquitetura</a>
+                    <a href="#publicacao" class="nav-link" data-nav-target="publicacao">Execução</a>
+                </div>
+                <div class="nav-more-wrapper">
+                    <button type="button" id="showcase-more-btn" class="nav-more-btn" aria-expanded="false" aria-controls="showcase-more-menu">
+                        <span>Mais</span>
+                        <svg class="icon icon--16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                            <polyline points="6 9 12 15 18 9"/>
+                        </svg>
+                    </button>
+                    <div id="showcase-more-menu" class="nav-more-menu" role="region" aria-label="Mais seções da vitrine" hidden>
+                        <a href="#arquitetura" class="nav-menu-link nav-menu-link--tablet-only" data-nav-target="arquitetura">Arquitetura</a>
+                        <a href="#stack" class="nav-menu-link" data-nav-target="stack">Stack</a>
+                        <a href="#qualidade" class="nav-menu-link" data-nav-target="qualidade">Qualidade</a>
+                        <a href="#roadmap" class="nav-menu-link" data-nav-target="roadmap">Roadmap</a>
+                    </div>
+                </div>
+            </nav>
+
+            <button type="button" id="showcase-menu-btn" class="nav-drawer-trigger" aria-expanded="false" aria-controls="showcase-nav-drawer" aria-label="Abrir menu de seções da vitrine">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <line x1="4" y1="7" x2="20" y2="7"/>
+                    <line x1="4" y1="12" x2="20" y2="12"/>
+                    <line x1="4" y1="17" x2="20" y2="17"/>
+                </svg>
+                <span>Seções</span>
+            </button>
+        </div>
+    </header>
+
+    <div id="showcase-nav-drawer" class="nav-drawer-overlay" role="dialog" aria-modal="true" aria-labelledby="showcase-drawer-title" aria-hidden="true" hidden>
+        <div class="nav-drawer-scrim" data-drawer-close="true"></div>
+        <nav class="nav-drawer-panel" aria-label="Menu completo de seções da vitrine">
+            <div class="nav-drawer-header">
+                <div>
+                    <p class="eyebrow">Navegação</p>
+                    <h2 id="showcase-drawer-title" class="nav-drawer-title">Seções da vitrine</h2>
+                </div>
+                <button type="button" id="showcase-drawer-close" class="nav-drawer-close" aria-label="Fechar menu de seções">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="nav-drawer-groups">
+                <div class="nav-drawer-group">
+                    <p class="nav-drawer-group-title" id="drawer-group-overview">Visão geral e capturas</p>
+                    <ul class="nav-drawer-list" aria-labelledby="drawer-group-overview">
+                        <li><a href="#proposta" class="nav-drawer-link is-active" data-nav-target="proposta" aria-current="location">Proposta</a></li>
+                        <li><a href="#funcionalidades" class="nav-drawer-link" data-nav-target="funcionalidades">Funcionalidades</a></li>
+                        <li><a href="#capturas" class="nav-drawer-link" data-nav-target="capturas">Capturas</a></li>
+                    </ul>
+                </div>
+                <div class="nav-drawer-group">
+                    <p class="nav-drawer-group-title" id="drawer-group-eng">Engenharia e entrega</p>
+                    <ul class="nav-drawer-list" aria-labelledby="drawer-group-eng">
+                        <li><a href="#arquitetura" class="nav-drawer-link" data-nav-target="arquitetura">Arquitetura</a></li>
+                        <li><a href="#stack" class="nav-drawer-link" data-nav-target="stack">Stack</a></li>
+                        <li><a href="#qualidade" class="nav-drawer-link" data-nav-target="qualidade">Qualidade</a></li>
+                        <li><a href="#publicacao" class="nav-drawer-link" data-nav-target="publicacao">Execução</a></li>
+                        <li><a href="#roadmap" class="nav-drawer-link" data-nav-target="roadmap">Roadmap</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="nav-drawer-note">Vitrine estática · Dados 100% fictícios · Pré-publicação local</p>
+        </nav>
+    </div>
+
+    <main id="conteudo-principal" tabindex="-1">
+        <!-- HERO / PROPOSTA DE VALOR -->
+        <section id="proposta" class="hero-section">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <p class="hero-mobile-scope-pill">
+                        <span class="status-pill-dot" aria-hidden="true"></span>
+                        <span>Vitrine estática · Dados 100% fictícios</span>
+                    </p>
+                    <p class="eyebrow">Portfólio Técnico · Caderno de Ateliê · Offline-First</p>
+                    <h1 id="topo">Organização pessoal, memórias e metas em Vanilla JS sem frameworks</h1>
+                    <p class="hero-lead">
+                        O <strong>Nosso Cantinho Digital (Versão Demo)</strong> demonstra como estruturar uma Single Page Application (SPA) e Progressive Web App (PWA) multi-módulo em JavaScript ES Modules nativo, HTML5 semântico e CSS modular com tokens claro/escuro, sem etapa de build e sem dependências externas.
+                    </p>
+                    <p class="hero-scope-note">
+                        Esta página em <code>docs/showcase/</code> atua exclusivamente como <strong>vitrine estática</strong> para futura exibição no GitHub Pages: apresenta proposta, decisões de UI/UX, arquitetura e capturas reais do redesign, mantendo a aplicação executável separada.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="#capturas" class="btn btn-primary">Explorar capturas do redesign</a>
+                        <a href="#publicacao" class="btn btn-secondary">Como rodar localmente e testar</a>
+                    </div>
+
+                    <ul class="hero-chips" aria-label="Características principais">
+                        <li class="ui-chip">Vanilla JS (ES Modules)</li>
+                        <li class="ui-chip">Zero CDNs externas</li>
+                        <li class="ui-chip">PWA offline-first (SW v16)</li>
+                        <li class="ui-chip">Modo claro e escuro</li>
+                        <li class="ui-chip">Dados locais fictícios</li>
+                    </ul>
+
+                    <ul class="hero-highlights" aria-label="Indicadores verificados no repositório">
+                        <li>
+                            <span class="highlight-value tabular-nums">135 Testes (24 suítes)</span>
+                            <span class="highlight-label">Suíte nativa com node:test e cobertura LCOV</span>
+                        </li>
+                        <li>
+                            <span class="highlight-value tabular-nums">98,13% Núcleo Crítico</span>
+                            <span class="highlight-label">Cobertura de linhas verificada via scripts/coverage.js</span>
+                        </li>
+                        <li>
+                            <span class="highlight-value tabular-nums">59 Módulos JS · 28 CSS</span>
+                            <span class="highlight-label">Arquitetura em camadas sem bundler ou node_modules</span>
+                        </li>
+                        <li>
+                            <span class="highlight-value">100% Local</span>
+                            <span class="highlight-label">Fontes SIL OFL, ícones pen-24, doodles e SVG locais</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <aside class="hero-visual" aria-label="Prévia real da tela inicial redesenhada">
+                    <div class="hero-frame">
+                        <div class="hero-frame-bar">
+                            <span class="frame-brand-badge">
+                                <img src="../../assets/icons/icon.svg" alt="Ícone de caderno aberto com ponto terracota do Nosso Cantinho Digital" width="20" height="20">
+                                <span>Redesign Caderno de Ateliê</span>
+                            </span>
+                            <span class="frame-url">App desktop</span>
+                        </div>
+                        <div class="hero-frame-body">
+                            <div class="hero-mini-header">
+                                <img src="../../assets/icons/icon-192x192.png" alt="Ícone PWA 192 por 192 pixels do Nosso Cantinho Digital" class="mini-app-icon" width="48" height="48">
+                                <div>
+                                    <p class="mini-kicker">Aplicação Demonstrada</p>
+                                    <h2>8 rotas principais e 6 sub-módulos Bujo</h2>
+                                </div>
+                            </div>
+
+                            <figure class="hero-shot-figure">
+                                <button
+                                    type="button"
+                                    class="asset-zoom-btn"
+                                    data-zoom-src="./assets/desktop-home.png"
+                                    data-zoom-title="Tela Inicial — Desktop (1440px)"
+                                    data-zoom-desc="Captura real em 1440x900: sidebar fixa de 248px com marca e status discreto no rodapé, fundo papel pontilhado (#F6F1E9), saudação direta e painéis operacionais de Hoje, Hábitos, Planos e Momentos."
+                                >
+                                    <img src="./assets/desktop-home.png" alt="Captura real da tela inicial do Nosso Cantinho Digital em 1440 por 900 pixels mostrando barra lateral esquerda com marca Cantinho, saudação direta e painéis de Hoje, Hábitos de hoje, Planos e Momentos recentes." width="1440" height="900">
+                                    <span class="zoom-hint">Ampliar captura real (1440px)</span>
+                                </button>
+                                <figcaption>
+                                    Captura real da rota <code>#/</code> em desktop (<code>1440x900</code>), com tokens em <code>src/css/base/tokens.css</code> e métricas lidas do store local.
+                                </figcaption>
+                            </figure>
+
+                            <div class="hero-mini-stats">
+                                <div class="mini-stat">
+                                    <span class="mini-stat-label">Paleta aplicada</span>
+                                    <strong class="mini-stat-value">Papel #F6F1E9 · #1E5B57 · #B04526</strong>
+                                </div>
+                                <div class="mini-stat">
+                                    <span class="mini-stat-label">Persistência demo</span>
+                                    <strong class="mini-stat-value">localStorage local com reset</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- AVISO DE DADOS FICTICIOS -->
+        <section id="aviso-ficticio" class="section section-band" aria-labelledby="titulo-aviso-ficticio">
+            <div class="container">
+                <div class="notice-card">
+                    <div class="notice-badge">Transparência e Privacidade</div>
+                    <h2 id="titulo-aviso-ficticio">Aviso sobre Dados 100% Fictícios e Ausência de Dados Pessoais</h2>
+                    <p>
+                        Todo o conteúdo exibido nesta vitrine, nas capturas reais da interface e na versão de demonstração do <strong>Nosso Cantinho Digital</strong> foi criado exclusivamente para avaliação técnica e portfólio.
+                    </p>
+                    <div class="notice-grid">
+                        <div class="notice-item">
+                            <h3>Conteúdo Sintético</h3>
+                            <p>Lançamentos financeiros (como <code>Salário Demo</code>), metas, hábitos, registros diários, coleções, imagens WebP e faixas WAV (<code>acorde-manha.wav</code> e <code>brisa-tarde.wav</code>) são integralmente fictícios.</p>
+                        </div>
+                        <div class="notice-item">
+                            <h3>Zero Coleta e Zero PII</h3>
+                            <p>Não há banco de dados remoto, telemetria, formulário real de cadastro, senha fixa ou informação pessoal identificável em nenhum arquivo do repositório.</p>
+                        </div>
+                        <div class="notice-item">
+                            <h3>Escopo da Vitrine Estática</h3>
+                            <p>Esta vitrine não executa a SPA, não grava no <code>localStorage</code> e não cria sessão de uso; o botão global <strong>Restaurar dados demo</strong> reside exclusivamente na aplicação executada à parte.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FUNCIONALIDADES COM PROVA VISUAL -->
+        <section id="funcionalidades" class="section" aria-labelledby="titulo-funcionalidades">
+            <div class="container">
+                <header class="section-header">
+                    <p class="section-kicker">Escopo Funcional e Redesign</p>
+                    <h2 id="titulo-funcionalidades">Funcionalidades da Aplicação Redesenhada</h2>
+                    <p class="section-description">
+                        Todas as telas seguem a identidade visual "Caderno de ateliê": marca na sidebar e entrada, um único <code>&lt;h1&gt;</code> por rota com sublinhado à caneta, papel granulado com sombras tintadas e criação isolada em diálogos e bottom sheets.
+                    </p>
+                </header>
+
+                <div class="cards-grid cards-grid-3">
+                    <article class="feature-card">
+                        <div class="feature-tag">Rota #/</div>
+                        <h3>Início: Painel de Hoje</h3>
+                        <p>Painel operacional direto (saudação + data + ação rápida), substituindo hero de marketing por dados interativos do dia.</p>
+                        <ul class="feature-list">
+                            <li>Card interativo <strong>Hoje</strong> com registros reais e marcação imediata em <code>appState</code>.</li>
+                            <li>Lista de <strong>Hábitos de hoje</strong>, até 3 planos pendentes com barras e 3 miniaturas recentes de Momentos.</li>
+                            <li>Layout <code>7fr / 5fr</code> no desktop (<code>1440px</code>), 1 coluna no tablet (<code>768px</code>) e FAB único no mobile (<code>360px</code>).</li>
+                        </ul>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-tag">Rota #/journal</div>
+                        <h3>Bullet Journal (6 sub-módulos)</h3>
+                        <p>Abas roláveis sem setas, fade nas bordas e persistência de aba na sessão (<code>sessionStorage</code>) em padrão WAI-ARIA.</p>
+                        <ul class="feature-list">
+                            <li><strong>Resumo, Registros e Futuro:</strong> criação rápida unificada via <code>quick-add.js</code>, Humor do mês e Gratidão de hoje editados em diálogos/sheets separados (com Desfazer) e superfície única no Futuro.</li>
+                            <li><strong>Coleções e Finanças:</strong> mestre-detalhe (1ª seleção automática no desktop) e card único de saldo + receitas/despesas.</li>
+                            <li><strong>Hábitos e Finanças com gráficos locais:</strong> matriz 31 dias / faixa semanal mobile e gráficos SVG dobrados com tabela <code>&lt;details&gt;</code>.</li>
+                        </ul>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-tag">Rota #/momentos</div>
+                        <h3>Momentos (Grade + Visualizador)</h3>
+                        <p>Grade direta 4/3/2 colunas sem cartões tipo swipe nem ações artificiais, integrada ao visualizador compartilhado do shell.</p>
+                        <ul class="feature-list">
+                            <li>Miniaturas 1:1 com legenda limpa logo abaixo da foto em <code>--surface</code>.</li>
+                            <li>Visualizador escuro (<code>#media-viewer</code>) com atalhos de teclado, gesto touch, foco gerenciado e controles 48x48.</li>
+                            <li>Modal direto de upload raster local (<code>PNG</code>, <code>JPEG</code>, <code>GIF</code>, <code>WebP</code>, <code>AVIF</code>) sem conectores desabilitados.</li>
+                        </ul>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-tag">Rota #/galeria</div>
+                        <h3>Galeria Editorial e Visualizador</h3>
+                        <p>Grade em proporção 4:3 (3 colunas no desktop, 2 no tablet e 2 no mobile) com legendas visíveis.</p>
+                        <ul class="feature-list">
+                            <li>4 fotografias editoriais locais em WebP servidas sem requisições externas.</li>
+                            <li>Aciona o mesmo visualizador compartilhado (<code>role="dialog"</code>) com trap de foco, <code>Escape</code>, setas e retorno de foco.</li>
+                        </ul>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-tag">Rota #/planos</div>
+                        <h3>Planos, Metas e Subtarefas</h3>
+                        <p>Resumo compacto em uma linha no topo, concluídos agrupados ao fim e menu único <code>⋯</code> por item.</p>
+                        <ul class="feature-list">
+                            <li>Sincronização automática do plano pai ao concluir todas as etapas no modal de subtarefas, com toast <code>Desfazer</code>.</li>
+                            <li>Exportação e importação JSON protegida por <code>parseJsonSafe()</code> (limite 256 KB, profundidade 8).</li>
+                            <li>Ações em popover no desktop/tablet, bottom sheet no mobile e menu da página na top app bar no mobile.</li>
+                        </ul>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-tag">Rotas #/audios, #/integrations e #/login</div>
+                        <h3>Áudios, Integrações e Entrada</h3>
+                        <p>Listas enxutas em superfície única e fluxo de acesso direto sem duplicidade.</p>
+                        <ul class="feature-list">
+                            <li><strong>Áudios:</strong> lista única de linhas de 72px para <code>acorde-manha.wav</code> e <code>brisa-tarde.wav</code>, exibindo seekbar apenas na faixa ativa.</li>
+                            <li><strong>Integrações:</strong> lista limpa de configurações (<code>#/integrations</code> e <code>#/integracoes</code>) com status textual <code>Em breve</code>.</li>
+                            <li><strong>Entrada <code>#/login</code>:</strong> layout split 50/50 no desktop com campo opcional e botão único primário <strong>Entrar</strong>.</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- CAPTURAS REAIS DO REDESIGN -->
+        <section id="capturas" class="section section-band" aria-labelledby="titulo-capturas">
+            <div class="container">
+                <header class="section-header">
+                    <p class="section-kicker">Prova Visual Real do Redesign</p>
+                    <h2 id="titulo-capturas">Capturas Reais (1440px, 768px e 360px) e Assets Locais</h2>
+                    <p class="section-description">
+                        Capturas reais geradas a partir da interface redesenhada atual e otimizadas em <code>docs/showcase/assets/</code>, acompanhadas das imagens editoriais em WebP locais do repositório. Filtre por módulo ou clique em qualquer imagem para ampliar no lightbox.
+                    </p>
+                </header>
+
+                <div class="capture-filters" role="group" aria-label="Filtrar capturas por módulo">
+                    <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">Todas as capturas</button>
+                    <button type="button" class="filter-btn" data-filter="responsivo" aria-pressed="false">Início e Responsivo</button>
+                    <button type="button" class="filter-btn" data-filter="bujo" aria-pressed="false">Bullet Journal</button>
+                    <button type="button" class="filter-btn" data-filter="momentos" aria-pressed="false">Momentos</button>
+                    <button type="button" class="filter-btn" data-filter="galeria" aria-pressed="false">Galeria</button>
+                    <button type="button" class="filter-btn" data-filter="planos" aria-pressed="false">Planos e Áudios</button>
+                </div>
+                <p id="filter-status" class="sr-only" aria-live="polite">Exibindo todos os 5 blocos de capturas visuais.</p>
+
+                <div class="captures-stack">
+                    <!-- BLOCO 1: INICIO E RESPONSIVO (1440 / 768 / 360) -->
+                    <article class="capture-card" data-category="responsivo">
+                        <div class="capture-header">
+                            <div>
+                                <span class="capture-route">Rota #/ · Breakpoints 1440px, 768px e 360px</span>
+                                <h3>1. Sistema Responsivo — Sidebar, Trilho Lateral e Navegação Mobile</h3>
+                            </div>
+                            <span class="capture-badge">3 layouts dedicados</span>
+                        </div>
+
+                        <div class="shots-grid shots-grid--3">
+                            <figure class="shot-card">
+                                <button
+                                    type="button"
+                                    class="asset-zoom-btn"
+                                    data-zoom-src="./assets/desktop-home.png"
+                                    data-zoom-title="Início em Desktop (1440x900)"
+                                    data-zoom-desc="Sidebar fixa de 248px com marca Cantinho, grupo Memórias, rodapé com status discreto e painel operacional 7fr/5fr com Hoje, Hábitos de hoje, Planos e Momentos recentes."
+                                >
+                                    <img src="./assets/desktop-home.png" alt="Tela inicial em desktop 1440 por 900 com sidebar fixa de 248 pixels, saudação direta, painel Hoje interativo, Hábitos de hoje, Planos e Momentos recentes." width="1440" height="900">
+                                    <span class="zoom-hint">Ampliar captura desktop</span>
+                                </button>
+                                <figcaption>
+                                    <strong>Desktop (1440px)</strong>
+                                    <span>Sidebar fixa de 248px, marca na navegação e grid 7fr/5fr focado no dia atual.</span>
+                                </figcaption>
+                            </figure>
+
+                            <figure class="shot-card">
+                                <button
+                                    type="button"
+                                    class="asset-zoom-btn"
+                                    data-zoom-src="./assets/tablet-home.png"
+                                    data-zoom-title="Início em Tablet (768x1024)"
+                                    data-zoom-desc="Trilho lateral de 88px na ordem unificada, acionador de status no rodapé e painéis do dia em coluna única."
+                                >
+                                    <img src="./assets/tablet-home.png" alt="Tela inicial em tablet 768 por 1024 com trilho lateral de 88 pixels e painéis de Hoje, Hábitos de hoje e Planos em coluna única." width="768" height="1024">
+                                    <span class="zoom-hint">Ampliar captura tablet</span>
+                                </button>
+                                <figcaption>
+                                    <strong>Tablet (768px)</strong>
+                                    <span>Trilho lateral de 88px com rótulos visíveis e popover dedicado para status e demonstração.</span>
+                                </figcaption>
+                            </figure>
+
+                            <figure class="shot-card shot-card--mobile">
+                                <button
+                                    type="button"
+                                    class="asset-zoom-btn"
+                                    data-zoom-src="./assets/mobile-home.png"
+                                    data-zoom-title="Início em Mobile (360x740)"
+                                    data-zoom-desc="Barra superior de 56px com marca Cantinho, saudação direta em uma linha, card Hoje na primeira dobra, FAB único e barra inferior fixa de 5 posições com Mais."
+                                >
+                                    <img src="./assets/mobile-home.png" alt="Tela inicial em mobile 360 por 740 com barra superior compacta Cantinho, saudação direta, cartão Hoje interativo, botão flutuante mais e barra inferior fixa." width="360" height="740">
+                                    <span class="zoom-hint">Ampliar captura mobile</span>
+                                </button>
+                                <figcaption>
+                                    <strong>Mobile (360px)</strong>
+                                    <span>Top app bar enxuta, alvos >= 48px, FAB único e barra inferior de 5 itens com sheet Mais.</span>
+                                </figcaption>
+                            </figure>
+                        </div>
+
+                        <div class="capture-description">
+                            <h4>Decisão visual aplicada</h4>
+                            <p>
+                                Antigas pílulas de status no topo e blocos de marketing foram removidos do shell e do Início. O painel inicial entrega ações reais do dia sobre papel quente pontilhado (<code>--bg: #F6F1E9</code>) com exatamente um <code>&lt;h1&gt;</code> por rota e status discreto sob demanda.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- BLOCO 2: BULLET JOURNAL -->
+                    <article class="capture-card" data-category="bujo">
+                        <div class="capture-header">
+                            <div>
+                                <span class="capture-route">Rota #/journal · 6 abas WAI-ARIA</span>
+                                <h3>2. Bullet Journal — Resumo, Hábitos e Finanças com SVG Local</h3>
+                            </div>
+                            <span class="capture-badge">Zero CDN · Gráficos dobrados</span>
+                        </div>
+
+                        <div class="shots-grid shots-grid--3">
+                            <figure class="shot-card">
+                                <button
+                                    type="button"
+                                    class="asset-zoom-btn"
+                                    data-zoom-src="./assets/desktop-diario-capa.png"
+                                    data-zoom-title="Diário — Resumo (1440x900)"
+                                    data-zoom-desc="Aba Resumo do Diário com 6 abas sticky sem setas, botão primário único na barra de título e colunas 7fr/5fr reunindo Hoje, Hábitos do mês e Finanças do mês."
+                                >
+                                    <img src="./assets/desktop-diario-capa.png" alt="Aba Resumo do Diário em desktop exibindo 6 abas, cartão Hoje interativo, Hábitos do mês e Finanças do mês." width="1440" height="900">
+                                    <span class="zoom-hint">Ampliar Resumo</span>
+                                </button>
+                                <figcaption>
+                                    <strong>Resumo (Capa do Mês)</strong>
+                                    <span>Capa pontilhada com trilha de dias, nota adesiva e grid 7fr/5fr reunindo Hoje, Finanças e Hábitos.</span>
+                                </figcaption>
+                            </figure>
+
+                            <figure class="shot-card">
+                                <button
+                                    type="button"
+                                    class="asset-zoom-btn"
+                                    data-zoom-src="./assets/desktop-diario-habitos.png"
+                                    data-zoom-title="Diário — Matriz de Hábitos e Taxa de Conclusão (1440x900)"
+                                    data-zoom-desc="Matriz mensal de 31 dias no desktop com gráfico integrado de taxa de conclusão e tabela expansível logo abaixo."
+                                >
+                                    <img src="./assets/desktop-diario-habitos.png" alt="Aba Hábitos do Bullet Journal mostrando matriz de 31 dias e card de Taxa de conclusão abaixo." width="1440" height="900">
+                                    <span class="zoom-hint">Ampliar Hábitos</span>
+                                </button>
+                                <figcaption>
+                                    <strong>Hábitos (Matriz + Conclusão)</strong>
+                                    <span>Matriz 31 dias acompanhada de taxa de conclusão; no mobile, cartões semanais compactos com expansão inline.</span>
+                                </figcaption>
+                            </figure>
+
+                            <figure class="shot-card">
+                                <button
+                                    type="button"
+                                    class="asset-zoom-btn"
+                                    data-zoom-src="./assets/desktop-diario-financas.png"
+                                    data-zoom-title="Diário — Finanças e Gráfico SVG Local (1440x900)"
+                                    data-zoom-desc="Resumo financeiro unificado no topo, lista de transações à esquerda e gráfico SVG agrupado dos últimos 6 meses à direita com opção Ver como tabela."
+                                >
+                                    <img src="./assets/desktop-diario-financas.png" alt="Aba Finanças do Diário exibindo card de saldo único, transações do mês à esquerda e gráfico de barras SVG dos últimos 6 meses à direita." width="1440" height="900">
+                                    <span class="zoom-hint">Ampliar Finanças</span>
+                                </button>
+                                <figcaption>
+                                    <strong>Finanças e SVG Local</strong>
+                                    <span>Gráfico dos últimos 6 meses integrado ao lado da lista em <code>graph.js</code> com <code>&lt;details&gt;</code> "Ver como tabela".</span>
+                                </figcaption>
+                            </figure>
+                        </div>
+
+                        <div class="capture-description">
+                            <h4>Descrição visual e técnica</h4>
+                            <p>
+                                Todas as antigas dependências de gráficos externos foram removidas e os gráficos passaram a integrar diretamente Hábitos e Finanças em 6 abas contínuas sem setas. Em 360px, Registros adota faixa semanal retrátil e Hábitos mantém 4 cartões semanais compactos.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- BLOCO 3: MOMENTOS -->
+                    <article class="capture-card" data-category="momentos">
+                        <div class="capture-header">
+                            <div>
+                                <span class="capture-route">Rota #/momentos · Grade 4/3/2 + Visualizador</span>
+                                <h3>3. Momentos — Grade Direta e Visualizador Compartilhado</h3>
+                            </div>
+                            <span class="capture-badge">Captura real + 4 WebP locais</span>
+                        </div>
+
+                        <div class="shots-grid">
+                            <figure class="shot-card">
+                                <button
+                                    type="button"
+                                    class="asset-zoom-btn"
+                                    data-zoom-src="./assets/desktop-momentos.png"
+                                    data-zoom-title="Momentos — Grade em Desktop (1440x900)"
+                                    data-zoom-desc="Tela Momentos com cabeçalho h1, subtítulo de contagem real, botão Novo momento no topo e grade de 4 miniaturas quadradas com legenda em superfície clara."
+                                >
+                                    <img src="./assets/desktop-momentos.png" alt="Tela Momentos em desktop mostrando título Momentos, botão Novo momento e quatro cartões fotográficos quadrados em quatro colunas." width="1440" height="900">
+                                    <span class="zoom-hint">Ampliar captura de Momentos</span>
+                                </button>
+                                <figcaption>
+                                    <strong>Tela Momentos (1440px)</strong>
+                                    <span>Grade direta sem swipe artificial; clique abre o visualizador compartilhado em tela cheia.</span>
+                                </figcaption>
+                            </figure>
+                        </div>
+
+                        <h4 class="assets-subsection-title">Imagens editoriais locais do seed inicial (<code>assets/img/momentos/</code>)</h4>
+                        <div class="assets-showcase-grid" aria-label="Imagens locais do módulo Momentos">
+                            <figure class="asset-card">
+                                <button type="button" class="asset-zoom-btn" data-zoom-src="../../assets/img/momentos/momento-1.webp" data-zoom-title="Pausa tranquila para o café da manhã (momento-1.webp)" data-zoom-desc="Cena matinal em luz natural com cortina de linho claro, caneca artesanal fumegante em pires terracota sobre mesa de madeira e caderno verde-azulado fechado.">
+                                    <img src="../../assets/img/momentos/momento-1.webp" alt="Fotografia editorial de caneca de café da manhã sobre mesa de madeira ao lado de janela com luz natural e caderno verde-azulado" width="1152" height="864">
+                                    <span class="zoom-hint">Ampliar imagem</span>
+                                </button>
+                                <figcaption>
+                                    <strong>Pausa tranquila para o café da manhã</strong>
+                                    <span><code>momento-1.webp</code> · 3 curtidas demo · 1 comentário</span>
+                                </figcaption>
+                            </figure>
+
+                            <figure class="asset-card">
+                                <button type="button" class="asset-zoom-btn" data-zoom-src="../../assets/img/momentos/momento-2.webp" data-zoom-title="Caminhada matinal pela trilha do parque (momento-2.webp)" data-zoom-desc="Trilha sinuosa de terra clara atravessando gramado verde sob copas de árvores frondosas iluminadas pelo sol da manhã.">
+                                    <img src="../../assets/img/momentos/momento-2.webp" alt="Fotografia editorial de trilha sinuosa em parque arborizado com luz natural filtrada pelas folhas" width="1024" height="768">
+                                    <span class="zoom-hint">Ampliar imagem</span>
+                                </button>
+                                <figcaption>
+                                    <strong>Caminhada matinal pela trilha do parque</strong>
+                                    <span><code>momento-2.webp</code> · Grade 1:1 · Seed inicial</span>
+                                </figcaption>
+                            </figure>
+
+                            <figure class="asset-card">
+                                <button type="button" class="asset-zoom-btn" data-zoom-src="../../assets/img/momentos/momento-3.webp" data-zoom-title="Pôr do sol colorido no fim da tarde (momento-3.webp)" data-zoom-desc="Entardecer na orla com nuvens em tons dourados e terracota suave sobre mar verde-azulado calmo e areia molhada.">
+                                    <img src="../../assets/img/momentos/momento-3.webp" alt="Fotografia editorial de pôr do sol no mar com nuvens douradas, ondas calmas e areia na praia" width="1152" height="864">
+                                    <span class="zoom-hint">Ampliar imagem</span>
+                                </button>
+                                <figcaption>
+                                    <strong>Pôr do sol colorido no fim da tarde</strong>
+                                    <span><code>momento-3.webp</code> · Visualizador compartilhado</span>
+                                </figcaption>
+                            </figure>
+
+                            <figure class="asset-card">
+                                <button type="button" class="asset-zoom-btn" data-zoom-src="../../assets/img/momentos/momento-4.webp" data-zoom-title="Sessão de planejamento semanal no caderno (momento-4.webp)" data-zoom-desc="Mesa de madeira iluminada por janela lateral com caderno verde-azulado aberto em páginas pontilhadas limpas, caneta-tinteiro de latão, caneca e vaso terracota.">
+                                    <img src="../../assets/img/momentos/momento-4.webp" alt="Fotografia editorial de caderno aberto sobre mesa de madeira com caneta de latão, caneca e planta em vaso terracota" width="1152" height="864">
+                                    <span class="zoom-hint">Ampliar imagem</span>
+                                </button>
+                                <figcaption>
+                                    <strong>Sessão de planejamento semanal no caderno</strong>
+                                    <span><code>momento-4.webp</code> · 2 curtidas demo · Seed inicial</span>
+                                </figcaption>
+                            </figure>
+                        </div>
+
+                        <div class="capture-description">
+                            <h4>Segurança no upload local</h4>
+                            <p>
+                                Ao acionar <strong>Novo momento</strong>, o diálogo abre direto no formulário aceitando apenas imagens raster locais validadas (<code>PNG</code>, <code>JPEG</code>, <code>GIF</code>, <code>WebP</code>, <code>AVIF</code> até 1,5 MB) e bloqueando uploads SVG externos contra XSS.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- BLOCO 4: GALERIA -->
+                    <article class="capture-card" data-category="galeria">
+                        <div class="capture-header">
+                            <div>
+                                <span class="capture-route">Rota #/galeria · Grade 3/2/2 colunas</span>
+                                <h3>4. Galeria — Grade Responsiva com Legendas e Visualizador</h3>
+                            </div>
+                            <span class="capture-badge">Captura real + 4 WebP locais</span>
+                        </div>
+
+                        <div class="shots-grid">
+                            <figure class="shot-card">
+                                <button
+                                    type="button"
+                                    class="asset-zoom-btn"
+                                    data-zoom-src="./assets/desktop-galeria.png"
+                                    data-zoom-title="Galeria — Grade Responsiva em Desktop (1440x900)"
+                                    data-zoom-desc="Grade de 3 colunas em proporção 4:3 com bordas suaves de 1px, legendas descritivas abaixo de cada item e abertura no visualizador compartilhado (#media-viewer)."
+                                >
+                                    <img src="./assets/desktop-galeria.png" alt="Tela Galeria em desktop exibindo quatro fotografias em grade de três colunas com legendas descritivas abaixo de cada imagem." width="1440" height="900">
+                                    <span class="zoom-hint">Ampliar captura da Galeria</span>
+                                </button>
+                                <figcaption>
+                                    <strong>Tela Galeria (1440px)</strong>
+                                    <span>Três colunas no desktop e duas no tablet/mobile, integrada ao mesmo visualizador de Momentos.</span>
+                                </figcaption>
+                            </figure>
+                        </div>
+
+                        <h4 class="assets-subsection-title">Imagens editoriais da Galeria (<code>assets/img/galeria/</code>)</h4>
+                        <div class="assets-showcase-grid" aria-label="Imagens locais do módulo Galeria">
+                            <figure class="asset-card asset-card-square">
+                                <button type="button" class="asset-zoom-btn" data-zoom-src="../../assets/img/galeria/galeria-1.webp" data-zoom-title="Trilha na serra (galeria-1.webp)" data-zoom-desc="Trilha de terra clara serpenteando por encostas verdes rumo a picos montanhosos com neve residual sob céu azul limpo.">
+                                    <img src="../../assets/img/galeria/galeria-1.webp" alt="Fotografia editorial de trilha verde entre montanhas com picos nevados sob céu azul" width="1152" height="864">
+                                    <span class="zoom-hint">Ampliar imagem</span>
+                                </button>
+                                <figcaption>
+                                    <strong>Trilha na serra</strong>
+                                    <span><code>assets/img/galeria/galeria-1.webp</code></span>
+                                </figcaption>
+                            </figure>
+
+                            <figure class="asset-card asset-card-square">
+                                <button type="button" class="asset-zoom-btn" data-zoom-src="../../assets/img/galeria/galeria-2.webp" data-zoom-title="Arquitetura ao entardecer (galeria-2.webp)" data-zoom-desc="Fachadas urbanas clássicas em pedra clara e telhados escuros com janelas iluminadas em âmbar sob céu crepuscular e lua crescente.">
+                                    <img src="../../assets/img/galeria/galeria-2.webp" alt="Fotografia editorial de fachadas urbanas clássicas ao entardecer com janelas iluminadas e lua crescente" width="1152" height="864">
+                                    <span class="zoom-hint">Ampliar imagem</span>
+                                </button>
+                                <figcaption>
+                                    <strong>Arquitetura ao entardecer</strong>
+                                    <span><code>assets/img/galeria/galeria-2.webp</code></span>
+                                </figcaption>
+                            </figure>
+
+                            <figure class="asset-card asset-card-square">
+                                <button type="button" class="asset-zoom-btn" data-zoom-src="../../assets/img/galeria/galeria-3.webp" data-zoom-title="Estufa botânica (galeria-3.webp)" data-zoom-desc="Interior de estufa em arco de ferro e vidro banhado por luz difusa, com bancos de madeira e vasos de terracota e cerâmica repletos de folhagens.">
+                                    <img src="../../assets/img/galeria/galeria-3.webp" alt="Fotografia editorial de estufa botânica envidraçada iluminada por luz natural com vasos de terracota e folhagens verdes" width="1024" height="768">
+                                    <span class="zoom-hint">Ampliar imagem</span>
+                                </button>
+                                <figcaption>
+                                    <strong>Estufa botânica</strong>
+                                    <span><code>assets/img/galeria/galeria-3.webp</code></span>
+                                </figcaption>
+                            </figure>
+
+                            <figure class="asset-card asset-card-square">
+                                <button type="button" class="asset-zoom-btn" data-zoom-src="../../assets/img/galeria/galeria-4.webp" data-zoom-title="Farol na costa (galeria-4.webp)" data-zoom-desc="Farol costeiro branco com faixa terracota sobre rochedo à beira-mar projetando feixe luminoso quente sobre ondas verde-azuladas ao entardecer.">
+                                    <img src="../../assets/img/galeria/galeria-4.webp" alt="Fotografia editorial de farol costeiro branco e terracota sobre rochas projetando feixe de luz sobre o mar ao entardecer" width="1152" height="864">
+                                    <span class="zoom-hint">Ampliar imagem</span>
+                                </button>
+                                <figcaption>
+                                    <strong>Farol na costa</strong>
+                                    <span><code>assets/img/galeria/galeria-4.webp</code></span>
+                                </figcaption>
+                            </figure>
+                        </div>
+                    </article>
+
+                    <!-- BLOCO 5: PLANOS E AUDIOS -->
+                    <article class="capture-card" data-category="planos">
+                        <div class="capture-header">
+                            <div>
+                                <span class="capture-route">Rotas #/planos e #/audios</span>
+                                <h3>5. Planos e Metas (Desktop e Mobile) e Reprodutor de Áudios WAV</h3>
+                            </div>
+                            <span class="capture-badge">Diálogos · Seekbar acessível · WAV local</span>
+                        </div>
+
+                        <div class="shots-grid shots-grid--3">
+                            <figure class="shot-card">
+                                <button
+                                    type="button"
+                                    class="asset-zoom-btn"
+                                    data-zoom-src="./assets/desktop-planos.png"
+                                    data-zoom-title="Planos e Metas — Desktop (1440x900)"
+                                    data-zoom-desc="Resumo compacto de progresso em uma linha no topo, lista larga sem painel lateral, ações reunidas em menu ⋯ por linha e planos concluídos agrupados ao final."
+                                >
+                                    <img src="./assets/desktop-planos.png" alt="Tela Planos e metas em desktop exibindo resumo superior em uma linha, planos pendentes com menu de ações e grupo Concluídos abaixo." width="1440" height="900">
+                                    <span class="zoom-hint">Ampliar Planos desktop</span>
+                                </button>
+                                <figcaption>
+                                    <strong>Planos e Metas (1440px)</strong>
+                                    <span>Resumo em uma linha no topo, botão único <code>⋯</code> por plano e menu de opções no cabeçalho.</span>
+                                </figcaption>
+                            </figure>
+
+                            <figure class="shot-card shot-card--mobile">
+                                <button
+                                    type="button"
+                                    class="asset-zoom-btn"
+                                    data-zoom-src="./assets/mobile-planos.png"
+                                    data-zoom-title="Planos e Metas — Mobile (360x740)"
+                                    data-zoom-desc="Versão mobile com topbar Planos + menu de opções, resumo de progresso logo no topo, ações por plano em bottom sheet e FAB único."
+                                >
+                                    <img src="./assets/mobile-planos.png" alt="Tela Planos e metas em mobile 360 por 740 com topbar Planos, barra de progresso no topo, lista visível e FAB para Novo plano." width="360" height="740">
+                                    <span class="zoom-hint">Ampliar Planos mobile</span>
+                                </button>
+                                <figcaption>
+                                    <strong>Planos Mobile (360px)</strong>
+                                    <span>Topbar dedicada, itens visíveis com alvo &ge; 48px e ações agrupadas em bottom sheet.</span>
+                                </figcaption>
+                            </figure>
+
+                            <figure class="shot-card">
+                                <button
+                                    type="button"
+                                    class="asset-zoom-btn"
+                                    data-zoom-src="./assets/desktop-audios.png"
+                                    data-zoom-title="Áudios — Desktop (1440x900)"
+                                    data-zoom-desc="Lista única enxuta de até 720px para as faixas sintéticas acorde-manha.wav e brisa-tarde.wav com botão play de 48px e slider exibido apenas na faixa ativa."
+                                >
+                                    <img src="./assets/desktop-audios.png" alt="Tela Áudios em desktop exibindo lista em cartão único de até 720px com Acorde da Manhã e Brisa da Tarde." width="1440" height="900">
+                                    <span class="zoom-hint">Ampliar Áudios</span>
+                                </button>
+                                <figcaption>
+                                    <strong>Áudios Sintéticos (1440px)</strong>
+                                    <span>Lista única de 72px por faixa para <code>acorde-manha.wav</code> e <code>brisa-tarde.wav</code> sem controles supérfluos.</span>
+                                </figcaption>
+                            </figure>
+                        </div>
+
+                        <div class="capture-description">
+                            <h4>Integrações conceituais e controle demo</h4>
+                            <p>
+                                Em <code>#/integrations</code> (e alias <code>#/integracoes</code>), os conectores futuros (Google Fotos, Google Drive, Assistente IA e API de Saúde) são exibidos em lista limpa com texto de estado <code>Em breve</code>, sem botões desabilitados. O controle <strong>Restaurar dados demo</strong> reside no painel unificado de status da barra lateral / menu Mais.
+                            </p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ARQUITETURA -->
+        <section id="arquitetura" class="section" aria-labelledby="titulo-arquitetura">
+            <div class="container">
+                <header class="section-header">
+                    <p class="section-kicker">Engenharia de Software</p>
+                    <h2 id="titulo-arquitetura">Arquitetura em Camadas e Decisões Técnicas</h2>
+                    <p class="section-description">
+                        Separação explícita entre interface DOM, serviços reativos, regras de domínio puras (testadas em Node.js sem navegador) e persistência local offline-first, documentada em 4 ADRs.
+                    </p>
+                </header>
+
+                <div class="arch-flow" role="region" aria-label="Diagrama em camadas da arquitetura">
+                    <div class="arch-layer">
+                        <span class="arch-step">Camada 1</span>
+                        <h3>Shell, Roteador e Interface (DOM)</h3>
+                        <p><code>index.html</code>, <code>src/js/app.js</code>, <code>src/js/router/</code>, <code>src/js/components/</code>, <code>src/js/bujo/</code>, <code>src/js/moments/</code></p>
+                        <ul>
+                            <li>Roteamento por hash (<code>#/</code>) compatível com subdiretórios estáticos e skip link interceptado para <code>#app</code> sem disparar 404.</li>
+                            <li><code>ErrorBoundary</code> global e por rota, <code>modal-a11y.js</code>, <code>feedback.js</code>, <code>ui-shared.js</code> e hidratação de ícones SVG locais (<code>icons.js</code>).</li>
+                            <li>Montagem segura via <code>createElement()</code> e <code>renderSafeHtml()</code> (zero <code>innerHTML</code>).</li>
+                        </ul>
+                    </div>
+
+                    <div class="arch-arrow" aria-hidden="true">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                            <line x1="12" y1="5" x2="12" y2="19"/>
+                            <polyline points="6 13 12 19 18 13"/>
+                        </svg>
+                    </div>
+
+                    <div class="arch-layer">
+                        <span class="arch-step">Camada 2</span>
+                        <h3>Serviços de Aplicação e Container de Estado</h3>
+                        <p><code>src/js/services/app-store.js</code>, <code>bujo-service.js</code>, <code>plans-service.js</code>, <code>moments-service.js</code>, <code>demo-seed.js</code>, <code>pwa-manager.js</code>, <code>sync-queue-service.js</code></p>
+                        <ul>
+                            <li>Coordena o <code>Store</code> unidirecional e os repositórios com assinaturas reativas via <code>AbortSignal</code>.</li>
+                            <li>Executa rollback automático no estado caso ocorra <code>QuotaExceededError</code> na escrita.</li>
+                            <li>Registra mutações offline na fila persistente <code>nossoSyncQueue</code> com replay FIFO na reconexão.</li>
+                        </ul>
+                    </div>
+
+                    <div class="arch-arrow" aria-hidden="true">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                            <line x1="12" y1="5" x2="12" y2="19"/>
+                            <polyline points="6 13 12 19 18 13"/>
+                        </svg>
+                    </div>
+
+                    <div class="arch-layer">
+                        <span class="arch-step">Camada 3</span>
+                        <h3>Domínio Puro e Segurança (Sem DOM)</h3>
+                        <p><code>src/js/core/</code>: <code>store.js</code>, <code>app-reducer.js</code>, <code>bujo-logic.js</code>, <code>plans-logic.js</code>, <code>moments-logic.js</code>, <code>sanitize-logic.js</code>, <code>json-security.js</code>, <code>pwa-cache-logic.js</code></p>
+                        <ul>
+                            <li>Funções puras imutáveis testadas diretamente em Node.js sem dependência de navegador.</li>
+                            <li>Catálogo canônico <code>AppError</code>, sanitização HTML/URL, proteção contra DOM Clobbering e Prototype Pollution.</li>
+                            <li>Gerenciamento de ciclo de vida com <code>AbortController</code> e logger estruturado silencioso por padrão.</li>
+                        </ul>
+                    </div>
+
+                    <div class="arch-arrow" aria-hidden="true">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                            <line x1="12" y1="5" x2="12" y2="19"/>
+                            <polyline points="6 13 12 19 18 13"/>
+                        </svg>
+                    </div>
+
+                    <div class="arch-layer">
+                        <span class="arch-step">Camada 4</span>
+                        <h3>Repositórios e PWA Offline-First (v16)</h3>
+                        <p><code>src/js/repositories/</code>, <code>manifest.json</code>, <code>offline.html</code>, <code>sw.js</code>, <code>assets/</code></p>
+                        <ul>
+                            <li>Contrato <code>StorageDriver</code> com limites alinhados de leitura/gravação (<code>3,5 MB</code>) e recuperação não destrutiva sem sobrescrever dados ilegíveis.</li>
+                            <li>Validação de quantidade e volume de mídia em Momentos (<code>50</code> itens / <code>3 MB</code> em <code>moments-logic.js</code>) e quarentena segura na gravação explícita.</li>
+                            <li>Service Worker <code>v16</code> com bucket <code>ncd-precache-v16</code> protegido contra poda e buckets dedicados (<code>ncd-shell-v16</code>, <code>ncd-code-v16</code>, <code>ncd-pages-v16</code>, <code>ncd-assets-v16</code>, <code>ncd-runtime-v16</code>) com atualização por <code>SKIP_WAITING</code>.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="adr-strip">
+                    <h3>Registros de Decisão Arquitetural (ADRs) e Trade-offs</h3>
+                    <div class="cards-grid cards-grid-2">
+                        <div class="adr-card">
+                            <h4>ADRs Documentados em <code>docs/adr/</code></h4>
+                            <ul class="compact-list">
+                                <li><strong>ADR 0001:</strong> Camada de estado previsível em Vanilla JS sem frameworks.</li>
+                                <li><strong>ADR 0002:</strong> Padrão Repositório e adaptadores de persistência desacoplados.</li>
+                                <li><strong>ADR 0003:</strong> Fronteira de erro na UI (<code>ErrorBoundary</code>) e catálogo padronizado de erros.</li>
+                                <li><strong>ADR 0004:</strong> Unificação de componentes e utilitários de UI compartilhados.</li>
+                            </ul>
+                        </div>
+                        <div class="adr-card">
+                            <h4>Trade-offs Assumidos</h4>
+                            <ul class="compact-list">
+                                <li><strong>ES Modules sem bundler:</strong> zero build step exige manter <code>urlsToCache</code> do <code>sw.js</code> sincronizado (validado em testes HTTP).</li>
+                                <li><strong>Hash routing (<code>#/</code>):</strong> evita 404 em servidores estáticos simples e subdiretórios sem reescrita de URL.</li>
+                                <li><strong>Tokens e zero CDN:</strong> fontes SIL OFL em WOFF2 empacotadas no projeto e SVGs locais eliminam chamadas externas sem abrir mão da tipografia de caderno.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STACK TECNOLOGICA -->
+        <section id="stack" class="section section-band" aria-labelledby="titulo-stack">
+            <div class="container">
+                <header class="section-header">
+                    <p class="section-kicker">Tecnologias e Inventário</p>
+                    <h2 id="titulo-stack">Stack Tecnológica (Zero Frameworks, Zero CDNs e Zero <code>node_modules</code>)</h2>
+                    <p class="section-description">
+                        Inventário conferido diretamente no repositório atual: cada camada usa recursos nativos da plataforma Web e do Node.js 20+.
+                    </p>
+                </header>
+
+                <div class="cards-grid cards-grid-2">
+                    <article class="stack-card">
+                        <h3>Aplicação (SPA / PWA)</h3>
+                        <ul class="stack-list">
+                            <li><strong>JavaScript Vanilla (ES2022+ / ES Modules):</strong> 59 módulos em <code>src/js/</code> carregados nativamente via <code>type="module"</code>.</li>
+                            <li><strong>HTML5 e CSS3 Modular:</strong> shell em <code>index.html</code>, 15 templates parciais em <code>src/pages/</code> e 28 folhas CSS em <code>src/css/</code> com tokens claro/escuro em <code>src/css/base/tokens.css</code>.</li>
+                            <li><strong>PWA Offline-First (v16):</strong> <code>manifest.json</code> (<code>#F6F1E9</code> / <code>#1E5B57</code>), <code>offline.html</code>, <code>sw.js</code> com precache isolado e buckets por tipo de recurso, fila <code>nossoSyncQueue</code> e banner discreto de exceção offline.</li>
+                            <li><strong>Operação 100% Local:</strong> zero CDNs externas (<code>ALLOWED_EXTERNAL_URLS = []</code>). Fontes SIL OFL locais (<code>Fraunces</code> e <code>Caveat</code> em <code>assets/fonts/</code>), 97 ícones UI em <code>assets/icons/ui/</code> gerados de <code>icons.js</code>, vinhetas em <code>art.js</code> e gráficos SVG/HTML/CSS em <code>graph.js</code>.</li>
+                        </ul>
+                    </article>
+
+                    <article class="stack-card">
+                        <h3>Vitrine, Testes e Ferramentas Locais</h3>
+                        <ul class="stack-list">
+                            <li><strong>Vitrine Estática (<code>docs/showcase/</code>):</strong> HTML5 semântico, CSS vinculado aos tokens reais do app, Vanilla JS leve e 11 capturas reais otimizadas em <code>docs/showcase/assets/</code>, sem nenhuma requisição externa.</li>
+                            <li><strong>Node.js 20+ (CI em 20, 22 e 24):</strong> servidor HTTP estático próprio (<code>scripts/serve.js</code> com suporte a <code>HEAD</code> e HTTP <code>Range</code> <code>206</code>/<code>416</code>), verificador de sintaxe/JSON (<code>scripts/lint.js</code>), gerador de SVGs (<code>scripts/build-icons.js</code>) e auditoria de supply-chain (<code>scripts/audit-dependencies.js</code>).</li>
+                            <li><strong>Testes e Cobertura Nativos:</strong> 19 arquivos em <code>tests/*.test.js</code> usando <code>node:test</code>, <code>node:assert/strict</code> e <code>--experimental-test-coverage</code> com saída <code>LCOV</code> em <code>scripts/coverage.js</code>.</li>
+                            <li><strong>Política de Pacotes:</strong> <code>package.json</code> com <code>"private": true</code>, zero <code>dependencies</code> e zero <code>devDependencies</code>.</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- QUALIDADE, TESTES E ACESSIBILIDADE -->
+        <section id="qualidade" class="section" aria-labelledby="titulo-qualidade">
+            <div class="container">
+                <header class="section-header">
+                    <p class="section-kicker">Confiabilidade, Segurança e Acessibilidade</p>
+                    <h2 id="titulo-qualidade">Qualidade Verificada, Cobertura LCOV e Controles</h2>
+                    <p class="section-description">
+                        Todos os números abaixo refletem a execução real dos scripts nativos do projeto sobre o estado atual do repositório, sem badges fictícios.
+                    </p>
+                </header>
+
+                <div class="quality-table-wrapper">
+                    <table class="quality-table">
+                        <caption>Comandos de verificação local e resultados medidos</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Comando / Gate</th>
+                                <th scope="col">Escopo Verificado</th>
+                                <th scope="col">Resultado / Critério Atual</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td data-label="Comando / Gate"><code>npm run lint</code></td>
+                                <td data-label="Escopo Verificado">Todos os arquivos <code>.js</code> (via <code>node --check</code>) e <code>.json</code></td>
+                                <td data-label="Resultado / Critério Atual"><strong>85 arquivos JS e 3 JSONs</strong> verificados sem erros de sintaxe</td>
+                            </tr>
+                            <tr>
+                                <td data-label="Comando / Gate"><code>npm test</code></td>
+                                <td data-label="Escopo Verificado">19 arquivos em <code>tests/*.test.js</code> (domínio, segurança, PWA, ícones/vinhetas, vitrine, servidor HTTP e fluxos de UI com mocks)</td>
+                                <td data-label="Resultado / Critério Atual"><strong>135 testes em 24 suítes</strong> (135 aprovados, 0 falhas, 0 ignorados)</td>
+                            </tr>
+                            <tr>
+                                <td data-label="Comando / Gate"><code>npm run test:coverage</code></td>
+                                <td data-label="Escopo Verificado">Núcleo Crítico (27/27 arquivos) e Escopo Global Exercitado (53 arquivos em <code>src/js/**</code>)</td>
+                                <td data-label="Resultado / Critério Atual">Núcleo: <strong>98,13% linhas / 93,07% branches / 97,14% funções</strong> (metas &ge; 95% / 88% / 95%). Global: <strong>89,23% / 82,44% / 85,08%</strong></td>
+                            </tr>
+                            <tr>
+                                <td data-label="Comando / Gate"><code>npm run audit:deps</code></td>
+                                <td data-label="Escopo Verificado"><code>package.json</code>, arquivos de runtime e workflows em <code>.github/workflows/</code></td>
+                                <td data-label="Resultado / Critério Atual">Zero pacotes npm, <code>ALLOWED_EXTERNAL_URLS = []</code>, actions pinadas e <code>release.yml</code> em dry-run manual</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="cards-grid cards-grid-3">
+                    <article class="mini-info-card">
+                        <h3>Acessibilidade e Responsividade</h3>
+                        <p>Skip link para <code>#app</code>, um único <code>&lt;h1&gt;</code> por rota, foco visível (<code>:focus-visible</code>), contraste WCAG AA em claro e escuro, alvos de toque &ge; 48px em mobile e &ge; 44px no desktop, <code>prefers-reduced-motion</code> e WAI-ARIA em abas, diálogos e gavetas.</p>
+                    </article>
+                    <article class="mini-info-card">
+                        <h3>Defesa XSS, Clobbering e JSON</h3>
+                        <p>Auditoria estática proíbe <code>innerHTML</code>, <code>eval()</code>, <code>style=</code> inline e <code>console.*</code> em produção; <code>parseJsonSafe()</code> valida profundidade em <code>O(N)</code> e bloqueia <code>__proto__</code>, <code>constructor</code> e <code>prototype</code>.</p>
+                    </article>
+                    <article class="mini-info-card">
+                        <h3>Regressão, Fuzzing e HTTP Seguro</h3>
+                        <p>Casos nomeados <code>REG-01</code> a <code>REG-21</code>, fuzzing determinístico com PRNG de semente fixa e servidor local validado contra path traversal, segmentos ocultos e symlinks via <code>realpathSync</code> com cabeçalhos <code>CSP</code>, <code>X-Frame-Options: DENY</code> e <code>nosniff</code>.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- COMO RODAR LOCALMENTE E PUBLICACAO FUTURA -->
+        <section id="publicacao" class="section section-band" aria-labelledby="titulo-publicacao">
+            <div class="container">
+                <header class="section-header">
+                    <p class="section-kicker">Operação e Separação de Ambientes</p>
+                    <h2 id="titulo-publicacao">Como Rodar Localmente, Publicação Futura e Limite do GitHub Pages</h2>
+                    <p class="section-description">
+                        Esta cópia encontra-se em ambiente local antes da publicação: <strong>sem commit publicado, sem remoto configurado, sem push e sem GitHub Pages ativado</strong>.
+                    </p>
+                </header>
+
+                <div class="cards-grid cards-grid-2">
+                    <article class="deploy-card">
+                        <div class="deploy-badge">Vitrine Estática (GitHub Pages Futuro)</div>
+                        <h3>1. Papel Exclusivo do GitHub Pages no Futuro</h3>
+                        <p>
+                            Quando o repositório for publicado após aprovação, o <strong>GitHub Pages</strong> servirá apenas esta vitrine de portfólio (<code>docs/showcase/</code>), nunca a aplicação SPA como produto em uso.
+                        </p>
+                        <ol class="deploy-steps">
+                            <li><strong>Não apontar o Pages para a raiz <code>/</code>:</strong> a raiz hospeda <code>index.html</code> da aplicação SPA e seus fluxos interativos.</li>
+                            <li><strong>Empacotar em workflow futuro de Actions:</strong> montar staging <code>_site/</code> com <code>docs/showcase/</code> (incluindo <code>docs/showcase/assets/</code>), <code>assets/</code> da raiz e <code>src/css/base/tokens.css</code> (ajustando caminhos relativos para <code>./assets/</code> e <code>./tokens.css</code> no artefato gerado) e publicar via <code>actions/upload-pages-artifact</code> e <code>actions/deploy-pages</code>.</li>
+                            <li><strong>Não incluir código da SPA no artefato do Pages:</strong> <code>src/js/</code>, <code>src/pages/</code>, <code>sw.js</code>, <code>manifest.json</code> e <code>index.html</code> da raiz ficam fora de <code>_site/</code>.</li>
+                        </ol>
+                    </article>
+
+                    <article class="deploy-card">
+                        <div class="deploy-badge deploy-badge-app">Aplicação Separada (Execução Local e Ambiente Próprio)</div>
+                        <h3>2. Onde a Aplicação Roda Separadamente</h3>
+                        <p>
+                            A aplicação executável (<code>index.html</code>, <code>src/</code>, <code>manifest.json</code>, <code>offline.html</code>, <code>sw.js</code> e <code>assets/</code>) deve rodar separada da vitrine:
+                        </p>
+                        <ul class="deploy-list">
+                            <li><strong>Avaliação local imediata:</strong> a partir da raiz do projeto, executar <code>npm start</code> (<code>node scripts/serve.js</code>) e abrir a aplicação em <code>http://127.0.0.1:8080/</code> ou esta vitrine em <code>http://127.0.0.1:8080/docs/showcase/</code>.</li>
+                            <li><strong>Demo estática independente (caso hospedada no futuro):</strong> servidor HTTP dedicado (Nginx, Caddy ou container estático em subdomínio próprio) enviando cabeçalhos completos (<code>CSP</code> com <code>frame-ancestors 'none'</code>, <code>X-Frame-Options: DENY</code>, <code>COOP: same-origin</code>).</li>
+                            <li><strong>Evolução para produto real:</strong> ambiente web próprio conectado a API backend autenticada, banco de dados e segredos fora do navegador.</li>
+                        </ul>
+                    </article>
+                </div>
+
+                <div class="command-box" role="region" aria-label="Comandos locais de execução e testes">
+                    <h3>Comandos locais para execução e verificação (Node.js 20+)</h3>
+                    <pre><code># 1. Iniciar servidor HTTP estático local (sem dependências externas)
+npm start
+
+# Abrir a aplicação demo:  http://127.0.0.1:8080/
+# Abrir esta vitrine:      http://127.0.0.1:8080/docs/showcase/
+
+# 2. Executar lint, suíte de 135 testes, cobertura LCOV e auditoria
+npm run lint
+npm test
+npm run test:coverage
+npm run audit:deps</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- ROADMAP HONESTO -->
+        <section id="roadmap" class="section" aria-labelledby="titulo-roadmap">
+            <div class="container">
+                <header class="section-header">
+                    <p class="section-kicker">Evolução Honesta</p>
+                    <h2 id="titulo-roadmap">Roadmap do Projeto</h2>
+                    <p class="section-description">
+                        Separação transparente entre o que já está concluído e verificado localmente, o que depende de publicação futura da vitrine e o que pertence a uma eventual evolução de produto.
+                    </p>
+                </header>
+
+                <div class="roadmap-grid">
+                    <article class="roadmap-card roadmap-done">
+                        <span class="roadmap-phase">Etapa 1 — Concluída Localmente (Atual)</span>
+                        <h3>Arquitetura, Identidade Editorial, Zero CDN e 135 Testes</h3>
+                        <ul>
+                            <li>Identidade "Caderno de ateliê" com sistema de ícones <code>pen-24</code>, fontes locais <code>Fraunces</code> e <code>Caveat</code>, capa pontilhada do mês com Humor do mês e Gratidão de hoje (edição em popup/sheet), login em capa de caderno e vinhetas <code>art.js</code> em 1440px, 768px e 360px.</li>
+                            <li>Zero CDNs externas (fontes, texturas, doodles e 97 SVGs UI locais), imagens WebP locais documentadas em <code>assets/ATTRIBUTION.md</code>, PWA v16 (precache protegido contra poda) e fila <code>nossoSyncQueue</code>.</li>
+                            <li>135 testes nativos (98,13% de linhas no núcleo crítico), <code>THREAT-MODEL.md</code>, 4 ADRs e vitrine com capturas reais.</li>
+                        </ul>
+                    </article>
+
+                    <article class="roadmap-card roadmap-next">
+                        <span class="roadmap-phase">Etapa 2 — Publicação Futura da Vitrine</span>
+                        <h3>Revisão Final e GitHub Pages Somente para Showcase</h3>
+                        <ul>
+                            <li>Configurar repositório remoto e proteção de branch somente após revisão e autorização final.</li>
+                            <li>Revisar proteção de branch para <code>@Jhefferson15</code> em <code>.github/CODEOWNERS</code> e validar workflows de CI/CodeQL.</li>
+                            <li>Publicar no GitHub Pages apenas o artefato empacotado da vitrine (<code>docs/showcase/</code> + <code>assets/</code> + <code>tokens.css</code>).</li>
+                        </ul>
+                    </article>
+
+                    <article class="roadmap-card roadmap-future">
+                        <span class="roadmap-phase">Etapa 3 — Aplicação Separada e Produto</span>
+                        <h3>E2E Automatizado, Hospedagem Dedicada e Backend</h3>
+                        <ul>
+                            <li>Adicionar suíte E2E interativa contínua em navegador headless em pipeline separado (mantendo o núcleo sem <code>node_modules</code>).</li>
+                            <li>Hospedar a aplicação demo em servidor HTTP dedicado com headers de segurança completos, fora do GitHub Pages.</li>
+                            <li>Implementar API autenticada e conectores reais para substituir os cartões conceituais de <code>#/integrations</code>.</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div>
+                <p class="footer-title">Nosso Cantinho Digital (Versão Demo) — Vitrine Estática</p>
+                <p class="footer-note">
+                    Licença MIT · Dados 100% fictícios · Zero dados pessoais · GitHub Pages desativado nesta cópia local.
+                </p>
+            </div>
+            <div class="footer-links">
+                <a href="#topo">Voltar ao topo</a>
+                <a href="./README.md">Guia de publicação da vitrine</a>
+                <a href="../../README.md">README do repositório</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox acessível da vitrine -->
+    <div id="showcase-lightbox" class="lightbox-overlay" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" aria-describedby="lightbox-desc" aria-hidden="true" hidden>
+        <div class="lightbox-dialog">
+            <div class="lightbox-header">
+                <h2 id="lightbox-title">Visualização ampliada</h2>
+                <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Fechar visualização ampliada">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            <figure class="lightbox-figure">
+                <img id="lightbox-image" src="../../assets/icons/icon.svg" alt="Pré-visualização ampliada de captura ou imagem local">
+                <p id="lightbox-counter" class="lightbox-counter tabular-nums"></p>
+                <figcaption id="lightbox-desc" class="lightbox-caption"></figcaption>
+            </figure>
+            <div class="lightbox-actions">
+                <button type="button" id="lightbox-prev" class="lightbox-nav-btn">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                        <polyline points="15 5 8 12 15 19"/>
+                    </svg>
+                    <span>Anterior</span>
+                </button>
+                <button type="button" id="lightbox-next" class="lightbox-nav-btn">
+                    <span>Próxima</span>
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                        <polyline points="9 5 16 12 9 19"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="./showcase.js"></script>
+</body>
+</html>
