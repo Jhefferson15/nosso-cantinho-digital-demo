@@ -1,0 +1,143 @@
+name: Release Manual (Dry-Run / Publicacao Automatica Desabilitada)
+
+# IMPORTANTE:
+# 1) Este workflow aceita exclusivamente execucao manual (workflow_dispatch).
+# 2) A publicacao automatica de releases, tags, pacotes npm ou deploy no GitHub Pages
+#    permanece DESABILITADA nesta fase do repositorio.
+# 3) Quando o GitHub Pages for utilizado no futuro, seu papel sera exclusivamente
+#    apresentar a demonstracao como vitrine estatica.
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Tag SemVer opcional para validar contra package.json (ex.: v1.0.0)"
+        required: false
+        type: string
+        default: ""
+      confirm_dry_run:
+        description: "Confirmar execucao apenas em modo simulacao (dry-run, sem publicar)"
+        required: true
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+env:
+  AUTO_PUBLISH_ENABLED: "false"
+
+jobs:
+  prepare-manual-release:
+    name: Validate and Package Dry-Run Bundle
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Guard manual dry-run confirmation
+        env:
+          CONFIRM_DRY_RUN: ${{ inputs.confirm_dry_run }}
+        run: |
+          if [ "$CONFIRM_DRY_RUN" != "true" ]; then
+            echo "Erro: confirm_dry_run deve permanecer true. Publicacao automatica desabilitada."
+            exit 1
+          fi
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate release metadata and SemVer alignment
+        run: |
+          node - <<'NODE'
+          const fs = require('node:fs');
+          const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+          const changelog = fs.readFileSync('CHANGELOG.md', 'utf8');
+          const tagInput = `${process.env.RELEASE_TAG || ''}`.trim();
+
+          if (!/^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$/.test(pkg.version || '')) {
+            throw new Error(`Versao invalida em package.json: ${pkg.version}`);
+          }
+
+          if (tagInput) {
+            if (!/^v\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$/.test(tagInput)) {
+              throw new Error(`Tag SemVer invalida: ${tagInput}`);
+            }
+            const normalized = tagInput.slice(1);
+            if (normalized !== pkg.version) {
+              throw new Error(`Tag ${tagInput} diverge de package.json (${pkg.version}).`);
+            }
+          }
+
+          if (!changelog.includes(`[${pkg.version}]`)) {
+            throw new Error(`CHANGELOG.md nao contem entrada para [${pkg.version}].`);
+          }
+
+          console.log(`Metadados de release validados para versao ${pkg.version} (dry-run).`);
+          NODE
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag }}
+
+      - name: Run lint, tests, coverage and supply-chain audit
+        run: |
+          npm run lint
+          npm test
+          npm run test:coverage
+          npm run audit:deps
+
+      - name: Build static showcase dry-run package
+        run: |
+          STAGING_DIR="${{ runner.temp }}/release-dry-run"
+          ARTIFACT_DIR="${{ runner.temp }}/release-artifacts"
+          rm -rf "$STAGING_DIR" "$ARTIFACT_DIR"
+          mkdir -p "$STAGING_DIR" "$ARTIFACT_DIR"
+
+          cp index.html offline.html manifest.json sw.js LICENSE README.md "$STAGING_DIR/"
+          cp -r assets src "$STAGING_DIR/"
+
+          PKG_VERSION=$(node -p "require('./package.json').version")
+          ARCHIVE_NAME="nosso-cantinho-digital-demo-v${PKG_VERSION}-dry-run.tar.gz"
+
+          tar -czf "${ARTIFACT_DIR}/${ARCHIVE_NAME}" -C "$STAGING_DIR" .
+          (cd "$ARTIFACT_DIR" && sha256sum "$ARCHIVE_NAME" > SHA256SUMS.txt)
+
+          echo "ARCHIVE_PATH=${ARTIFACT_DIR}" >> "$GITHUB_ENV"
+          echo "PKG_VERSION=${PKG_VERSION}" >> "$GITHUB_ENV"
+
+      - name: Upload dry-run showcase artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-dry-run-v${{ env.PKG_VERSION }}
+          path: ${{ env.ARCHIVE_PATH }}
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Publish dry-run summary
+        run: |
+          {
+            echo "## Preparacao Manual de Release (Dry-Run)"
+            echo ""
+            echo "- **Versao verificada:** \`${{ env.PKG_VERSION }}\`"
+            echo "- **Publicacao automatica:** desabilitada (\`AUTO_PUBLISH_ENABLED=${{ env.AUTO_PUBLISH_ENABLED }}\`)"
+            echo "- **GitHub Pages:** nao ativado por este workflow (uso futuro restrito a vitrine estatica)."
+            echo "- **Artefato gerado:** \`release-dry-run-v${{ env.PKG_VERSION }}\` com \`SHA256SUMS.txt\`."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  publish-release:
+    name: Auto Publish (Disabled)
+    needs: prepare-manual-release
+    if: ${{ false }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Automatic publication disabled placeholder
+        run: |
+          echo "Publicacao automatica desabilitada por politica do repositorio."
+          exit 1

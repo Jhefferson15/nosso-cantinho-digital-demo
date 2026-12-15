@@ -1,0 +1,140 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  validate:
+    name: Validate (Node ${{ matrix.node-version }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [ "20", "22", "24" ]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Print runtime versions
+        run: |
+          node -v
+          npm -v
+
+      - name: Run syntax and JSON lint
+        run: npm run lint
+
+      - name: Run unit and integration tests
+        run: npm test
+
+      - name: Run native coverage report and threshold gates
+        run: npm run test:coverage
+
+      - name: Run dependency and CDN supply-chain audit
+        run: npm run audit:deps
+
+      - name: Upload LCOV coverage artifact
+        if: ${{ always() && matrix.node-version == '22' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: lcov-coverage-report
+          path: coverage/lcov.info
+          if-no-files-found: warn
+          retention-days: 14
+
+  repo-hygiene:
+    name: Validate YAML, JSON and Repository Hygiene
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate YAML and JSON syntax
+        run: |
+          python3 - <<'PY'
+          import json
+          import pathlib
+          import sys
+          import yaml
+
+          root = pathlib.Path(".")
+          errors = []
+
+          for yml_path in sorted(root.glob(".github/**/*.yml")) + sorted(root.glob(".github/**/*.yaml")):
+              try:
+                  with yml_path.open("r", encoding="utf-8") as f:
+                      yaml.safe_load(f)
+              except Exception as exc:
+                  errors.append(f"YAML invalido em {yml_path}: {exc}")
+
+          for json_path in sorted(root.rglob("*.json")):
+              if any(part in {"node_modules", ".git", "coverage", "dist", "tmp"} for part in json_path.parts):
+                  continue
+              try:
+                  with json_path.open("r", encoding="utf-8") as f:
+                      json.load(f)
+              except Exception as exc:
+                  errors.append(f"JSON invalido em {json_path}: {exc}")
+
+          if errors:
+              for err in errors:
+                  print(err, file=sys.stderr)
+              sys.exit(1)
+
+          print("Validacao YAML/JSON concluida sem erros.")
+          PY
+
+      - name: Check LF line endings and absence of node_modules
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          import sys
+
+          root = pathlib.Path(".")
+          if (root / "node_modules").exists():
+              print("Erro: node_modules nao deve existir neste repositorio.", file=sys.stderr)
+              sys.exit(1)
+
+          text_exts = {".js", ".mjs", ".cjs", ".html", ".css", ".json", ".yml", ".yaml", ".md", ".svg"}
+          crlf_files = []
+          for p in sorted(root.rglob("*")):
+              if any(part in {".git", "coverage", "dist", "tmp"} for part in p.parts) or not p.is_file():
+                  continue
+              if p.suffix in text_exts or p.name in {".editorconfig", ".gitattributes", "CODEOWNERS"}:
+                  if b"\r\n" in p.read_bytes():
+                      crlf_files.append(str(p))
+
+          if crlf_files:
+              print("Arquivos com CRLF detectados:", ", ".join(crlf_files), file=sys.stderr)
+              sys.exit(1)
+
+          print("Verificacao de finais de linha LF e higiene OK.")
+          PY
