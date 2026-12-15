@@ -1,0 +1,48 @@
+name: Acessibilidade ou Documentacao
+description: Reporte melhorias de teclado, ARIA, contraste, responsividade ou documentacao tecnica.
+title: "[A11y/Docs]: "
+labels:
+  - acessibilidade
+  - documentacao
+  - triagem
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use este formulario para propor ajustes de acessibilidade (WCAG AA, leitores de tela, foco, atalhos de teclado) ou melhorias em guias, ADRs e documentacao.
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Categoria
+      options:
+        - Navegacao por teclado / Focus trap
+        - Semantica HTML / Atributos ARIA
+        - Contraste / Tipografia / Responsividade
+        - Documentacao tecnica / ADRs / Guias
+    validations:
+      required: true
+
+  - type: textarea
+    id: location
+    attributes:
+      label: Pagina, componente ou documento envolvido
+      description: Informe rota (#/...), arquivo HTML/CSS/JS ou documento Markdown.
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: Detalhes e sugestao de melhoria
+      description: Explique a barreira encontrada ou a clareza desejada na documentacao.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Confirmacao
+      options:
+        - label: Confirmo que nao inclui dados pessoais ou sensiveis neste relato.
+          required: true

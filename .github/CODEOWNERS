@@ -1,0 +1,36 @@
+# Propriedade de revisao de codigo (CODEOWNERS)
+#
+# Mantenedor oficial responsavel pela revisao do repositorio.
+
+# Padrao global para todo o repositorio
+* @Jhefferson15
+
+# Governanca, workflows, automacoes e templates do repositorio
+/.github/ @Jhefferson15
+/.editorconfig @Jhefferson15
+/.gitattributes @Jhefferson15
+/CONTRIBUTING.md @Jhefferson15
+/CODE_OF_CONDUCT.md @Jhefferson15
+
+# Seguranca, modelagem de ameacas e controles de entrada
+/SECURITY.md @Jhefferson15
+/docs/THREAT-MODEL.md @Jhefferson15
+/src/js/core/sanitize-logic.js @Jhefferson15
+/src/js/core/json-security.js @Jhefferson15
+/src/js/core/dom-helpers.js @Jhefferson15
+
+# Nucleo de regras puras, estado, repositorios e servicos
+/src/js/core/ @Jhefferson15
+/src/js/repositories/ @Jhefferson15
+/src/js/services/ @Jhefferson15
+
+# Shell SPA, PWA e scripts operacionais
+/index.html @Jhefferson15
+/manifest.json @Jhefferson15
+/sw.js @Jhefferson15
+/package.json @Jhefferson15
+/scripts/ @Jhefferson15
+
+# Documentacao tecnica e suite de testes
+/docs/ @Jhefferson15
+/tests/ @Jhefferson15

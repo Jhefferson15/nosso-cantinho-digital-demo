@@ -1,0 +1,87 @@
+[
+  {
+    "name": "bug",
+    "color": "d73a4a",
+    "description": "Algo nao esta funcionando conforme o esperado."
+  },
+  {
+    "name": "melhoria",
+    "color": "a2eeef",
+    "description": "Nova funcionalidade ou aprimoramento de fluxo existente."
+  },
+  {
+    "name": "documentacao",
+    "color": "0075ca",
+    "description": "Atualizacoes ou melhorias em guias, ADRs e comentarios."
+  },
+  {
+    "name": "acessibilidade",
+    "color": "5319e7",
+    "description": "Melhorias de teclado, ARIA, foco, semantica ou contraste."
+  },
+  {
+    "name": "seguranca",
+    "color": "b60205",
+    "description": "Controles de CSP, sanitizacao, validacao ou protecao de dados."
+  },
+  {
+    "name": "testes",
+    "color": "0e8a16",
+    "description": "Adicao ou ajuste de testes automatizados e cobertura."
+  },
+  {
+    "name": "ci-infra",
+    "color": "1d76db",
+    "description": "Workflows do GitHub Actions, scripts, lint e configuracao."
+  },
+  {
+    "name": "dependencias",
+    "color": "0366d6",
+    "description": "Atualizacoes de GitHub Actions, CDNs ou auditoria de pacotes."
+  },
+  {
+    "name": "pwa",
+    "color": "fbca04",
+    "description": "Manifesto, Service Worker e suporte offline-first."
+  },
+  {
+    "name": "triagem",
+    "color": "ededed",
+    "description": "Issue aguardando analise e classificacao inicial."
+  },
+  {
+    "name": "prioridade-alta",
+    "color": "d93f0b",
+    "description": "Impacto relevante em funcionalidade principal ou seguranca."
+  },
+  {
+    "name": "prioridade-media",
+    "color": "fbca04",
+    "description": "Melhoria ou correcao importante sem bloqueio imediato."
+  },
+  {
+    "name": "prioridade-baixa",
+    "color": "c5def5",
+    "description": "Ajuste cosmetico ou melhoria incremental."
+  },
+  {
+    "name": "bloqueado",
+    "color": "b60205",
+    "description": "Aguardando definicao tecnica ou dependencia externa."
+  },
+  {
+    "name": "nao-publicar-dados",
+    "color": "e99695",
+    "description": "Revisao extra para garantir dados 100% ficticios e sem PII."
+  },
+  {
+    "name": "boa-primeira-issue",
+    "color": "7057ff",
+    "description": "Tarefa bem delimitada e adequada para novas contribuicoes."
+  },
+  {
+    "name": "nao-reproduzido",
+    "color": "cfd3d7",
+    "description": "Faltam passos ou evidencias para reproduzir o comportamento."
+  }
+]

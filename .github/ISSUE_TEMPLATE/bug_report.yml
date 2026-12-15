@@ -1,0 +1,84 @@
+name: Relato de Erro (Bug)
+description: Reporte um comportamento inesperado na aplicacao de demonstracao.
+title: "[Bug]: "
+labels:
+  - bug
+  - triagem
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por relatar um problema no **Nosso Cantinho Digital (Versao Demo)**.
+        - **Aviso de privacidade:** este projeto usa dados 100% ficticios. Nao inclua dados pessoais reais, senhas ou tokens neste relato.
+        - **Vulnerabilidades de seguranca:** nao abra issue publica para falhas exploraveis. Consulte `SECURITY.md` para relato privado.
+
+  - type: dropdown
+    id: module
+    attributes:
+      label: Modulo afetado
+      description: Selecione a area principal onde o problema ocorreu.
+      options:
+        - Shell / Roteador
+        - Bullet Journal (Bujo)
+        - Momentos
+        - Galeria
+        - Planos e Metas
+        - Reprodutor de Audio
+        - Integracoes (Conceito Visual)
+        - PWA / Service Worker
+        - Acessibilidade / Responsividade
+        - Scripts / Testes / CI
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Descricao do problema
+      description: Descreva de forma clara e objetiva o que aconteceu.
+      placeholder: "Ex.: Ao clicar em Restaurar dados demo na rota #/planos..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Passos para reproduzir
+      description: Liste o passo a passo minimo para reproduzir o comportamento.
+      value: |
+        1. Acesse a rota '...'
+        2. Clique em '...'
+        3. Observe '...'
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected_vs_actual
+    attributes:
+      label: Comportamento esperado vs observado
+      description: Informe o que deveria acontecer e o que ocorreu de fato.
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Ambiente
+      description: Informe navegador, sistema operacional, resolucao (360px-1440px) e versao do Node.js (se aplicavel).
+      placeholder: |
+        - Navegador:
+        - Sistema Operacional:
+        - Largura de tela:
+        - Versao do Node.js (ex.: 22.x):
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmacoes obrigatorias
+      options:
+        - label: Confirmo que este relato nao contem dados pessoais, credenciais ou informacoes sensiveis.
+          required: true
+        - label: Verifiquei que o problema ocorre com os dados ficticios da demonstracao.
+          required: true

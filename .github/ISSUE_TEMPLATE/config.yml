@@ -1,0 +1,4 @@
+# Configuracao dos formularios de Issue no GitHub
+# Issues em branco ficam desabilitadas para garantir triagem estruturada
+# e evitar exposicao acidental de dados pessoais ou vulnerabilidades.
+blank_issues_enabled: false

@@ -1,0 +1,61 @@
+name: Sugestao de Melhoria
+description: Proponha uma melhoria funcional, tecnica ou de experiencia respeitando Vanilla JS.
+title: "[Melhoria]: "
+labels:
+  - melhoria
+  - triagem
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Esta demonstracao segue principios estritos: **Vanilla JS (ES Modules) sem frameworks**, **zero dados pessoais**, **zero emojis** e **GitHub Pages apenas como vitrine estatica**.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area da proposta
+      options:
+        - Bullet Journal (Bujo)
+        - Momentos
+        - Galeria
+        - Planos e Metas
+        - Reprodutor de Audio
+        - Arquitetura / Core / Servicos
+        - PWA / Offline-first
+        - Testes / Qualidade / CI
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problema ou oportunidade
+      description: Qual limitacao ou necessidade esta melhoria resolve?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Solucao proposta
+      description: Descreva como a melhoria deve funcionar na interface ou nas camadas internas.
+    validations:
+      required: true
+
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impacto em seguranca, acessibilidade e offline-first
+      description: Considere CSP, sanitizacao sem innerHTML, teclado/ARIA, caminhos relativos e sw.js.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Alinhamento com os principios do projeto
+      options:
+        - label: A proposta mantem Vanilla JS puro sem frameworks ou dependencias de runtime.
+          required: true
+        - label: A proposta utiliza apenas dados 100% ficticios, sem dados pessoais e sem emojis.
+          required: true
