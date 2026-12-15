@@ -1,156 +1,86 @@
-# Nosso Cantinho Digital (Versão de Demonstração)
+# Nosso Cantinho Digital (Versão Demo)
 
-Aplicação web progressiva (PWA) e Single Page Application (SPA) construída integralmente em **JavaScript puro (Vanilla JS / ES Modules)**, HTML5 e CSS3 modular, sem uso de frameworks ou bundlers.
+Aplicação web progressiva (PWA/SPA) feita em **JavaScript puro (Vanilla JS / ES Modules)**, HTML5 e CSS3 modular, sem frameworks, bundlers ou dependências externas.
 
-Esta é a versão pública sanitizada de portfólio do projeto, preparada para execução estática (compatível inclusive com subdiretórios do GitHub Pages) e com dados de demonstração pré-carregados.
+Esta é a versão pública de demonstração do projeto: roda de forma estática com **dados 100% fictícios** salvos apenas no `localStorage` do navegador, sem backend, sem coleta de dados pessoais e sem autenticação real (acesso direto em `#/login` e opção **Restaurar dados demo** no painel **Demonstração**). O objetivo final declarado para o produto é evoluir para uma **página de casais plug and play**; no estado atual, este repositório entrega apenas a demonstração local offline-first.
 
-## Proposta de Valor
+## Capturas de tela
 
-O projeto demonstra como estruturar uma aplicação frontend multi-módulo com experiência offline-first, roteamento client-side, persistência local e separação clara entre camadas de interface (DOM) e regras de negócio puras testáveis utilizando apenas recursos nativos da plataforma web e do Node.js.
+![Tela inicial em desktop mostrando saudação, tarefas de hoje, hábitos, planos e momentos recentes](docs/showcase/assets/desktop-home.png)
+*Início (desktop): painel do dia com registros, hábitos, planos em andamento e momentos recentes.*
 
-## Aviso sobre Dados Fictícios
+![Tela do Diário na aba Resumo com capa do mês de dezembro, finanças e hábitos do mês](docs/showcase/assets/desktop-diario-capa.png)
+*Diário — Resumo e capa do mês: visão mensal com trilha de dias, nota adesiva, registros de hoje, finanças e hábitos.*
 
-Todos os textos, registros financeiros, hábitos, metas, entradas de diário, faixas de áudio sintéticas e imagens editoriais locais presentes nesta versão são **100% fictícios**, criados exclusivamente para fins de demonstração.
+![Seção inferior da aba Resumo do Diário exibindo os cartões de Humor do mês e Gratidão de hoje](docs/assets/desktop-diario-humor-gratidao.webp)
+*Diário — Humor e gratidão: calendário mensal de humor e cartão pautado de gratidão com edição em diálogo.*
 
-- Não há backend remoto nem coleta de dados pessoais.
-- As alterações realizadas pelo usuário ficam salvas apenas no `localStorage` do próprio navegador.
-- A área de demonstração (painel discreto no rodapé da barra lateral no desktop ou no menu **Mais** / barra tablet) permite inspecionar sincronização, trocar o nome de exibição e restaurar os dados iniciais via **Restaurar dados demo**.
-- A rota de entrada (`#/login`) opera em acesso direto de demonstração, sem senha ou autenticação real.
+![Tela de Momentos em desktop com grade de quatro cartões fotográficos e botão Novo momento](docs/showcase/assets/desktop-momentos.png)
+*Momentos: grade responsiva com imagens editoriais locais, criação local e abertura no visualizador compartilhado.*
 
-## Funcionalidades
+![Tela inicial em visualização mobile de 360 pixels com barra inferior de navegação e botão flutuante](docs/showcase/assets/mobile-home.png)
+*Mobile (360px): barra superior compacta, cartões do dia, botão de adição rápida e navegação inferior com menu Mais.*
 
-- **Bullet Journal (Bujo):**
-  - **Resumo (Dashboard):** resumo do dia com tarefas/eventos/notas interativos, hábitos de hoje, humor do mês (calendário visual e edição separada em diálogo/sheet), gratidão de hoje em folha pautada (3 linhas com edição em diálogo/sheet), planos e resumo financeiro do mês.
-  - **Registros (Log Diário):** calendário mensal no desktop (ou faixa semanal retrátil no mobile) com adição rápida compartilhada.
-  - **Registro Futuro:** lista contínua para os próximos 6 meses com salvamento automático e edição em diálogo.
-  - **Coleções:** gerenciamento de listas temáticas em mestre-detalhe (1ª selecionada no desktop; bottom sheet no mobile).
-  - **Hábitos e Finanças:** matriz mensal / faixa semanal com taxa de conclusão integrada em `Hábitos`, e saldo único + transações + gráfico comparativo de 6 meses integrado em `Finanças` (`graph.js`), ambos 100% locais em SVG/HTML/CSS.
-- **Momentos:** grade responsiva de imagens com adição local via diálogo direto e abertura no visualizador de mídia compartilhado (`#media-viewer`).
-- **Galeria:** grade de imagens editoriais locais em WebP integrada ao mesmo visualizador compartilhado em tela cheia.
-- **Planos e Metas:** resumo compacto no topo, menu único de ações por plano, agrupamento de concluídos, diálogo de etapas com desfazer e exportação/importação JSON.
-- **Reprodutor de Áudio:** lista limpa de faixas conectada aos áudios sintéticos locais de demonstração.
-- **Integrações (Conceito Visual):** lista de conectores futuros com estado `Em breve` (`#/integrations` e `#/integracoes`), desativados no modo demonstração.
-  - **PWA Offline-First Empresarial:**
-    - Estratégias de cache particionadas por tipo de recurso (`ncd-precache-v16` isolado e protegido contra poda, `ncd-shell-v16`, `ncd-code-v16`, `ncd-pages-v16`, `ncd-assets-v16`, `ncd-runtime-v16`) com **Network-First** para navegação/dados, **Stale-While-Revalidate** para fragmentos HTML e código, e **Cache-First** com retenção para mídia e fontes locais.
-    - Prompt de atualização controlado pelo usuário (`SKIP_WAITING`), prompt de instalação (`beforeinstallprompt`), página e respostas de fallback offline (`offline.html`, fragmentos e SVG placeholder).
-    - Banner discreto para exceções (offline/falha de sincronização), indicador integrado ao menu lateral, fila de sincronização local persistente (`nossoSyncQueue`) com replay automático e modal de armazenamento.
-    - Operação 100% local e sem CDNs externas: tipografia editorial local SIL OFL em WOFF2 (`Fraunces` e `Caveat` em `assets/fonts/` + fallback de sistema), tokens claro/escuro com terceira cor mostarda de lápis (`src/css/base/tokens.css`), texturas e doodles locais (`assets/img/textura/`, `assets/img/doodles/`), sistema de ícones autorais `pen-24` (`src/js/components/icons.js` e `assets/icons/ui/`), vinhetas de estado vazio (`src/js/components/art.js`) e gráficos locais em SVG/HTML/CSS.
+## Principais recursos
 
-## Arquitetura
+- **Início:** resumo interativo do dia com tarefas, hábitos, planos e momentos recentes.
+- **Diário (Bullet Journal):** 6 abas (`Resumo` com capa do mês, humor e gratidão; `Registros`; `Futuro`; `Coleções`; `Hábitos`; `Finanças` com gráfico local em SVG).
+- **Planos:** metas com etapas, barra de progresso e importação/exportação JSON validada.
+- **Momentos e Galeria:** grades responsivas com upload local de imagem raster em Momentos e visualizador em tela cheia.
+- **Áudios:** reprodução local de duas faixas sintéticas de demonstração.
+- **PWA offline-first:** Service Worker, fallback offline, fila de sincronização local e telas responsivas (desktop, tablet e mobile).
+- **Integrações:** catálogo conceitual marcado como `Em breve` (conectores externos desativados na demo).
 
-A aplicação adota uma arquitetura modular sem etapas de build:
+## Como rodar localmente
+
+Pré-requisito: **Node.js 20+** (usado apenas para servir arquivos estáticos e executar verificações; não há `node_modules`).
+
+```bash
+npm start
+```
+
+Depois, abra no navegador:
+
+- Aplicação demo: `http://127.0.0.1:8080/`
+- Vitrine estática: `http://127.0.0.1:8080/docs/showcase/`
+
+## Testes e verificações
+
+Toda a suíte usa recursos nativos do Node.js (`node:test`, `node:assert/strict` e `node --check`):
+
+```bash
+npm test               # Testes unitários, segurança, acessibilidade, PWA e servidor local
+npm run lint           # Verificação de sintaxe JS e validade dos JSONs
+npm run test:coverage  # Cobertura nativa (LCOV) e metas mínimas por camada
+npm run audit:deps     # Auditoria de zero dependências externas e workflows
+```
+
+## Estrutura resumida
 
 ```text
 nosso-cantinho-digital-demo/
-├── .github/
-│   ├── ISSUE_TEMPLATE/         # Formularios YAML de bug, melhoria e acessibilidade/docs
-│   ├── workflows/              # CI (matriz Node), CodeQL, Dependency Review e Release dry-run
-│   ├── CODEOWNERS              # Regras de revisao de codigo (@Jhefferson15)
-│   ├── LABELS.md               # Documentacao completa da taxonomia de labels
-│   ├── PULL_REQUEST_TEMPLATE.md
-│   ├── dependabot.yml          # Atualizacao semanal de GitHub Actions e ecossistema npm
-│   └── labels.json             # Catalogo estruturado de labels do repositorio
-├── assets/
-│   ├── audio/                  # Faixas sinteticas WAV locais para demonstracao
-│   ├── fonts/                  # Fontes locais SIL OFL (Fraunces e Caveat WOFF2 + OFL.txt)
-│   ├── icons/                  # Icones locais da PWA e sistema pen-24 (assets/icons/ui/)
-│   ├── img/
-│   │   ├── doodles/            # Doodles SVG em 1 cor aplicados via CSS mask-image
-│   │   ├── galeria/            # Imagens editoriais WebP da galeria
-│   │   ├── momentos/           # Imagens editoriais WebP dos cartoes de momentos
-│   │   └── textura/            # Granulado leve de papel claro e escuro SVG
-│   └── ATTRIBUTION.md          # Procedencia e licencas de midia, fontes e icones
-├── docs/                       # Estrategia de testes, threat model e ADRs
-├── scripts/
-│   ├── audit-dependencies.js   # Auditoria local de CDNs, zero deps e workflows
-│   ├── build-icons.js          # Gerador puro Node dos SVGs monocromaticos de assets/icons/ui/
-│   ├── coverage.js             # Relatorio de cobertura nativo e metas minimas
-│   ├── lint.js                 # Verificacao de sintaxe (node --check) e arquivos JSON
-│   └── serve.js                # Servidor HTTP estatico local sem dependencias
+├── index.html          # Shell principal da SPA e controles PWA
+├── manifest.json       # Manifesto PWA com caminhos relativos
+├── sw.js               # Service Worker (cache por tipo de recurso e offline)
+├── offline.html        # Página de fallback offline
 ├── src/
-│   ├── css/                    # Estilos globais, componentes e modulos do Bujo
-│   ├── js/
-│   │   ├── bujo/               # Controladores de interface de cada modulo do Bujo
-│   │   ├── components/         # Controladores de planos, diario, galeria, audio e entrada demo
-│   │   ├── core/               # Regras de negocio puras e testaveis (sem DOM)
-│   │   ├── moments/            # Servico de momentos, grade responsiva e modal local
-│   │   ├── router/             # Roteador hash-based e utilitarios de normalizacao
-│   │   ├── services/           # Seed ficticio, reset de demo e registro do Service Worker
-│   │   └── app.js              # Ponto de entrada da aplicacao
-│   └── pages/                  # Templates HTML carregados dinamicamente pelo roteador
-├── tests/                      # Testes automatizados nativos com node:test
-├── .editorconfig               # Padrao de codificacao, finais de linha e indentacao
-├── .gitattributes              # Normalizacao LF e marcacao de arquivos textuais/binarios
-├── CODE_OF_CONDUCT.md          # Codigo de conduta da comunidade
-├── CONTRIBUTING.md             # Guia de contribuicao e verificacoes locais
-├── index.html                  # Shell principal da SPA
-├── offline.html                # Pagina completa de fallback offline
-├── manifest.json               # Manifesto PWA com caminhos relativos
-├── package.json                # Scripts de execucao, lint, auditoria e testes
-├── sw.js                       # Service Worker com estrategias por tipo de recurso
-└── LICENSE                     # Licenca MIT
+│   ├── css/            # Tokens claro/escuro, layout e estilos dos módulos
+│   ├── js/             # Núcleo puro (core/), repositórios, serviços, roteador e UI
+│   └── pages/          # Fragmentos HTML das rotas e abas do Diário
+├── assets/             # Fontes locais SIL OFL, ícones pen-24, áudios WAV e imagens WebP
+├── docs/               # Documentação técnica, capturas e vitrine estática (docs/showcase/)
+├── scripts/            # Servidor local, lint, cobertura, ícones e auditoria
+└── tests/              # Suítes automatizadas em node:test
 ```
 
-### Roteamento e Compatibilidade com Subdiretórios
+## Documentação
 
-O roteador (`src/js/router/router.js` e `src/js/router/route-utils.js`) utiliza rotas baseadas em hash (`#/`, `#/momentos`, `#/galeria`, `#/planos`, `#/journal`, `#/audios`, `#/integrations`, `#/login`) e todos os assets, manifesto e Service Worker usam caminhos relativos (`./`). Isso permite apresentar o projeto em vitrine estática (como `https://usuario.github.io/repositorio/`, quando publicado como showcase) ou localmente na raiz.
+- [Vitrine estática (`docs/showcase/`)](./docs/showcase/README.md) — guia da vitrine ([index.html](./docs/showcase/index.html)) e futura publicação no GitHub Pages.
+- [Estratégia de testes](./docs/TESTING.md) — organização das suítes e metas mínimas de cobertura.
+- [Modelagem de ameaças](./docs/THREAT-MODEL.md) — fronteiras de confiança, matriz STRIDE e controles aplicados.
+- [Decisões arquiteturais (ADRs)](./docs/adr/README.md) — registros de arquitetura do frontend e persistência.
+- [Arquitetura técnica](./ARCHITECTURE.md) — camadas, roteamento por hash, PWA e trade-offs.
+- [Política de segurança](./SECURITY.md) — CSP, sanitização, proteção contra XSS/DOM Clobbering e limites.
+- [Guia de contribuição](./CONTRIBUTING.md), [Código de conduta](./CODE_OF_CONDUCT.md), [Changelog](./CHANGELOG.md) e [Procedência dos assets](./assets/ATTRIBUTION.md).
 
-## Como Executar Localmente
-
-Pré-requisito: **Node.js 20+** (utilizado apenas para o servidor estático local, lint e testes; o frontend roda diretamente no navegador sem instalação de pacotes externos).
-
-1. Na raiz do projeto, inicie o servidor estático embutido:
-   ```bash
-   npm start
-   ```
-2. Acesse no navegador:
-   ```text
-   http://127.0.0.1:8080
-   ```
-
-Opcionalmente, qualquer servidor HTTP estático (como Python `http.server` ou extensão Live Server) pode servir a raiz do projeto.
-
-## Como Rodar Testes e Verificação
-
-Os testes e verificações utilizam exclusivamente recursos nativos do Node.js (`node:test`, `node:assert/strict` e `node --check`), sem `node_modules`:
-
-- **Executar todos os testes unitários e de integridade:**
-  ```bash
-  npm test
-  ```
-- **Executar relatório de cobertura nativo (LCOV + tabela) e validar metas mínimas:**
-  ```bash
-  npm run test:coverage
-  ```
-- **Executar verificação de sintaxe JS e validade de JSON:**
-  ```bash
-  npm run lint
-  ```
-- **Executar auditoria local de dependências, CDNs e workflows:**
-  ```bash
-  npm run audit:deps
-  ```
-
-## Vitrine Estática e Separação de Ambientes
-
-- A pasta [docs/showcase/](./docs/showcase/index.html) contém uma página estática de apresentação (**vitrine**) alinhada aos tokens do redesign atual, destinada a apresentar proposta, funcionalidades, arquitetura, capturas reais da interface (`docs/showcase/assets/`) e assets locais existentes, stack, testes, roadmap e aviso de dados fictícios quando o GitHub Pages for ativado no futuro.
-- O GitHub Pages **ainda não está ativado** e, quando existir, servirá apenas a vitrine (não a aplicação como produto). Para rodar a aplicação localmente, utilize `npm start` na raiz (`http://127.0.0.1:8080/`) e acesse a vitrine em `http://127.0.0.1:8080/docs/showcase/`.
-- Consulte [docs/showcase/README.md](./docs/showcase/README.md) para detalhes sobre o futuro empacotamento da vitrine e onde a aplicação rodaria separadamente.
-
-## Documentação Adicional
-
-- [Vitrine Estática e Guia de Publicação](./docs/showcase/README.md): apresentação do projeto em `docs/showcase/`, fluxo futuro de GitHub Pages e execução separada da aplicação.
-- [Arquitetura e Decisões Técnicas](./ARCHITECTURE.md): detalhamento das camadas da SPA Vanilla JS, roteamento por hash, estratégia offline-first/PWA, acessibilidade, dependências externas conhecidas e trade-offs.
-- [Política de Segurança](./SECURITY.md): controles implementados (CSP, proteção contra XSS/DOM Clobbering, limites de importação JSON e sanitização de URLs).
-- [Threat Model](./docs/THREAT-MODEL.md): modelagem de ameaças, fronteiras de confiança, matriz STRIDE e riscos residuais da demonstração.
-- [Estratégia de Testes e Cobertura](./docs/TESTING.md): organização das suítes, testes de propriedade/fuzzing, regressão, cobertura nativa em Node.js e metas mínimas documentadas.
-- [Guia de Contribuição](./CONTRIBUTING.md): regras de estilo, privacidade, zero emojis e fluxo de PRs.
-- [Código de Conduta](./CODE_OF_CONDUCT.md): padrões de convivência e moderação da comunidade.
-- [Labels do Repositório](./.github/LABELS.md): taxonomia de classificação de issues, templates e Dependabot.
-- [Registro de Alterações](./CHANGELOG.md): resumo das funcionalidades, melhorias de acessibilidade, sanitização e testes implementados.
-
-## Licença
-
-Este projeto está licenciado sob a **Licença MIT**. Consulte o arquivo [LICENSE](./LICENSE) para mais detalhes.
-
-Titular: Jhefferson.
+Licença [MIT](./LICENSE) — titular: Jhefferson.
