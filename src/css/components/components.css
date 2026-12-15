@@ -1,0 +1,730 @@
+/* ---- COMPONENTES COMPARTILHADOS (§5) ---- */
+
+/* ---- BOTOES (§5.1) ---- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  min-height: var(--target);
+  padding: 0 var(--s-4);
+  border-radius: var(--r-ctl);
+  border: 1px solid transparent;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color 120ms var(--ease-out),
+    border-color 120ms var(--ease-out),
+    color 120ms var(--ease-out),
+    transform var(--dur-1) var(--ease-out);
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn--primary {
+  background-color: var(--primary);
+  color: var(--on-primary);
+}
+
+.btn--primary:hover:not(:disabled) {
+  background-color: var(--primary-hover);
+}
+
+.btn--primary:active:not(:disabled) {
+  background-color: var(--primary-active);
+}
+
+.btn--secondary {
+  background-color: var(--surface);
+  border-color: var(--border-input);
+  color: var(--text);
+}
+
+.btn--secondary:hover:not(:disabled) {
+  border-color: var(--text-2);
+  background-color: var(--hover);
+}
+
+.btn--ghost {
+  background-color: transparent;
+  color: var(--primary);
+}
+
+.btn--ghost:hover:not(:disabled) {
+  background-color: var(--hover);
+}
+
+.btn--danger {
+  background-color: var(--surface);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.btn--danger:hover:not(:disabled) {
+  background-color: var(--danger-soft);
+}
+
+.btn--danger-solid {
+  background-color: var(--danger-solid);
+  color: var(--on-danger);
+}
+
+.btn--danger-solid:hover:not(:disabled) {
+  filter: brightness(0.92);
+}
+
+.btn--icon {
+  width: var(--target);
+  min-width: var(--target);
+  height: var(--target);
+  min-height: var(--target);
+  padding: 0;
+  background-color: transparent;
+  color: var(--text-2);
+  border-radius: var(--r-ctl);
+}
+
+.btn--icon:hover:not(:disabled) {
+  background-color: var(--hover);
+  color: var(--text);
+}
+
+.btn--sm {
+  min-height: var(--target);
+  padding: 0 var(--s-3);
+  font-size: 14px;
+}
+
+.btn--lg {
+  min-height: 48px;
+  padding: 0 var(--s-5);
+}
+
+.btn--block {
+  width: 100%;
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  background-color: var(--sunken);
+  color: var(--text-3);
+  border-color: var(--border);
+  cursor: not-allowed;
+  opacity: 1;
+  transform: none;
+}
+
+@media (pointer: coarse), (max-width: 599px) {
+  .btn,
+  .btn--sm {
+    min-height: var(--target-mobile);
+    font-size: 16px;
+  }
+
+  .btn--icon {
+    width: var(--target-mobile);
+    min-width: var(--target-mobile);
+    height: var(--target-mobile);
+    min-height: var(--target-mobile);
+  }
+}
+
+/* ---- CARDS (§5.2) ---- */
+
+.ui-card {
+  position: relative;
+  background-color: var(--surface);
+  background-image: url("../../../assets/img/textura/papel.svg");
+  background-size: 256px 256px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  padding: var(--s-4);
+  box-shadow: var(--e-card), inset 0 -2px 0 var(--paper-edge);
+  text-align: left;
+}
+
+@media (prefers-color-scheme: dark) {
+  .ui-card {
+    background-image: url("../../../assets/img/textura/papel-escuro.svg");
+  }
+}
+
+@media (min-width: 600px) {
+  .ui-card {
+    padding: var(--s-5);
+  }
+}
+
+@media (min-width: 1024px) {
+  .ui-card {
+    padding: var(--s-6);
+  }
+}
+
+.ui-card--interactive {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 120ms var(--ease-out), box-shadow 120ms var(--ease-out);
+}
+
+.ui-card--interactive:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--e-lift), inset 0 -2px 0 var(--paper-edge);
+}
+
+@media (forced-colors: active) {
+  .ui-card {
+    background-image: none;
+    box-shadow: none;
+  }
+}
+
+.ui-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  margin-bottom: var(--s-4);
+}
+
+/* ---- INPUTS E FORMULARIOS (§5.3) ---- */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+}
+
+.field-label {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text-2);
+}
+
+.field-help {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text-3);
+}
+
+.field-error {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--danger);
+}
+
+.input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon {
+  position: absolute;
+  left: var(--s-3);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-3);
+  pointer-events: none;
+}
+
+.input,
+.textarea,
+.select {
+  width: 100%;
+  min-height: var(--target);
+  padding: 0 var(--s-3);
+  border: 1px solid var(--border-input);
+  border-radius: var(--r-ctl);
+  background-color: var(--surface);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.4;
+  transition: border-color 120ms var(--ease-out);
+}
+
+.input--with-icon {
+  padding-left: 40px;
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--text-3);
+}
+
+.input:hover:not(:disabled),
+.textarea:hover:not(:disabled),
+.select:hover:not(:disabled) {
+  border-color: var(--text-2);
+}
+
+.input:focus,
+.textarea:focus,
+.select:focus {
+  border-color: var(--primary);
+}
+
+.input[aria-invalid="true"],
+.textarea[aria-invalid="true"],
+.select[aria-invalid="true"],
+.field--error .input,
+.field--error .textarea,
+.field--error .select {
+  border-color: var(--danger);
+}
+
+.input:disabled,
+.textarea:disabled,
+.select:disabled {
+  background-color: var(--sunken);
+  color: var(--text-3);
+  border-color: var(--border);
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.textarea {
+  min-height: 96px;
+  padding: 10px var(--s-3);
+  resize: vertical;
+}
+
+.select {
+  appearance: none;
+  padding-right: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='rgb(79,72,62)' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 20px 20px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='rgb(184,174,158)' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  }
+}
+
+/* ---- CHECKBOX CUSTOMIZADO (§5.3) ---- */
+
+.ui-checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--target);
+  padding: 6px 0;
+  cursor: pointer;
+  color: var(--text);
+}
+
+.ui-checkbox {
+  appearance: none;
+  position: relative;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--border-input);
+  border-radius: 6px;
+  background-color: var(--surface);
+  cursor: pointer;
+  transition: background-color 120ms var(--ease-out), border-color 120ms var(--ease-out);
+}
+
+.ui-checkbox:hover:not(:disabled) {
+  border-color: var(--primary);
+}
+
+.ui-checkbox:checked {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+.ui-checkbox:checked::after {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 2px;
+  width: 5px;
+  height: 10px;
+  border-right: 2px solid var(--on-primary);
+  border-bottom: 2px solid var(--on-primary);
+  transform: rotate(45deg);
+}
+
+/* ---- SEGMENTED CONTROL (§5.3) ---- */
+
+.segmented {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 10px;
+  background-color: var(--sunken);
+  border: 1px solid var(--border);
+  gap: var(--s-1);
+}
+
+.segmented-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: var(--target);
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-2);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 120ms var(--ease-out), color 120ms var(--ease-out);
+}
+
+.segmented-item:hover {
+  color: var(--text);
+}
+
+.segmented-item.active,
+.segmented-item[aria-selected="true"],
+.segmented-item[aria-checked="true"] {
+  background-color: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+  box-shadow: var(--e1);
+}
+
+@media (pointer: coarse), (max-width: 599px) {
+  .segmented {
+    gap: var(--s-2);
+  }
+
+  .segmented-item {
+    min-width: var(--target-mobile);
+    min-height: var(--target-mobile);
+  }
+}
+
+/* ---- CHIPS E SELOS ---- */
+
+.ui-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 0 var(--s-3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-pill);
+  background-color: var(--surface);
+  color: var(--text-2);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.ui-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: var(--r-sm);
+  background-color: var(--sunken);
+  color: var(--text-2);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ---- BARRA DE PROGRESSO (§5.8) ---- */
+
+.ui-progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.ui-progress-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 4px 2px 2px 4px;
+  background-color: var(--track);
+  overflow: hidden;
+}
+
+.ui-progress-track--lg {
+  height: 12px;
+  border-radius: 6px 3px 3px 6px;
+}
+
+.ui-progress-fill {
+  height: 100%;
+  width: 0%;
+  background-color: var(--primary);
+  border-radius: inherit;
+  clip-path: polygon(0 0, 100% 12%, 98% 100%, 0 100%);
+  transition: width var(--dur-5) var(--ease-out);
+}
+
+.ui-progress-track.is-complete .ui-progress-fill,
+.ui-progress-fill--complete {
+  background-color: var(--success);
+}
+
+.ui-progress-stat {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--text);
+}
+
+@media (min-width: 1024px) {
+  .ui-progress-stat {
+    font-size: 32px;
+  }
+}
+
+.ui-progress-meta {
+  font-size: 14px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--text-2);
+}
+
+/* ---- ESTADOS VAZIOS (§5.13) ---- */
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--s-8) var(--s-4);
+  gap: var(--s-3);
+}
+
+.empty-state-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background-color: var(--sunken);
+  color: var(--text-3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.empty-state-art {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  margin-bottom: var(--s-1);
+}
+
+.empty-state-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+.empty-state-hand {
+  font-family: var(--font-hand);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--text-2);
+  margin: 0;
+}
+
+.empty-state-text {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text-2);
+  max-width: 40ch;
+}
+
+/* ---- POPOVER DE ACOES (§5.6) ---- */
+
+.ui-popover {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  box-shadow: var(--e-lift);
+  padding: 6px;
+  min-width: 200px;
+}
+
+.ui-popover-item {
+  width: 100%;
+  min-height: var(--target);
+  padding: 0 var(--s-3);
+  border: none;
+  background: transparent;
+  border-radius: var(--r-sm);
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ui-popover-item:hover {
+  background-color: var(--hover);
+}
+
+@media (max-width: 599px) {
+  .ui-popover-item {
+    min-height: 56px;
+    font-size: 16px;
+  }
+}
+
+.ui-popover-divider {
+  height: 1px;
+  background-color: var(--border);
+  margin: var(--s-1) 0;
+  border: 0;
+}
+
+.ui-popover-item--danger {
+  color: var(--danger);
+}
+
+.ui-popover-item--danger:hover {
+  background-color: var(--danger-soft);
+}
+
+/* ---- FAB UNICO MOBILE (G3) ---- */
+
+.fab {
+  position: fixed;
+  right: var(--s-4);
+  bottom: calc(var(--bottombar-h) + env(safe-area-inset-bottom) + var(--s-4));
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: var(--primary);
+  color: var(--on-primary);
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--e2);
+  cursor: pointer;
+  z-index: var(--z-fab);
+  transition:
+    background-color 120ms var(--ease-out),
+    transform var(--dur-1) var(--ease-out);
+}
+
+.fab[hidden] {
+  display: none;
+}
+
+.fab:hover {
+  background-color: var(--primary-hover);
+}
+
+.fab:active {
+  background-color: var(--primary-active);
+  transform: scale(0.98);
+}
+
+@media (min-width: 600px) {
+  .fab {
+    display: none;
+  }
+}
+
+/* ---- DOODLES E FITAS WASHI DO CADERNO (SECAO 3.2) ---- */
+
+.doodle {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  pointer-events: none;
+  background-color: var(--ink-faint);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+.doodle--ramo {
+  width: 96px;
+  height: 64px;
+  background-color: transparent;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.doodle--ramo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--ink-faint);
+  -webkit-mask: url("../../../assets/img/doodles/ramo.svg") center / contain no-repeat;
+  mask: url("../../../assets/img/doodles/ramo.svg") center / contain no-repeat;
+}
+
+.doodle--ramo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--accent);
+  -webkit-mask: url("../../../assets/img/doodles/ramo-bagas.svg") center / contain no-repeat;
+  mask: url("../../../assets/img/doodles/ramo-bagas.svg") center / contain no-repeat;
+}
+
+.washi-tape {
+  display: block;
+  width: 56px;
+  height: 16px;
+  border-radius: var(--r-xs);
+  pointer-events: none;
+  opacity: 0.9;
+  -webkit-mask: url("../../../assets/img/doodles/fita-washi.svg") center / 100% 100% no-repeat;
+  mask: url("../../../assets/img/doodles/fita-washi.svg") center / 100% 100% no-repeat;
+}
+
+.washi-tape--teal {
+  background-color: var(--wash-teal);
+}
+
+.washi-tape--terra {
+  background-color: var(--wash-terra);
+}
+
+.washi-tape--ochre {
+  background-color: var(--wash-ochre);
+}
+
+@media (forced-colors: active) {
+  .doodle,
+  .washi-tape {
+    display: none;
+  }
+}

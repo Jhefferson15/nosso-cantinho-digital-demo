@@ -1,0 +1,438 @@
+/* ---- PAGINA DE ENTRADA DEMO: CAPA DE CADERNO (SECAO 3.7) ---- */
+
+.login-shell {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: 1fr;
+  background-color: var(--bg);
+}
+
+.login-aside {
+  display: none;
+}
+
+.login-main {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  padding: 0;
+  background-color: var(--bg);
+}
+
+/* ---- FAIXA DE CAPA MOBILE / TABLET (< 1024px) ---- */
+
+.login-mobile-cover {
+  position: relative;
+  height: 168px;
+  padding: var(--s-5) var(--s-4);
+  background-color: var(--login-panel-bg);
+  background-image:
+    repeating-linear-gradient(0deg, var(--login-panel-dot) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, var(--login-panel-dot) 0 1px, transparent 1px 3px);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  overflow: hidden;
+}
+
+.login-mobile-elastic {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 34px;
+  height: 12px;
+  background-color: var(--accent);
+  box-shadow: inset 0 2px 3px rgb(var(--shadow-rgb) / 0.25);
+  pointer-events: none;
+}
+
+.login-cover-ramo {
+  position: absolute;
+  right: var(--s-4);
+  bottom: 18px;
+  width: 72px;
+  height: 48px;
+  opacity: 0.78;
+  pointer-events: none;
+}
+
+.login-cover-ramo::before {
+  background-color: var(--login-panel-muted);
+}
+
+.login-cover-label {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: 8px 14px;
+  border-radius: var(--r-note);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--e-lift);
+  transform: rotate(-1.5deg);
+  text-decoration: none;
+  min-height: var(--target-mobile);
+}
+
+.login-brand-icon-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary);
+}
+
+.login-brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.login-brand-title {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--text);
+}
+
+.login-brand-sub {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  color: var(--text-2);
+}
+
+/* ---- FOLHA DO FORMULARIO (MOBILE E TABLET) ---- */
+
+.login-card {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  margin-top: -24px;
+  padding: var(--s-6) var(--s-4) var(--s-8);
+  border-radius: var(--r-sheet) var(--r-sheet) 0 0;
+  border-top: 1px solid var(--border);
+  background-color: var(--surface);
+  background-image:
+    radial-gradient(var(--dot-color) 1px, transparent 1px),
+    url("../../../assets/img/textura/papel.svg");
+  background-size: 24px 24px, 256px 256px;
+  box-shadow: var(--e-sheet);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  flex: 1 1 auto;
+}
+
+@media (prefers-color-scheme: dark) {
+  .login-card {
+    background-image:
+      radial-gradient(var(--dot-color) 1px, transparent 1px),
+      url("../../../assets/img/textura/papel-escuro.svg");
+  }
+}
+
+.login-hand-kicker {
+  font-family: var(--font-hand);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--accent-ink);
+  margin: 0;
+}
+
+.login-card h1 {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 600;
+  font-variation-settings: "SOFT" 100, "WONK" 0;
+  line-height: 1.08;
+  text-align: left;
+  margin: 0;
+}
+
+.login-subtitle {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-2);
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text-2);
+  margin: 0;
+}
+
+.login-subtitle-icon {
+  margin-top: 2px;
+  color: var(--primary);
+  flex: none;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  margin-top: var(--s-1);
+}
+
+.login-form .field-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.login-label-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  flex: none;
+}
+
+.login-submit-btn {
+  min-height: 52px;
+  border-radius: var(--r-ctl);
+}
+
+/* ---- TABLET (600px - 1023px): FAIXA 200px + FOLHA CENTRALIZADA 480px PICOTADA ---- */
+
+@media (min-width: 600px) and (max-width: 1023px) {
+  .login-main {
+    align-items: center;
+    padding-bottom: var(--s-10);
+  }
+
+  .login-mobile-cover {
+    width: 100%;
+    height: 200px;
+    justify-content: center;
+    padding: var(--s-6);
+  }
+
+  .login-cover-ramo {
+    width: 88px;
+    height: 58px;
+    right: var(--s-8);
+    bottom: 24px;
+  }
+
+  .login-card {
+    flex: 0 0 auto;
+    max-width: 480px;
+    margin-top: -28px;
+    padding: calc(var(--s-8) + 6px) var(--s-8) var(--s-8);
+    border: 1px solid var(--border);
+    border-radius: 0 0 var(--r-sheet) var(--r-sheet);
+    clip-path: polygon(
+      0 6px, 4% 0, 8% 6px, 12% 0, 16% 6px, 20% 0, 24% 6px, 28% 0,
+      32% 6px, 36% 0, 40% 6px, 44% 0, 48% 6px, 52% 0, 56% 6px, 60% 0,
+      64% 6px, 68% 0, 72% 6px, 76% 0, 80% 6px, 84% 0, 88% 6px, 92% 0,
+      96% 6px, 100% 0, 100% 100%, 0 100%
+    );
+  }
+
+  .login-card h1 {
+    font-size: 38px;
+  }
+}
+
+/* ---- DESKTOP (>= 1024px): CAPA DE CADERNO + FOLHA MESA DE DOIS ---- */
+
+@media (min-width: 1024px) {
+  .login-shell {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .login-aside {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--s-5);
+    min-height: 100dvh;
+    padding: var(--s-8) var(--s-10);
+    background-color: var(--login-panel-bg);
+    background-image:
+      repeating-linear-gradient(0deg, var(--login-panel-dot) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(90deg, var(--login-panel-dot) 0 1px, transparent 1px 3px);
+    color: var(--login-panel-text);
+    overflow: hidden;
+  }
+
+  .login-cover-elastic {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 78%;
+    width: 14px;
+    background-color: var(--accent);
+    box-shadow: inset 2px 0 4px rgb(0 0 0 / 0.24), inset -1px 0 0 rgb(255 255 255 / 0.14);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .login-aside-top {
+    position: relative;
+    z-index: 2;
+  }
+
+  .login-brand-title {
+    font-size: 36px;
+  }
+
+  .login-art-frame {
+    position: relative;
+    z-index: 2;
+    margin: 0 auto;
+    width: min(360px, 100%);
+  }
+
+  .login-art-frame::before {
+    content: '';
+    position: absolute;
+    inset: 6px -6px -6px 6px;
+    border-radius: var(--r-sheet);
+    background-color: var(--paper-edge);
+    border: 1px solid var(--border);
+    transform: rotate(-1deg);
+    pointer-events: none;
+  }
+
+  .login-art-sheet {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    max-height: 410px;
+    padding: var(--s-5) var(--s-4);
+    border-radius: var(--r-sheet);
+    border: 1px solid var(--border);
+    background-color: var(--surface);
+    background-image:
+      radial-gradient(var(--dot-color) 1px, transparent 1px),
+      url("../../../assets/img/textura/papel.svg"),
+      linear-gradient(225deg, var(--login-panel-bg) 14px, var(--paper-edge) 15px, transparent 20px);
+    background-size: 24px 24px, 256px 256px, 32px 32px;
+    background-position: 0 0, 0 0, top right;
+    background-repeat: repeat, repeat, no-repeat;
+    box-shadow: var(--e-sheet);
+    transform: rotate(1.2deg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .login-art-sheet {
+      background-image:
+        radial-gradient(var(--dot-color) 1px, transparent 1px),
+        url("../../../assets/img/textura/papel-escuro.svg"),
+        linear-gradient(225deg, var(--login-panel-bg) 14px, var(--paper-edge) 15px, transparent 20px);
+    }
+  }
+
+  .login-art-tape {
+    position: absolute;
+    top: -8px;
+    left: var(--s-6);
+    transform: rotate(-3deg);
+    z-index: 2;
+  }
+
+  .login-art-svg {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 240 / 280;
+    max-width: 280px;
+    max-height: 350px;
+  }
+
+  .login-aside-body {
+    position: relative;
+    z-index: 2;
+    max-width: 440px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-4);
+  }
+
+  .login-aside-headline {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--login-panel-text);
+    margin: 0;
+  }
+
+  .login-aside-promises {
+    list-style: none;
+    padding: var(--s-3) 0 0;
+    margin: 0;
+    border-top: 1px solid var(--login-panel-border);
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-2);
+  }
+
+  .login-aside-promises li {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--login-panel-muted);
+  }
+
+  .login-aside-promises .app-icon {
+    color: var(--login-panel-text);
+  }
+
+  .login-mobile-cover {
+    display: none;
+  }
+
+  .login-main {
+    justify-content: center;
+    align-items: center;
+    padding: var(--s-10);
+  }
+
+  .login-card {
+    flex: 0 0 auto;
+    max-width: 420px;
+    margin-top: 0;
+    padding: var(--s-8);
+    border: 1px solid var(--border);
+    border-radius: var(--r-sheet);
+    box-shadow: var(--e-lift);
+  }
+
+  .login-card h1 {
+    font-size: 38px;
+  }
+}
+
+@media (forced-colors: active) {
+  .login-aside,
+  .login-mobile-cover,
+  .login-card,
+  .login-art-sheet {
+    background-image: none;
+    box-shadow: none;
+    transform: none;
+    clip-path: none;
+  }
+
+  .login-cover-elastic,
+  .login-mobile-elastic,
+  .login-art-frame::before {
+    display: none;
+  }
+}

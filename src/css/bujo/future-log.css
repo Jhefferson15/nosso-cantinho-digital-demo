@@ -1,0 +1,139 @@
+/* ---- DIARIO: REGISTRO FUTURO (§2.7) ---- */
+
+.future-log-page {
+  width: 100%;
+}
+
+.future-log-surface {
+  max-width: 720px;
+  padding: var(--s-2) var(--s-4);
+}
+
+@media (min-width: 600px) {
+  .future-log-surface {
+    padding: var(--s-3) var(--s-6);
+  }
+}
+
+.future-log-list-surface {
+  display: flex;
+  flex-direction: column;
+}
+
+.future-log-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding: var(--s-3) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.future-log-section:last-child {
+  border-bottom: none;
+}
+
+.future-log-section--empty {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  min-height: 48px;
+  padding: var(--s-2) 0;
+}
+
+.future-log-month-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text);
+  margin: 0;
+}
+
+.future-log-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+
+.future-log-item {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: var(--target);
+  padding: 2px 0;
+}
+
+.future-log-bullet {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  flex: none;
+}
+
+.future-log-item-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--text);
+  word-break: break-word;
+}
+
+.future-log-edit-btn {
+  opacity: 0.78;
+  flex: none;
+  transition: opacity 120ms var(--ease-out), background-color 120ms var(--ease-out);
+}
+
+.future-log-item:hover .future-log-edit-btn,
+.future-log-item:focus-within .future-log-edit-btn,
+.future-log-edit-btn:focus-visible {
+  opacity: 1;
+}
+
+@media (pointer: coarse), (max-width: 599px) {
+  .future-log-edit-btn {
+    opacity: 1;
+  }
+}
+
+.future-log-add-btn {
+  min-height: 48px;
+  align-self: flex-start;
+  flex: none;
+}
+
+.future-log-section--empty .future-log-add-btn {
+  align-self: center;
+}
+
+.future-log-dialog-footer {
+  justify-content: space-between;
+  align-items: center;
+}
+
+.future-log-dialog-actions {
+  display: flex;
+  gap: var(--s-3);
+  margin-left: auto;
+}
+
+@media (max-width: 599px) {
+  .future-log-dialog-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2);
+  }
+
+  .future-log-dialog-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s-3);
+  }
+}

@@ -1,0 +1,299 @@
+/* ---- DIARIO: REGISTROS E CALENDARIO (§2.7) ---- */
+
+.log-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--s-4);
+  align-items: start;
+}
+
+.log-week-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-1);
+  margin-bottom: var(--s-2);
+  padding-inline: 0;
+}
+
+.log-week-bar .calendar-header {
+  flex: 1 1 auto;
+  min-width: 0;
+  gap: 2px;
+}
+
+.log-week-label {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
+.log-month-toggle {
+  min-height: var(--target-mobile);
+  min-width: var(--target-mobile);
+  padding: 0 var(--s-2);
+  gap: var(--s-1);
+  flex: none;
+  font-size: 14px;
+}
+
+.log-month-toggle[aria-expanded="true"] .app-icon,
+.log-month-toggle[aria-expanded="true"] .app-icon-slot {
+  transform: rotate(180deg);
+}
+
+.log-week-strip {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0;
+  margin-inline: calc(-1 * var(--s-2));
+}
+
+.log-week-cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 40px;
+  min-height: 56px;
+  padding: var(--s-1) 0;
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background-color: transparent;
+  color: var(--text);
+  font-family: var(--font-sans);
+  cursor: pointer;
+}
+
+.log-week-cell-dow {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.log-week-cell-num {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  min-height: 28px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.log-week-cell.today {
+  border-color: transparent;
+}
+
+.log-week-cell.today .log-week-cell-num::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background-color: var(--accent);
+  -webkit-mask: url("../../../assets/img/doodles/anel-caneta.svg") center / contain no-repeat;
+  mask: url("../../../assets/img/doodles/anel-caneta.svg") center / contain no-repeat;
+  pointer-events: none;
+}
+
+.log-week-cell.selected {
+  background-color: var(--wash-teal);
+  color: var(--primary-ink);
+}
+
+.log-week-cell.selected .log-week-cell-dow {
+  color: var(--primary-ink);
+  font-weight: 700;
+}
+
+.log-week-cell.selected .calendar-day-dot {
+  background-color: var(--accent);
+}
+
+@media (max-width: 599px) {
+  .log-month-panel.is-collapsed {
+    display: none;
+  }
+
+  .log-month-panel:not(.is-collapsed) {
+    margin-top: var(--s-3);
+    padding-top: var(--s-3);
+    border-top: 1px solid var(--border);
+  }
+}
+
+@media (min-width: 600px) {
+  .log-week-bar,
+  .log-week-strip {
+    display: none;
+  }
+
+  .log-layout {
+    gap: var(--s-5);
+  }
+
+  .log-calendar-card {
+    max-width: 420px;
+    width: 100%;
+    margin-inline: auto;
+  }
+}
+
+@media (min-width: 1024px) {
+  .log-layout {
+    grid-template-columns: 360px 1fr;
+    gap: var(--s-6);
+  }
+
+  .log-calendar-card {
+    max-width: 360px;
+    margin-inline: 0;
+  }
+}
+
+.log-calendar-card .calendar-header {
+  margin-bottom: var(--s-4);
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0;
+  text-align: center;
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  overflow: hidden;
+}
+
+.calendar-weekday {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  padding: var(--s-2) 0;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.calendar-day {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 44px;
+  min-height: 44px;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 0;
+  border: none;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background-color: transparent;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 120ms var(--ease-out), color 120ms var(--ease-out);
+}
+
+@media (min-width: 1024px) {
+  .calendar-day {
+    min-width: 48px;
+    min-height: 48px;
+  }
+}
+
+@media (max-width: 599px) {
+  .log-calendar-card {
+    padding: var(--s-4) var(--s-2);
+  }
+
+  .log-calendar-card .calendar-header {
+    padding-inline: var(--s-2);
+  }
+
+  .log-calendar-card .calendar-grid {
+    margin-inline: calc(-1 * var(--s-2));
+    border-left: none;
+    border-radius: 0;
+  }
+
+  .log-calendar-card .calendar-weekday:last-child,
+  .log-calendar-card .calendar-day:nth-child(7n) {
+    border-right: none;
+  }
+}
+
+@media (min-width: 356px) and (max-width: 599px) {
+  .log-week-cell,
+  .log-calendar-card .calendar-day {
+    min-width: var(--target-mobile);
+    min-height: var(--target-mobile);
+  }
+}
+
+button.calendar-day:hover {
+  background-color: var(--hover);
+}
+
+button.calendar-day:focus-visible {
+  z-index: 2;
+}
+
+.calendar-day.other-month {
+  color: var(--text-3);
+  opacity: 0.6;
+  cursor: default;
+}
+
+button.calendar-day.today {
+  font-weight: 700;
+  color: var(--text);
+}
+
+button.calendar-day.today::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 36px;
+  height: 36px;
+  transform: translate(-50%, -50%);
+  background-color: var(--accent);
+  -webkit-mask: url("../../../assets/img/doodles/anel-caneta.svg") center / contain no-repeat;
+  mask: url("../../../assets/img/doodles/anel-caneta.svg") center / contain no-repeat;
+  pointer-events: none;
+}
+
+button.calendar-day.selected {
+  background-color: var(--wash-teal);
+  color: var(--primary-ink);
+  font-weight: 700;
+}
+
+button.calendar-day.selected .calendar-day-dot {
+  background-color: var(--accent);
+}
+
+.log-entries-head {
+  padding-bottom: var(--s-3);
+  border-bottom: 1px solid var(--border);
+}

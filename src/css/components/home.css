@@ -1,0 +1,372 @@
+/* ---- PAGINA INICIO: PAINEL DE HOJE (2.4) ---- */
+
+.home-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+@media (min-width: 600px) {
+  .home-page {
+    gap: var(--s-4);
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-page {
+    gap: var(--s-5);
+  }
+}
+
+.home-header {
+  position: relative;
+  align-items: center;
+  margin-bottom: 0;
+}
+
+.home-header-ramo {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .home-header-ramo {
+    display: inline-block;
+    width: 64px;
+    height: 44px;
+  }
+}
+
+.home-header .home-greeting-title {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 600;
+  font-variation-settings: "SOFT" 100, "WONK" 0;
+  line-height: 1.15;
+  color: var(--text);
+}
+
+.home-header .home-greeting-title::after {
+  width: 84px;
+}
+
+.home-greeting-name {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--primary-ink);
+}
+
+@media (min-width: 600px) {
+  .home-header .home-greeting-title {
+    font-size: 36px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-header .home-greeting-title {
+    font-size: 40px;
+  }
+}
+
+.home-greeting-date {
+  font-family: var(--font-hand);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--text-2);
+  margin-top: 4px;
+}
+
+@media (min-width: 600px) {
+  .home-greeting-date {
+    margin-top: 6px;
+  }
+}
+
+@media (max-width: 599px) {
+  .home-page {
+    gap: 10px;
+  }
+
+  .home-header-actions {
+    display: none;
+  }
+}
+
+/* ---- GRID DE CARDS ---- */
+
+.home-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--s-3);
+  align-items: start;
+}
+
+@media (min-width: 600px) {
+  .home-grid {
+    gap: var(--s-4);
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-grid {
+    grid-template-columns: 7fr 5fr;
+    gap: var(--s-6);
+  }
+}
+
+.home-col-main,
+.home-col-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  min-width: 0;
+}
+
+@media (min-width: 600px) {
+  .home-col-main,
+  .home-col-side {
+    gap: var(--s-4);
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-col-main,
+  .home-col-side {
+    gap: var(--s-5);
+  }
+}
+
+.home-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--s-4);
+}
+
+.home-card--taped {
+  margin-top: var(--s-2);
+}
+
+.home-card-tape {
+  position: absolute;
+  top: -8px;
+}
+
+.home-card-tape--left {
+  left: var(--s-4);
+  transform: rotate(-3deg);
+}
+
+.home-card-tape--right {
+  right: var(--s-4);
+  transform: rotate(2.5deg);
+}
+
+@media (min-width: 1024px) {
+  .home-card {
+    padding: var(--s-5);
+  }
+}
+
+.home-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  min-height: 28px;
+}
+
+.home-card-title {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.home-card-meta {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+
+.home-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: var(--target);
+  padding-inline: var(--s-2);
+}
+
+.home-card-link-text {
+  text-decoration: underline dotted var(--border-strong);
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 599px) {
+  .home-card-link {
+    min-height: var(--target-mobile);
+  }
+}
+
+.home-card-footer {
+  display: flex;
+  justify-content: flex-start;
+  padding-top: var(--s-1);
+}
+
+.home-empty-row {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+  padding: var(--s-2) 0;
+}
+
+.home-empty-text {
+  font-size: 14px;
+  color: var(--text-2);
+}
+
+/* ---- HABITOS DE HOJE ---- */
+
+.home-habits-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.home-habit-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  min-height: 48px;
+  border-bottom: 1px solid var(--border);
+}
+
+.home-habit-row:last-child {
+  border-bottom: none;
+}
+
+.home-habit-name {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--text);
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.home-habit-toggle {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0;
+  border: none;
+  border-radius: var(--r-sm);
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex: none;
+}
+
+.home-habit-toggle:hover {
+  background-color: var(--hover);
+}
+
+.home-habit-check {
+  width: 24px;
+  height: 24px;
+  color: var(--text-3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 120ms var(--ease-out);
+}
+
+.home-habit-toggle.is-done .home-habit-check {
+  color: var(--primary);
+}
+
+/* ---- PLANOS NA HOME ---- */
+
+.home-plans-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.home-plan-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 48px;
+  padding: var(--s-2) var(--s-3);
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  background-color: var(--surface-2);
+  text-decoration: none;
+  color: var(--text);
+  transition: background-color 120ms var(--ease-out), border-color 120ms var(--ease-out);
+}
+
+.home-plan-row:hover {
+  background-color: var(--hover);
+  border-color: var(--border-strong);
+}
+
+.home-plan-title {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.home-plan-meta {
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.home-plan-track {
+  height: 8px;
+}
+
+/* ---- MOMENTOS RECENTES ---- */
+
+.home-moments-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-2);
+}
+
+.home-moment-link {
+  display: block;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background-color: var(--surface-2);
+}
+
+.home-moment-link:hover {
+  border-color: var(--border-strong);
+}
+
+.home-moment-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

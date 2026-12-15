@@ -1,0 +1,234 @@
+/* ---- DIARIO: COLECOES (§6.6) ---- */
+
+.collections-page {
+  width: 100%;
+}
+
+.collections-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--s-4);
+  align-items: start;
+}
+
+@media (max-width: 599px) {
+  .collections-detail-card {
+    display: none;
+  }
+}
+
+@media (min-width: 600px) {
+  .collections-layout {
+    grid-template-columns: 240px 1fr;
+    gap: var(--s-5);
+  }
+}
+
+@media (min-width: 1024px) {
+  .collections-layout {
+    grid-template-columns: 280px 1fr;
+    gap: var(--s-6);
+  }
+}
+
+.collections-list-head,
+.collection-detail-head {
+  padding-bottom: var(--s-3);
+  border-bottom: 1px solid var(--border);
+}
+
+.collections-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+
+.collection-list-item {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  border-radius: var(--r-sm);
+  border-left: 3px solid transparent;
+  transition: background-color 120ms var(--ease-out), border-color 120ms var(--ease-out);
+}
+
+.collection-list-item:hover {
+  background-color: var(--hover);
+}
+
+.collection-list-item.active {
+  background-color: var(--primary-soft);
+  border-left-color: var(--accent);
+}
+
+.collection-select-btn {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 56px;
+  padding: var(--s-2) var(--s-3);
+  border: none;
+  background: transparent;
+  border-radius: var(--r-sm);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--s-3);
+  text-align: left;
+  cursor: pointer;
+  color: var(--text);
+}
+
+.collection-select-icon {
+  color: var(--text-2);
+  flex: none;
+}
+
+.collection-list-item.active .collection-select-icon {
+  color: var(--primary-ink);
+}
+
+.collection-select-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1 1 auto;
+  gap: 2px;
+}
+
+.collection-select-name {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.3;
+  word-break: break-word;
+}
+
+.collection-list-item.active .collection-select-name {
+  font-weight: 600;
+  color: var(--primary-ink);
+}
+
+.collection-select-count {
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--text-3);
+}
+
+.collection-list-item.active .collection-select-count,
+.collection-list-item.active .collection-select-chevron {
+  color: var(--primary-ink);
+}
+
+.collection-select-chevron {
+  color: var(--text-3);
+  flex: none;
+}
+
+.collection-detail-actions,
+.collection-sheet-header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  flex: none;
+}
+
+.collection-more-anchor {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.collection-detail-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + var(--s-2));
+  z-index: calc(var(--z-nav) + 20);
+  min-width: 196px;
+  display: flex;
+  flex-direction: column;
+}
+
+.collection-detail-menu.hidden {
+  display: none;
+}
+
+.collection-menu-danger {
+  color: var(--danger);
+}
+
+.collection-menu-danger:hover {
+  background-color: var(--danger-soft);
+}
+
+.delete-item-btn {
+  flex: none;
+  opacity: 0.72;
+}
+
+.collection-item-row:hover .delete-item-btn,
+.collection-item-row:focus-within .delete-item-btn {
+  opacity: 1;
+}
+
+.delete-item-btn:hover {
+  background-color: var(--danger-soft);
+  color: var(--danger);
+}
+
+.collection-detail-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text);
+  word-break: break-word;
+}
+
+.collection-item-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.collection-item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  min-height: 48px;
+  padding: var(--s-2) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.collection-item-row:last-child {
+  border-bottom: none;
+}
+
+.collection-item-text {
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--text);
+  word-break: break-word;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.collection-empty-li,
+.collection-item-empty-li {
+  list-style: none;
+}
+
+@media (max-width: 599px) {
+  .collection-mobile-panel {
+    height: 90dvh;
+    max-height: 90dvh;
+  }
+
+  .collection-mobile-body {
+    padding: var(--s-4);
+  }
+}

@@ -1,0 +1,284 @@
+/* ---- DIARIO: FINANCAS (§2.7) ---- */
+
+.finances-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+@media (min-width: 600px) {
+  .finances-page {
+    gap: var(--s-5);
+  }
+}
+
+.finances-month-bar {
+  margin-bottom: 0;
+}
+
+.finances-summary-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.finances-balance-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  padding-bottom: var(--s-3);
+  border-bottom: 1px solid var(--border);
+}
+
+.finances-flow-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-3);
+}
+
+.finances-flow-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  min-width: 0;
+}
+
+.summary-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text-3);
+  margin: 0;
+}
+
+.summary-flow-icon--income {
+  color: var(--success);
+}
+
+.summary-flow-icon--expense {
+  color: var(--danger);
+}
+
+.summary-balance-value {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--text);
+  margin: 0;
+  white-space: nowrap;
+}
+
+@media (min-width: 1024px) {
+  .finances-summary-card {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-6);
+  }
+
+  .finances-balance-block {
+    padding-bottom: 0;
+    border-bottom: none;
+    padding-right: var(--s-6);
+    border-right: 1px solid var(--border);
+    flex: 0 0 auto;
+  }
+
+  .finances-flow-columns {
+    flex: 1 1 auto;
+    gap: var(--s-6);
+  }
+
+  .summary-balance-value {
+    font-size: 32px;
+  }
+}
+
+.summary-balance-value.is-positive,
+.summary-flow-value--income {
+  color: var(--success);
+}
+
+.summary-balance-value.is-negative,
+.summary-flow-value--expense {
+  color: var(--danger);
+}
+
+.summary-flow-value {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  margin: 0;
+}
+
+.finances-content-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--s-4);
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .finances-content-grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--s-6);
+  }
+}
+
+.finances-chart-head {
+  padding-bottom: var(--s-3);
+  border-bottom: 1px solid var(--border);
+}
+
+.finances-chart-desktop-title {
+  display: none;
+}
+
+.finances-chart-toggle {
+  width: 100%;
+  min-height: 48px;
+  justify-content: space-between;
+  padding: 0 var(--s-1);
+  color: var(--text);
+  font-size: 16px;
+}
+
+.finances-chart-toggle-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.finances-chart-toggle[aria-expanded="true"] .finances-chart-toggle-chevron {
+  transform: rotate(180deg);
+}
+
+@media (max-width: 1023px) {
+  .finances-chart-head {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .finances-chart-body.is-collapsed {
+    display: none;
+  }
+
+  .finances-chart-body:not(.is-collapsed) {
+    margin-top: var(--s-3);
+    padding-top: var(--s-3);
+    border-top: 1px solid var(--border);
+  }
+}
+
+@media (min-width: 1024px) {
+  .finances-chart-desktop-title {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+  }
+
+  .finances-chart-toggle {
+    display: none;
+  }
+
+  .finances-chart-body.is-collapsed {
+    display: block;
+  }
+}
+
+.finances-type-segmented {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+/* ---- LISTA DE TRANSACOES ---- */
+
+.transactions-head {
+  padding-bottom: var(--s-3);
+  border-bottom: 1px solid var(--border);
+}
+
+.transactions-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.transaction-empty-li {
+  list-style: none;
+}
+
+.transaction-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+  min-height: 64px;
+  padding: var(--s-2) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.transaction-item:last-child {
+  border-bottom: none;
+}
+
+.transaction-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.transaction-desc {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--text);
+  word-break: break-word;
+}
+
+.transaction-kind {
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--text-3);
+}
+
+.transaction-item .amount {
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex: none;
+}
+
+.transaction-item.income .amount {
+  color: var(--success);
+}
+
+.transaction-item.expense .amount {
+  color: var(--danger);
+}
+
+.delete-trx-btn {
+  flex: none;
+  opacity: 0.78;
+}
+
+.transaction-item:hover .delete-trx-btn,
+.transaction-item:focus-within .delete-trx-btn {
+  opacity: 1;
+}
+
+.delete-trx-btn:hover {
+  background-color: var(--danger-soft);
+  color: var(--danger);
+}

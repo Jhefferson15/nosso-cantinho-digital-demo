@@ -1,0 +1,53 @@
+<div id="moments-container" class="moments-page">
+    <header class="page-head">
+        <div class="page-head-main">
+            <h1>Momentos</h1>
+            <p id="moments-count-subtitle" class="page-subtitle tabular-nums">4 momentos</p>
+        </div>
+        <div class="page-head-actions">
+            <button type="button" id="desktop-add-moment-btn" class="btn btn--primary">
+                <span class="app-icon-slot icon--20" data-icon="plus" aria-hidden="true"></span>
+                <span>Novo momento</span>
+            </button>
+        </div>
+    </header>
+
+    <div id="gallery-view" class="moments-grid" role="region" aria-label="Grade de momentos">
+        <!-- Grade de momentos renderizada via JS -->
+    </div>
+</div>
+
+<!-- Modal / Sheet de Novo Momento -->
+<div id="add-moment-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="add-moment-modal-title" aria-hidden="true">
+    <div class="ui-dialog">
+        <div class="ui-dialog-header">
+            <h2 id="add-moment-modal-title">Novo momento</h2>
+            <button type="button" id="close-modal-btn" class="btn btn--icon" aria-label="Fechar janela">
+                <span class="app-icon-slot icon--20" data-icon="x" aria-hidden="true"></span>
+            </button>
+        </div>
+        <form id="upload-form" class="upload-form">
+            <div class="ui-dialog-body moment-modal-body">
+                <div class="upload-dropzone">
+                    <label for="image-input" class="upload-dropzone-label">
+                        <span class="app-icon-slot icon--24" data-icon="upload" aria-hidden="true"></span>
+                        <span>Selecionar imagem local (PNG, JPG, WebP, GIF ou AVIF)</span>
+                    </label>
+                    <input type="file" id="image-input" class="upload-file-input" accept="image/png,image/jpeg,image/webp,image/gif,image/avif" required>
+                </div>
+                <div id="upload-preview-wrap" class="upload-preview-wrap hidden">
+                    <img id="upload-preview-img" class="upload-preview-img" src="./assets/img/momentos/momento-1.webp" alt="Prévia da imagem selecionada">
+                </div>
+                <div class="field">
+                    <label for="caption-input" class="field-label">Legenda</label>
+                    <textarea id="caption-input" class="textarea" maxlength="240" placeholder="Escreva uma legenda..."></textarea>
+                    <span id="caption-counter" class="field-help tabular-nums">0 / 240</span>
+                </div>
+            </div>
+            <div class="ui-dialog-footer">
+                <button type="button" id="upload-cancel-btn" class="btn btn--secondary">Cancelar</button>
+                <button type="submit" class="btn btn--primary">Adicionar momento</button>
+            </div>
+        </form>
+    </div>
+</div>

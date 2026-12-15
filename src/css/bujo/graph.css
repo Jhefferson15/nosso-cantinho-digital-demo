@@ -1,0 +1,282 @@
+/* ---- DIARIO: GRAFICOS LOCAIS (§5.12, §6.6) ---- */
+
+.graph-page {
+  width: 100%;
+}
+
+.graph-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--s-4);
+  align-items: start;
+}
+
+@media (min-width: 600px) {
+  .graph-grid {
+    gap: var(--s-5);
+  }
+}
+
+@media (min-width: 1024px) {
+  .graph-grid {
+    grid-template-columns: 7fr 5fr;
+    gap: var(--s-6);
+  }
+}
+
+.graph-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  min-width: 0;
+}
+
+.graph-card .bujo-card-title {
+  text-align: left;
+}
+
+.graph-chart-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  min-width: 0;
+}
+
+/* ---- LEGENDA ---- */
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-4);
+}
+
+.chart-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-2);
+}
+
+.chart-legend-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  flex: none;
+}
+
+.chart-legend-swatch--income {
+  background-color: var(--primary);
+}
+
+.chart-legend-swatch--expense {
+  background-color: var(--accent);
+}
+
+/* ---- SVG RESPONSIVO ---- */
+
+.local-chart-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.local-chart-grid {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.local-chart-axis {
+  stroke: var(--border-strong);
+  stroke-width: 1;
+}
+
+.local-chart-bar--income,
+.local-chart-bar {
+  fill: var(--primary);
+}
+
+.local-chart-bar--expense {
+  fill: var(--accent);
+}
+
+.local-chart-line {
+  stroke: var(--primary);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.local-chart-point {
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+
+.local-chart-point--positive {
+  fill: var(--primary);
+}
+
+.local-chart-point--negative {
+  fill: var(--accent);
+}
+
+.local-chart-y-label {
+  fill: var(--text-3);
+  font-size: 12px;
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.local-chart-label {
+  fill: var(--text-2);
+  font-size: 12px;
+  font-family: var(--font-sans);
+}
+
+.local-chart-value {
+  fill: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  font-family: var(--font-sans);
+}
+
+/* ---- BARRAS HORIZONTAIS DE HABITOS (§5.12) ---- */
+
+.fallback-bar-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.fallback-bar-row {
+  display: grid;
+  grid-template-columns: minmax(90px, 140px) 1fr auto;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.fallback-bar-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  min-width: 0;
+  word-break: break-word;
+}
+
+.fallback-bar-track {
+  background-color: var(--track);
+  height: 8px;
+  border-radius: var(--r-xs);
+  overflow: hidden;
+  min-width: 60px;
+}
+
+.fallback-bar-fill {
+  height: 100%;
+  border-radius: inherit;
+  transition: width var(--dur-5) var(--ease-out);
+}
+
+.fallback-bar-fill--positive {
+  background-color: var(--primary);
+}
+
+.fallback-bar-fill--negative {
+  background-color: var(--accent);
+}
+
+.fallback-bar-value {
+  text-align: right;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-2);
+  min-width: 42px;
+  white-space: nowrap;
+}
+
+@media (max-width: 479px) {
+  .fallback-bar-row {
+    grid-template-columns: 1fr auto;
+    gap: 6px var(--s-2);
+  }
+
+  .fallback-bar-label {
+    grid-column: 1 / 2;
+  }
+
+  .fallback-bar-value {
+    grid-column: 2 / 3;
+  }
+
+  .fallback-bar-track {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---- TABELA ALTERNATIVA ACESSIVEL (<details>) ---- */
+
+.chart-table-details {
+  border-top: 1px solid var(--border);
+  padding-top: var(--s-3);
+}
+
+.chart-table-summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--s-2);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--primary-ink);
+  cursor: pointer;
+  list-style-position: inside;
+  border-radius: var(--r-sm);
+  transition: background-color 120ms var(--ease-out), color 120ms var(--ease-out);
+}
+
+.chart-table-summary:hover {
+  background-color: var(--hover);
+  color: var(--primary);
+}
+
+@media (pointer: coarse), (max-width: 599px) {
+  .chart-table-summary {
+    min-height: var(--target);
+  }
+}
+
+.chart-table-scroll {
+  margin-top: var(--s-3);
+  overflow-x: auto;
+}
+
+.chart-data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  text-align: left;
+}
+
+.chart-data-table th,
+.chart-data-table td {
+  padding: var(--s-2) var(--s-2);
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+
+.chart-data-table thead th {
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+.chart-data-table tbody th {
+  font-weight: 500;
+}
+
+.chart-data-table th:not(:first-child),
+.chart-data-table td:not(:first-child) {
+  text-align: right;
+}

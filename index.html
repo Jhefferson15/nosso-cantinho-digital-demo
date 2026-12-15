@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#F6F1E9" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#14120F" media="(prefers-color-scheme: dark)">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; frame-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; child-src 'self'">
+    <meta name="referrer" content="no-referrer">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" type="image/svg+xml" href="./assets/icons/icon.svg">
+    <title>Nosso Cantinho Digital</title>
+
+    <!-- Estilos Modulares (100% locais e offline-first) -->
+    <link rel="stylesheet" href="./src/css/base/tokens.css">
+    <link rel="stylesheet" href="./src/css/base/global.css">
+    <link rel="stylesheet" href="./src/css/main.css">
+</head>
+<body class="app-page">
+    <a href="#app" class="skip-link">Pular para o conteúdo principal</a>
+
+    <header class="mobile-topbar">
+        <div class="mobile-topbar-start">
+            <span id="topbar-section-icon" class="topbar-section-icon" aria-hidden="true">
+                <span class="app-icon-slot icon--24 app-icon--duo" data-icon="home" aria-hidden="true"></span>
+            </span>
+            <h2 id="topbar-title" class="topbar-title" aria-hidden="true">Cantinho</h2>
+        </div>
+        <div id="topbar-actions" class="topbar-actions"></div>
+    </header>
+
+    <nav class="app-nav" aria-label="Navegação principal">
+        <a href="#/" class="nav-brand" data-link aria-label="Nosso Cantinho Digital, ir para Início">
+            <span class="brand-mark app-icon-slot icon--28 app-icon--duo" data-icon="brand-mark" aria-hidden="true"></span>
+            <span class="nav-brand-text">
+                <span class="brand-title">Cantinho</span>
+                <span class="brand-sub">Nosso · Digital</span>
+            </span>
+        </a>
+
+        <div class="nav-links" id="nav-primary-list">
+            <a href="#/" class="nav-link active" data-link data-nav-order="0" aria-current="page">
+                <span class="nav-icon-wrap" aria-hidden="true">
+                    <span class="app-icon-slot icon--24" data-icon="home" aria-hidden="true"></span>
+                </span>
+                <span class="nav-label">Início</span>
+            </a>
+            <a href="#/journal" class="nav-link" data-link data-nav-order="1">
+                <span class="nav-icon-wrap" aria-hidden="true">
+                    <span class="app-icon-slot icon--24" data-icon="journal" aria-hidden="true"></span>
+                </span>
+                <span class="nav-label">Diário</span>
+            </a>
+            <a href="#/planos" class="nav-link" data-link data-nav-order="2">
+                <span class="nav-icon-wrap" aria-hidden="true">
+                    <span class="app-icon-slot icon--24" data-icon="plans" aria-hidden="true"></span>
+                </span>
+                <span class="nav-label">Planos</span>
+            </a>
+
+            <div class="nav-group-divider" role="separator" data-nav-order="2.5">
+                <span class="nav-group-label">Memórias</span>
+            </div>
+
+            <a href="#/momentos" class="nav-link" data-link data-nav-order="3">
+                <span class="nav-icon-wrap" aria-hidden="true">
+                    <span class="app-icon-slot icon--24" data-icon="moments" aria-hidden="true"></span>
+                </span>
+                <span class="nav-label">Momentos</span>
+            </a>
+            <a href="#/galeria" class="nav-link nav-link--secondary" data-link data-nav-order="4">
+                <span class="nav-icon-wrap" aria-hidden="true">
+                    <span class="app-icon-slot icon--24" data-icon="gallery" aria-hidden="true"></span>
+                </span>
+                <span class="nav-label">Galeria</span>
+            </a>
+            <a href="#/audios" class="nav-link nav-link--secondary" data-link data-nav-order="5">
+                <span class="nav-icon-wrap" aria-hidden="true">
+                    <span class="app-icon-slot icon--24" data-icon="audios" aria-hidden="true"></span>
+                </span>
+                <span class="nav-label">Áudios</span>
+            </a>
+            <button type="button" id="nav-more-btn" class="nav-more-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="nav-more-sheet">
+                <span class="nav-icon-wrap" aria-hidden="true">
+                    <span class="app-icon-slot icon--24" data-icon="more" aria-hidden="true"></span>
+                    <span id="more-status-dot" class="nav-status-dot status-dot--neutral" hidden aria-hidden="true"></span>
+                </span>
+                <span class="nav-label">Mais</span>
+            </button>
+        </div>
+
+        <div class="nav-footer">
+            <a href="#/integrations" id="nav-integrations-link" class="nav-link nav-link--secondary nav-link--footer" data-link data-nav-order="6">
+                <span class="nav-icon-wrap" aria-hidden="true">
+                    <span class="app-icon-slot icon--24" data-icon="integrations" aria-hidden="true"></span>
+                </span>
+                <span class="nav-label">Integrações</span>
+            </a>
+
+            <button type="button" id="shell-status-btn" class="shell-status-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="demo-panel">
+                <span class="shell-status-title">Demonstração</span>
+                <span class="shell-status-state">
+                    <span id="shell-status-dot" class="shell-status-dot status-dot--neutral" aria-hidden="true"></span>
+                    <span id="shell-status-text" class="shell-status-text">Salvo neste dispositivo</span>
+                </span>
+            </button>
+
+            <button type="button" id="demo-popover-btn" class="nav-demo-trigger" aria-label="Demonstração e sincronização: Salvo neste dispositivo" title="Demonstração e sincronização" aria-haspopup="dialog" aria-expanded="false" aria-controls="demo-panel">
+                <span class="app-icon-slot icon--20" data-icon="info" aria-hidden="true"></span>
+                <span id="tablet-status-dot" class="nav-status-dot status-dot--neutral" hidden aria-hidden="true"></span>
+            </button>
+        </div>
+    </nav>
+
+    <div id="nav-more-sheet" class="modal-overlay nav-more-sheet hidden" role="dialog" aria-modal="true" aria-labelledby="nav-more-title" aria-hidden="true">
+        <div class="ui-dialog nav-more-panel">
+            <div class="ui-dialog-header">
+                <h2 id="nav-more-title">Mais</h2>
+                <button type="button" id="nav-more-close" class="btn btn--icon" aria-label="Fechar menu">
+                    <span class="app-icon-slot icon--20" data-icon="x" aria-hidden="true"></span>
+                </button>
+            </div>
+            <div class="ui-dialog-body nav-more-body">
+                <div id="nav-more-links" class="nav-more-links"></div>
+                <div class="nav-more-status-wrap">
+                    <button type="button" id="more-status-btn" class="nav-more-status-row" aria-haspopup="dialog" aria-controls="demo-panel">
+                        <span class="nav-more-status-icon" aria-hidden="true">
+                            <span class="app-icon-slot icon--24" data-icon="info" aria-hidden="true"></span>
+                        </span>
+                        <span class="nav-more-status-copy">
+                            <span class="nav-more-status-title">Sincronização e demonstração</span>
+                            <span id="more-status-text" class="nav-more-status-sub">Salvo neste dispositivo</span>
+                        </span>
+                        <span class="app-icon-slot icon--16 nav-more-status-chevron" data-icon="chevron-right" aria-hidden="true"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="demo-panel-overlay" class="demo-panel-overlay" aria-hidden="true">
+        <div id="demo-panel" class="demo-panel" role="dialog" aria-modal="true" aria-labelledby="demo-panel-title">
+            <div class="demo-panel-header">
+                <h2 id="demo-panel-title" class="demo-panel-title">Demonstração</h2>
+                <button type="button" id="demo-panel-close" class="btn btn--icon demo-panel-close" aria-label="Fechar painel de demonstração">
+                    <span class="app-icon-slot icon--20" data-icon="x" aria-hidden="true"></span>
+                </button>
+            </div>
+            <p class="demo-banner-text">Dados fictícios, salvos só neste navegador.</p>
+
+            <div class="demo-sync-block">
+                <h3 class="demo-sync-heading">Sincronização</h3>
+                <div class="demo-sync-rows">
+                    <div class="demo-sync-row">
+                        <span class="demo-sync-key">Conexão</span>
+                        <span id="pwa-connectivity-label" class="demo-sync-val">Online</span>
+                    </div>
+                    <div class="demo-sync-row">
+                        <span class="demo-sync-key">Fila</span>
+                        <span id="pwa-sync-label" class="demo-sync-val">Fila limpa</span>
+                    </div>
+                </div>
+                <div class="demo-sync-actions">
+                    <button type="button" id="demo-sync-now-btn" class="btn btn--primary btn--sm" hidden>Sincronizar agora</button>
+                    <button type="button" id="pwa-sync-open-btn" class="btn btn--ghost btn--sm demo-details-btn" aria-haspopup="dialog" aria-controls="pwa-status-modal">Ver detalhes</button>
+                </div>
+            </div>
+
+            <div class="demo-panel-utilities">
+                <button type="button" id="demo-check-update-btn" class="btn btn--ghost demo-panel-btn">Verificar atualização</button>
+                <button type="button" id="pwa-install-header-btn" class="btn btn--ghost demo-panel-btn" hidden>Instalar aplicativo</button>
+            </div>
+
+            <div class="demo-panel-footer">
+                <a href="#/login" data-link class="btn btn--ghost demo-panel-btn">Trocar nome</a>
+                <button type="button" id="reset-demo-btn" class="btn btn--ghost demo-panel-btn demo-panel-btn--danger">Restaurar dados demo</button>
+                <span id="demo-reset-feedback" class="sr-only" aria-live="polite"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-content-wrapper">
+        <div id="pwa-exception-banner" class="pwa-prompt-banner pwa-prompt-banner--offline" role="status" aria-live="polite" hidden>
+            <span class="pwa-prompt-text">
+                <span class="app-icon-slot icon--16" data-icon="alert-triangle" aria-hidden="true"></span>
+                <span id="pwa-exception-text">Sem conexão. Suas alterações ficam salvas neste dispositivo.</span>
+            </span>
+            <div class="pwa-prompt-actions">
+                <button type="button" id="pwa-exception-retry-btn" class="pwa-btn-secondary" hidden>Tentar de novo</button>
+            </div>
+        </div>
+
+        <div id="pwa-update-banner" class="pwa-prompt-banner pwa-prompt-banner--update" role="region" aria-label="Atualização disponível" hidden>
+            <span class="pwa-prompt-text">
+                <span class="app-icon-slot icon--16" data-icon="info" aria-hidden="true"></span>
+                <span>Nova versão da aplicação disponível em segundo plano.</span>
+            </span>
+            <div class="pwa-prompt-actions">
+                <button type="button" id="pwa-update-apply-btn" class="pwa-btn-primary">Atualizar agora</button>
+                <button type="button" id="pwa-update-dismiss-btn" class="pwa-btn-secondary">Depois</button>
+            </div>
+        </div>
+
+        <div id="pwa-install-banner" class="pwa-prompt-banner pwa-prompt-banner--install" role="region" aria-label="Prompt de instalação do aplicativo" hidden>
+            <span class="pwa-prompt-text">
+                <span class="app-icon-slot icon--16" data-icon="download" aria-hidden="true"></span>
+                <span>Instale o Nosso Cantinho Digital para acesso direto e uso offline completo.</span>
+            </span>
+            <div class="pwa-prompt-actions">
+                <button type="button" id="pwa-install-confirm-btn" class="pwa-btn-primary">Instalar aplicativo</button>
+                <button type="button" id="pwa-install-dismiss-btn" class="pwa-btn-secondary">Agora não</button>
+            </div>
+        </div>
+
+        <main id="app" class="main-content-page" tabindex="-1">
+            <!-- O conteúdo da página será carregado aqui pelo roteador -->
+        </main>
+    </div>
+
+    <button type="button" id="app-fab" class="fab" hidden aria-label="Adicionar">
+        <span class="app-icon-slot icon--24" data-icon="plus" aria-hidden="true"></span>
+    </button>
+
+    <div id="media-viewer" class="media-viewer hidden" role="dialog" aria-modal="true" aria-labelledby="media-viewer-caption" aria-hidden="true">
+        <div class="media-viewer-top">
+            <p id="media-viewer-counter" class="media-viewer-counter tabular-nums">1 de 4</p>
+            <button type="button" id="media-viewer-close" class="media-viewer-btn media-viewer-close" aria-label="Fechar visualizador">
+                <span class="app-icon-slot icon--20" data-icon="x" aria-hidden="true"></span>
+            </button>
+        </div>
+        <div id="media-viewer-stage" class="media-viewer-stage">
+            <figure class="media-viewer-figure">
+                <img id="media-viewer-img" class="media-viewer-img" src="./assets/img/momentos/momento-1.webp" alt="">
+            </figure>
+        </div>
+        <div class="media-viewer-bottom">
+            <p id="media-viewer-caption" class="media-viewer-caption"></p>
+            <div class="media-viewer-nav">
+                <button type="button" id="media-viewer-prev" class="media-viewer-btn" aria-label="Imagem anterior">
+                    <span class="app-icon-slot icon--20" data-icon="chevron-left" aria-hidden="true"></span>
+                </button>
+                <button type="button" id="media-viewer-next" class="media-viewer-btn" aria-label="Próxima imagem">
+                    <span class="app-icon-slot icon--20" data-icon="chevron-right" aria-hidden="true"></span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="pwa-status-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pwa-modal-title" aria-hidden="true">
+        <div class="ui-dialog ui-dialog--wide pwa-modal-content">
+            <div class="ui-dialog-header">
+                <h2 id="pwa-modal-title">Sincronização e armazenamento</h2>
+                <button type="button" id="pwa-modal-close-btn" class="btn btn--icon" aria-label="Fechar painel">
+                    <span class="app-icon-slot icon--20" data-icon="x" aria-hidden="true"></span>
+                </button>
+            </div>
+            <div class="ui-dialog-body">
+                <div class="pwa-status-grid">
+                    <div class="pwa-status-box">
+                        <span class="pwa-status-box-label">Conexão</span>
+                        <span id="pwa-modal-connectivity" class="pwa-status-box-value">Online</span>
+                    </div>
+                    <div class="pwa-status-box">
+                        <span class="pwa-status-box-label">Funcionamento offline</span>
+                        <span id="pwa-modal-sw-status" class="pwa-status-box-value">Ativo</span>
+                    </div>
+                    <div class="pwa-status-box">
+                        <span class="pwa-status-box-label">Instalação</span>
+                        <span id="pwa-modal-install-status" class="pwa-status-box-value">Navegador padrão</span>
+                    </div>
+                </div>
+
+                <div class="pwa-modal-actions">
+                    <button type="button" id="pwa-modal-sync-btn" class="btn btn--primary btn--sm">Sincronizar agora</button>
+                    <button type="button" id="pwa-modal-clear-synced-btn" class="btn btn--ghost btn--sm">Limpar sincronizados</button>
+                    <button type="button" id="pwa-modal-discard-btn" class="btn btn--ghost btn--sm">Limpar fila</button>
+                    <button type="button" id="pwa-modal-check-update-btn" class="btn btn--ghost btn--sm">Verificar atualização</button>
+                </div>
+
+                <h3 class="pwa-queue-heading">Alterações aguardando envio</h3>
+                <ul id="pwa-sync-queue-list" class="pwa-queue-list"></ul>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="./src/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<div class="log-layout">
+    <section class="bujo-card log-calendar-card" aria-label="Calendário">
+        <div class="log-week-bar">
+            <div class="calendar-header">
+                <button type="button" id="log-prev-week" class="btn btn--icon" aria-label="Semana anterior">
+                    <span class="app-icon-slot icon--20" data-icon="chevron-left" aria-hidden="true"></span>
+                </button>
+                <span id="log-week-label" class="log-week-label"></span>
+                <button type="button" id="log-next-week" class="btn btn--icon" aria-label="Próxima semana">
+                    <span class="app-icon-slot icon--20" data-icon="chevron-right" aria-hidden="true"></span>
+                </button>
+            </div>
+            <button type="button" id="log-month-toggle-btn" class="btn btn--ghost log-month-toggle" aria-expanded="false" aria-controls="log-month-panel">
+                <span>Mês</span>
+                <span class="app-icon-slot icon--16" data-icon="chevron-down" aria-hidden="true"></span>
+            </button>
+        </div>
+
+        <div id="log-week-strip" class="log-week-strip" role="region" aria-label="Semana selecionada"></div>
+
+        <div id="log-month-panel" class="log-month-panel is-collapsed">
+            <div id="log-header" class="calendar-header">
+                <button type="button" id="log-prev-month" class="btn btn--icon" aria-label="Mês anterior">
+                    <span class="app-icon-slot icon--20" data-icon="chevron-left" aria-hidden="true"></span>
+                </button>
+                <h2 id="log-month-year"></h2>
+                <button type="button" id="log-next-month" class="btn btn--icon" aria-label="Próximo mês">
+                    <span class="app-icon-slot icon--20" data-icon="chevron-right" aria-hidden="true"></span>
+                </button>
+            </div>
+
+            <div id="log-calendar-grid" class="calendar-grid" role="region" aria-label="Calendário mensal"></div>
+        </div>
+    </section>
+
+    <section class="bujo-card log-entries-card" aria-label="Registros do dia selecionado">
+        <div class="ui-card-head log-entries-head">
+            <h2 class="bujo-card-title">Registros de <span id="selected-date-display">hoje</span></h2>
+        </div>
+
+        <ul id="daily-log-entries" class="daily-log-list"></ul>
+    </section>
+</div>

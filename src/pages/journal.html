@@ -1,0 +1,46 @@
+<div id="bujo-container" class="journal-page">
+    <header class="page-head">
+        <div class="page-head-main">
+            <h1>Diário</h1>
+        </div>
+        <div class="page-head-actions">
+            <button type="button" id="journal-primary-action" class="btn btn--primary" hidden>
+                <span class="app-icon-slot icon--20" data-icon="plus" aria-hidden="true"></span>
+                <span class="page-primary-action-label">Adicionar registro</span>
+            </button>
+        </div>
+    </header>
+
+    <div class="tab-nav-shell">
+        <div id="bujo-nav" class="tab-nav bujo-tab-nav" role="tablist" aria-label="Módulos do Diário">
+            <button type="button" role="tab" id="bujo-tab-dashboard" data-view="dashboard" class="tab-button bujo-nav-link active" aria-selected="true" aria-controls="bujo-content" tabindex="0">
+                <span class="app-icon-slot icon--20 tab-icon" data-icon="page-lines" aria-hidden="true"></span>
+                <span class="tab-label">Resumo</span>
+            </button>
+            <button type="button" role="tab" id="bujo-tab-log" data-view="log" class="tab-button bujo-nav-link" aria-selected="false" aria-controls="bujo-content" tabindex="-1">
+                <span class="app-icon-slot icon--20 tab-icon" data-icon="bullet-task" aria-hidden="true"></span>
+                <span class="tab-label">Registros</span>
+            </button>
+            <button type="button" role="tab" id="bujo-tab-future-log" data-view="future-log" class="tab-button bujo-nav-link" aria-selected="false" aria-controls="bujo-content" tabindex="-1">
+                <span class="app-icon-slot icon--20 tab-icon" data-icon="calendar-ahead" aria-hidden="true"></span>
+                <span class="tab-label">Futuro</span>
+            </button>
+            <button type="button" role="tab" id="bujo-tab-collections" data-view="collections" class="tab-button bujo-nav-link" aria-selected="false" aria-controls="bujo-content" tabindex="-1">
+                <span class="app-icon-slot icon--20 tab-icon" data-icon="book-stack" aria-hidden="true"></span>
+                <span class="tab-label">Coleções</span>
+            </button>
+            <button type="button" role="tab" id="bujo-tab-habits" data-view="habits" class="tab-button bujo-nav-link" aria-selected="false" aria-controls="bujo-content" tabindex="-1">
+                <span class="app-icon-slot icon--20 tab-icon" data-icon="sprout" aria-hidden="true"></span>
+                <span class="tab-label">Hábitos</span>
+            </button>
+            <button type="button" role="tab" id="bujo-tab-finances" data-view="finances" class="tab-button bujo-nav-link" aria-selected="false" aria-controls="bujo-content" tabindex="-1">
+                <span class="app-icon-slot icon--20 tab-icon" data-icon="wallet" aria-hidden="true"></span>
+                <span class="tab-label">Finanças</span>
+            </button>
+        </div>
+    </div>
+
+    <section id="bujo-content" role="tabpanel" aria-labelledby="bujo-tab-dashboard">
+        <!-- O conteúdo de cada módulo do Diário será carregado aqui -->
+    </section>
+</div>

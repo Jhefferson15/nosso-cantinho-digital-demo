@@ -1,0 +1,34 @@
+<div class="future-log-page">
+    <section class="ui-card future-log-surface" aria-label="Planejamento dos próximos 6 meses">
+        <div id="future-log-grid" class="future-log-list-surface">
+            <!-- As seções mensais dos próximos 6 meses serão inseridas aqui -->
+        </div>
+    </section>
+</div>
+
+<!-- Diálogo: Adicionar ou Editar Item do Registro Futuro -->
+<div id="future-log-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="future-log-modal-title" aria-hidden="true">
+    <div class="ui-dialog">
+        <div class="ui-dialog-header">
+            <h2 id="future-log-modal-title">Planejamento futuro</h2>
+            <button type="button" id="future-log-close-btn" class="btn btn--icon" aria-label="Fechar diálogo">
+                <span class="app-icon-slot icon--20" data-icon="x" aria-hidden="true"></span>
+            </button>
+        </div>
+        <form id="future-log-form" class="bujo-dialog-form">
+            <div class="ui-dialog-body bujo-dialog-body">
+                <div class="field">
+                    <label for="future-log-input" class="field-label">Planejamento do mês</label>
+                    <textarea id="future-log-input" class="textarea" rows="3" placeholder="Descreva um plano, evento ou meta para este mês..." required></textarea>
+                </div>
+            </div>
+            <div class="ui-dialog-footer future-log-dialog-footer">
+                <button type="button" id="future-log-delete-btn" class="btn btn--danger hidden">Remover</button>
+                <div class="future-log-dialog-actions">
+                    <button type="button" id="future-log-cancel-btn" class="btn btn--secondary">Cancelar</button>
+                    <button type="submit" id="future-log-save-btn" class="btn btn--primary">Salvar</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

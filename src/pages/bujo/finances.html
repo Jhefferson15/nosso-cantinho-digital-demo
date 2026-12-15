@@ -1,0 +1,100 @@
+<div class="finances-page">
+    <div class="bujo-month-bar finances-month-bar">
+        <div id="finances-header" class="calendar-header">
+            <button type="button" id="finances-prev-month" class="btn btn--icon" aria-label="Mês anterior">
+                <span class="app-icon-slot icon--20" data-icon="chevron-left" aria-hidden="true"></span>
+            </button>
+            <h2 id="finances-month-year"></h2>
+            <button type="button" id="finances-next-month" class="btn btn--icon" aria-label="Próximo mês">
+                <span class="app-icon-slot icon--20" data-icon="chevron-right" aria-hidden="true"></span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Resumo Único: Saldo grande + Receitas/Despesas lado a lado -->
+    <section id="finances-summary" class="ui-card finances-summary-card" aria-label="Resumo financeiro do mês">
+        <div class="finances-balance-block">
+            <h3 class="summary-label">Saldo do mês</h3>
+            <p id="summary-balance" class="summary-balance-value tabular-nums">R$ 0,00</p>
+        </div>
+        <div class="finances-flow-columns">
+            <div class="finances-flow-col">
+                <h3 class="summary-label">
+                    <span class="app-icon-slot icon--16 summary-flow-icon--income" data-icon="arrow-up-right" aria-hidden="true"></span>
+                    <span>Receitas</span>
+                </h3>
+                <p id="summary-income" class="summary-flow-value summary-flow-value--income tabular-nums">+R$ 0,00</p>
+            </div>
+            <div class="finances-flow-col">
+                <h3 class="summary-label">
+                    <span class="app-icon-slot icon--16 summary-flow-icon--expense" data-icon="arrow-down-left" aria-hidden="true"></span>
+                    <span>Despesas</span>
+                </h3>
+                <p id="summary-expenses" class="summary-flow-value summary-flow-value--expense tabular-nums">−R$ 0,00</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="finances-content-grid">
+        <!-- Lista de Transações (7fr) -->
+        <section class="ui-card transactions-list-container" aria-label="Transações do mês">
+            <div class="ui-card-head transactions-head">
+                <h3 class="bujo-card-title">Transações do mês</h3>
+            </div>
+            <ul id="transactions-list" class="transactions-list"></ul>
+        </section>
+
+        <!-- Gráfico últimos 6 meses (5fr desktop / recolhível mobile) -->
+        <section class="ui-card finances-chart-card" aria-labelledby="finances-chart-heading">
+            <div class="ui-card-head finances-chart-head">
+                <h3 id="finances-chart-heading" class="bujo-card-title finances-chart-desktop-title">
+                    <span class="app-icon-slot icon--16" data-icon="bars" aria-hidden="true"></span>
+                    <span>Últimos 6 meses</span>
+                </h3>
+                <button type="button" id="finances-chart-toggle-btn" class="btn btn--ghost finances-chart-toggle" aria-expanded="false" aria-controls="finance-chart-container">
+                    <span class="finances-chart-toggle-label">
+                        <span class="app-icon-slot icon--16" data-icon="bars" aria-hidden="true"></span>
+                        <span>Últimos 6 meses</span>
+                    </span>
+                    <span class="app-icon-slot icon--16 finances-chart-toggle-chevron" data-icon="chevron-down" aria-hidden="true"></span>
+                </button>
+            </div>
+            <div id="finance-chart-container" class="finances-chart-body is-collapsed"></div>
+        </section>
+    </div>
+</div>
+
+<!-- Diálogo: Nova Transação -->
+<div id="transaction-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="transaction-modal-title" aria-hidden="true">
+    <div class="ui-dialog">
+        <div class="ui-dialog-header">
+            <h2 id="transaction-modal-title">Nova transação</h2>
+            <button type="button" id="transaction-close-btn" class="btn btn--icon" aria-label="Fechar diálogo">
+                <span class="app-icon-slot icon--20" data-icon="x" aria-hidden="true"></span>
+            </button>
+        </div>
+        <form id="transaction-form" class="bujo-dialog-form">
+            <div class="ui-dialog-body bujo-dialog-body">
+                <div class="field">
+                    <span class="field-label" id="transaction-type-label">Tipo</span>
+                    <div id="transaction-type-group" class="segmented finances-type-segmented" role="radiogroup" aria-labelledby="transaction-type-label">
+                        <button type="button" class="segmented-item active" role="radio" aria-checked="true" tabindex="0" value="income">Receita</button>
+                        <button type="button" class="segmented-item" role="radio" aria-checked="false" tabindex="-1" value="expense">Despesa</button>
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="transaction-description" class="field-label">Descrição</label>
+                    <input type="text" id="transaction-description" class="input" placeholder="Ex: Salário, Mercado, Aluguel" required>
+                </div>
+                <div class="field">
+                    <label for="transaction-amount" class="field-label">Valor (R$)</label>
+                    <input type="number" id="transaction-amount" class="input" placeholder="0,00" step="0.01" min="0.01" required>
+                </div>
+            </div>
+            <div class="ui-dialog-footer">
+                <button type="button" id="transaction-cancel-btn" class="btn btn--secondary">Cancelar</button>
+                <button type="submit" id="add-transaction-btn" class="btn btn--primary">Adicionar transação</button>
+            </div>
+        </form>
+    </div>
+</div>

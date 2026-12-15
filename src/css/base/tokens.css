@@ -1,0 +1,259 @@
+:root {
+  color-scheme: light dark;
+
+  /* Superficies */
+  --bg: #F6F1E9;
+  --surface: #FFFDF9;
+  --surface-2: #FBF8F2;
+  --sunken: #EDE5D8;
+  --hover: #F1EADF;
+  --track: #E7DFD1;
+
+  /* Texto (contraste sobre --bg / --surface) */
+  --text: #1F1B16;
+  --text-2: #4F483E;
+  --text-3: #6A6154;
+  --text-inverse: #FFFDF9;
+
+  /* Bordas */
+  --border: #E4DBCB;
+  --border-strong: #CBBFAB;
+  --border-input: #857A68;
+
+  /* Primario (acao) */
+  --primary: #1E5B57;
+  --primary-hover: #174845;
+  --primary-active: #11403D;
+  --primary-soft: #E3EEEB;
+  --primary-ink: #174845;
+  --on-primary: #FFFFFF;
+
+  /* Acento (marca, "hoje", detalhe) */
+  --accent: #B04526;
+  --accent-soft: #F6DDD3;
+  --accent-ink: #8A3419;
+
+  /* Semanticas */
+  --success: #2B6A35;
+  --success-soft: #DDEEDD;
+  --success-ink: #1F5128;
+
+  --danger: #B3261E;
+  --danger-soft: #F9DEDA;
+  --danger-ink: #8C1D18;
+  --danger-solid: #B3261E;
+  --on-danger: #FFFFFF;
+
+  --warning: #8A5A00;
+  --warning-soft: #F8E8C4;
+  --warning-ink: #6B4500;
+
+  --info: #1F5FA0;
+  --info-soft: #DCE9F5;
+  --info-ink: #154A7E;
+
+  --focus: #1B5FD6;
+  --focus-inverse: #FFFFFF;
+  --scrim: rgba(31, 27, 22, 0.48);
+  --dot-color: rgba(31, 27, 22, 0.14);
+
+  /* Aquarelas, fitas e papel (decorativos: nunca carregam texto sem token de contraste) */
+  --wash-teal: #CFE3DF;
+  --wash-terra: #F1CDBE;
+  --wash-ochre: #F3DDA8;
+  --ochre: #B07A12;
+  --ochre-soft: #F6E3B4;
+  --ochre-ink: #5E3F00;
+  --ink-faint: #8A7E6A;
+  --paper-edge: #DDD1BA;
+  --shadow-rgb: 74 52 28;
+
+  /* Mood: forma + cor; cada nivel >= 3:1 sobre #FFFDF9 */
+  --mood-4: #1E5B57;
+  --mood-3: #3F7F78;
+  --mood-2: #B07A12;
+  --mood-1: #B04526;
+
+  /* Toast sobre tinta escura */
+  --toast-bg: var(--text);
+  --toast-text: var(--text-inverse);
+  --toast-success: #7FCB8A;
+  --toast-error: #FF8A80;
+  --toast-warning: #E8B04A;
+  --toast-info: #8DB4FF;
+  --toast-close-hover: rgba(255, 253, 249, 0.14);
+
+  /* Painel editorial do Login */
+  --login-panel-bg: #1E5B57;
+  --login-panel-text: #FFFDF9;
+  --login-panel-muted: #C9E3DF;
+  --login-panel-dot: rgba(255, 253, 249, 0.08);
+  --login-panel-border: rgba(255, 253, 249, 0.18);
+
+  /* Lightbox */
+  --lightbox-bg: #14120F;
+  --lightbox-text: #FFFDF9;
+  --lightbox-muted: #C9C0B0;
+  --lightbox-control-bg: rgba(255, 255, 255, 0.12);
+  --lightbox-control-border: rgba(255, 255, 255, 0.4);
+  --lightbox-control-hover: rgba(255, 255, 255, 0.22);
+
+  /* Tipografia */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-display: "Fraunces", "Iowan Old Style", "Charter", "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+  --font-hand: "Caveat", "Segoe Print", "Bradley Hand", "Chalkboard SE", cursive;
+
+  /* Espacamento (base 4px) */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-10: 40px;
+  --s-12: 48px;
+  --s-16: 64px;
+  --s-20: 80px;
+
+  /* Raios */
+  --r-xs: 4px;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 24px;
+  --r-pill: 999px;
+  --r-ctl: 12px;
+  --r-card: 16px;
+  --r-sheet: 20px;
+  --r-note: 4px 4px 6px 3px;
+
+  /* Dimensoes do shell */
+  --w-content: 1120px;
+  --w-narrow: 760px;
+  --sidebar-w: 248px;
+  --rail-w: 88px;
+  --topbar-h: 56px;
+  --bottombar-h: 64px;
+  --target: 44px;
+  --target-mobile: 48px;
+
+  /* Elevacao */
+  --e0: none;
+  --e1: 0 1px 2px rgba(31, 27, 22, 0.06);
+  --e2: 0 4px 16px rgba(31, 27, 22, 0.10);
+  --e3: 0 16px 48px rgba(31, 27, 22, 0.18);
+  --e-card: 0 1px 0 rgb(var(--shadow-rgb) / 0.05), 0 4px 12px -6px rgb(var(--shadow-rgb) / 0.16);
+  --e-lift: 0 2px 0 rgb(var(--shadow-rgb) / 0.05), 0 10px 24px -10px rgb(var(--shadow-rgb) / 0.28);
+  --e-sheet: 0 1px 0 rgb(var(--shadow-rgb) / 0.06), 0 22px 44px -18px rgb(var(--shadow-rgb) / 0.38);
+
+  /* Z-index */
+  --z-nav: 100;
+  --z-fab: 110;
+  --z-dialog: 1000;
+  --z-lightbox: 1100;
+  --z-toast: 1200;
+  --z-skip: 1300;
+
+  /* Movimento */
+  --dur-1: 80ms;
+  --dur-2: 140ms;
+  --dur-3: 200ms;
+  --dur-4: 280ms;
+  --dur-5: 400ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-decel: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --ease-accel: cubic-bezier(0.3, 0, 0.8, 0.15);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14120F;
+    --surface: #1D1A16;
+    --surface-2: #1A1713;
+    --sunken: #26221D;
+    --hover: #2A2620;
+    --track: #34302A;
+
+    --text: #EDE7DC;
+    --text-2: #B8AE9E;
+    --text-3: #9C9282;
+    --text-inverse: #14120F;
+
+    --border: #34302A;
+    --border-strong: #4A443B;
+    --border-input: #7A705F;
+
+    --primary: #7CC4BC;
+    --primary-hover: #96D3CC;
+    --primary-active: #AEE0DA;
+    --primary-soft: #1F3A37;
+    --primary-ink: #B6E3DD;
+    --on-primary: #0E2B29;
+
+    --accent: #E4896B;
+    --accent-soft: #3A231B;
+    --accent-ink: #F2B7A3;
+
+    --success: #7FCB8A;
+    --success-soft: #1F3322;
+    --success-ink: #7FCB8A;
+
+    --danger: #FF8A80;
+    --danger-soft: #3D1F1C;
+    --danger-ink: #FF8A80;
+    --danger-solid: #C5372E;
+    --on-danger: #FFFFFF;
+
+    --warning: #E8B04A;
+    --warning-soft: #3A2D12;
+    --warning-ink: #E8B04A;
+
+    --info: #8DB4FF;
+    --info-soft: #1B2638;
+    --info-ink: #8DB4FF;
+
+    --focus: #8DB4FF;
+    --scrim: rgba(0, 0, 0, 0.6);
+    --dot-color: rgba(237, 231, 220, 0.11);
+
+    --wash-teal: #24433F;
+    --wash-terra: #4A2B20;
+    --wash-ochre: #4A3A16;
+    --ochre: #E8B04A;
+    --ochre-soft: #3A2D12;
+    --ochre-ink: #F3DDA8;
+    --ink-faint: #7A705F;
+    --paper-edge: #2F2A23;
+    --shadow-rgb: 0 0 0;
+
+    --mood-4: #7CC4BC;
+    --mood-3: #5FA39B;
+    --mood-2: #E8B04A;
+    --mood-1: #E4896B;
+
+    --toast-bg: var(--text);
+    --toast-text: var(--text-inverse);
+    --toast-success: #1F5128;
+    --toast-error: #8C1D18;
+    --toast-warning: #6B4500;
+    --toast-info: #154A7E;
+    --toast-close-hover: rgba(20, 18, 15, 0.12);
+
+    --login-panel-bg: #16302E;
+    --login-panel-text: #EDE7DC;
+    --login-panel-muted: #B6E3DD;
+    --login-panel-dot: rgba(237, 231, 220, 0.06);
+    --login-panel-border: rgba(237, 231, 220, 0.14);
+
+    --e1: 0 0 0 1px var(--border-strong);
+    --e2: 0 0 0 1px var(--border-strong);
+    --e3: 0 0 0 1px var(--border-strong);
+  }
+}
+
+@media (max-width: 599px) {
+  :root {
+    --target: var(--target-mobile);
+  }
+}

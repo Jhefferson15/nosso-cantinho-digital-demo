@@ -1,0 +1,48 @@
+<div class="habits-page">
+    <div class="bujo-month-bar habits-month-bar">
+        <div id="habits-header" class="calendar-header">
+            <button type="button" id="habits-prev-month" class="btn btn--icon" aria-label="Mês anterior">
+                <span class="app-icon-slot icon--20" data-icon="chevron-left" aria-hidden="true"></span>
+            </button>
+            <h2 id="habits-month-year"></h2>
+            <button type="button" id="habits-next-month" class="btn btn--icon" aria-label="Próximo mês">
+                <span class="app-icon-slot icon--20" data-icon="chevron-right" aria-hidden="true"></span>
+            </button>
+        </div>
+    </div>
+
+    <div id="habit-tracker-grid-container" class="habit-tracker-container">
+        <!-- Matriz desktop e cards compactos mobile/tablet gerados pelo JS -->
+    </div>
+
+    <section id="habits-chart-card" class="bujo-card habits-chart-card hidden" aria-labelledby="habits-chart-title">
+        <div class="ui-card-head habits-chart-head">
+            <h3 id="habits-chart-title" class="bujo-card-title">Taxa de conclusão</h3>
+        </div>
+        <div id="habits-chart-container"></div>
+    </section>
+</div>
+
+<!-- Diálogo: Novo Hábito -->
+<div id="new-habit-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="new-habit-modal-title" aria-hidden="true">
+    <div class="ui-dialog">
+        <div class="ui-dialog-header">
+            <h2 id="new-habit-modal-title">Novo hábito</h2>
+            <button type="button" id="new-habit-close-btn" class="btn btn--icon" aria-label="Fechar diálogo">
+                <span class="app-icon-slot icon--20" data-icon="x" aria-hidden="true"></span>
+            </button>
+        </div>
+        <form id="new-habit-form" class="bujo-dialog-form">
+            <div class="ui-dialog-body bujo-dialog-body">
+                <div class="field">
+                    <label for="new-habit-name" class="field-label">Nome do hábito</label>
+                    <input type="text" id="new-habit-name" class="input" placeholder="Ex: Leitura (20 min)" required>
+                </div>
+            </div>
+            <div class="ui-dialog-footer">
+                <button type="button" id="new-habit-cancel-btn" class="btn btn--secondary">Cancelar</button>
+                <button type="submit" id="add-habit-btn" class="btn btn--primary">Adicionar hábito</button>
+            </div>
+        </form>
+    </div>
+</div>

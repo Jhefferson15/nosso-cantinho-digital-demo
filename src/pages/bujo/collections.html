@@ -1,0 +1,131 @@
+<div id="collections-container" class="collections-page">
+    <div id="collections-body" class="collections-layout">
+        <!-- Coluna da Esquerda: Lista de Coleções -->
+        <section id="collections-list-container" class="bujo-card collections-list-card" aria-label="Lista de coleções">
+            <div class="ui-card-head collections-list-head">
+                <h2 class="bujo-card-title">Coleções</h2>
+            </div>
+            <ul id="collections-list" class="collections-list" aria-label="Lista de coleções"></ul>
+        </section>
+
+        <!-- Coluna da Direita: Conteúdo da Coleção Selecionada (Desktop e Tablet) -->
+        <section id="collection-content-container" class="bujo-card collections-detail-card" aria-label="Detalhes da coleção">
+            <div id="collection-view" class="hidden">
+                <div class="ui-card-head collection-detail-head">
+                    <h2 id="collection-view-title" class="collection-detail-title"></h2>
+                    <div class="collection-detail-actions">
+                        <button type="button" id="open-new-item-btn" class="btn btn--primary btn--sm">
+                            <span class="app-icon-slot icon--16" data-icon="plus" aria-hidden="true"></span>
+                            <span>Adicionar item</span>
+                        </button>
+                        <div class="collection-more-anchor">
+                            <button type="button" id="collection-detail-more-btn" class="btn btn--icon" title="Opções da coleção" aria-label="Opções da coleção" aria-haspopup="menu" aria-expanded="false" aria-controls="collection-detail-menu">
+                                <span class="app-icon-slot icon--20" data-icon="more" aria-hidden="true"></span>
+                            </button>
+                            <div id="collection-detail-menu" class="ui-popover collection-detail-menu hidden" role="menu" aria-label="Ações da coleção">
+                                <button type="button" id="collection-delete-menu-btn" class="ui-popover-item collection-menu-danger" role="menuitem">
+                                    <span class="app-icon-slot icon--16" data-icon="trash" aria-hidden="true"></span>
+                                    <span>Excluir coleção</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <ul id="collection-item-list" class="collection-item-list"></ul>
+            </div>
+            <div id="collection-select-placeholder" class="collection-placeholder-wrap">
+                <div class="empty-state">
+                    <div class="empty-state-art" aria-hidden="true">
+                        <span class="app-art-slot app-art--vignette" data-art="empty-collection-items" aria-hidden="true"></span>
+                    </div>
+                    <h3 class="empty-state-title">Nenhuma coleção selecionada</h3>
+                    <p class="empty-state-hand">Comece uma lista de coisas a guardar.</p>
+                    <p class="empty-state-text">Crie ou escolha uma coleção para organizar seus itens.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+
+<!-- Diálogo: Nova Coleção -->
+<div id="new-collection-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="new-collection-modal-title" aria-hidden="true">
+    <div class="ui-dialog">
+        <div class="ui-dialog-header">
+            <h2 id="new-collection-modal-title">Nova coleção</h2>
+            <button type="button" id="new-collection-close-btn" class="btn btn--icon" aria-label="Fechar diálogo">
+                <span class="app-icon-slot icon--20" data-icon="x" aria-hidden="true"></span>
+            </button>
+        </div>
+        <form id="new-collection-form" class="bujo-dialog-form">
+            <div class="ui-dialog-body bujo-dialog-body">
+                <div class="field">
+                    <label for="new-collection-name" class="field-label">Nome da coleção</label>
+                    <input type="text" id="new-collection-name" class="input" placeholder="Ex: Livros para Ler" required>
+                </div>
+            </div>
+            <div class="ui-dialog-footer">
+                <button type="button" id="new-collection-cancel-btn" class="btn btn--secondary">Cancelar</button>
+                <button type="submit" id="add-collection-btn" class="btn btn--primary">Criar coleção</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Diálogo: Adicionar Item à Coleção -->
+<div id="new-item-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="new-item-modal-title" aria-hidden="true">
+    <div class="ui-dialog">
+        <div class="ui-dialog-header">
+            <h2 id="new-item-modal-title">Adicionar item</h2>
+            <button type="button" id="new-item-close-btn" class="btn btn--icon" aria-label="Fechar diálogo">
+                <span class="app-icon-slot icon--20" data-icon="x" aria-hidden="true"></span>
+            </button>
+        </div>
+        <form id="new-item-form" class="bujo-dialog-form">
+            <div class="ui-dialog-body bujo-dialog-body">
+                <div class="field">
+                    <label for="new-item-text" class="field-label">Descrição do item</label>
+                    <input type="text" id="new-item-text" class="input" placeholder="Ex: O Hobbit" required>
+                </div>
+            </div>
+            <div class="ui-dialog-footer">
+                <button type="button" id="new-item-cancel-btn" class="btn btn--secondary">Cancelar</button>
+                <button type="submit" id="add-item-btn" class="btn btn--primary">Adicionar item</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Bottom Sheet de Detalhes da Coleção (Mobile <= 599px) -->
+<div id="collection-mobile-sheet" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="mobile-collection-title" aria-hidden="true">
+    <div class="ui-dialog collection-mobile-panel">
+        <div class="ui-dialog-header">
+            <h2 id="mobile-collection-title">Coleção</h2>
+            <div class="collection-sheet-header-actions">
+                <div class="collection-more-anchor">
+                    <button type="button" id="mobile-collection-more-btn" class="btn btn--icon" title="Opções da coleção" aria-label="Opções da coleção" aria-haspopup="menu" aria-expanded="false" aria-controls="mobile-collection-menu">
+                        <span class="app-icon-slot icon--20" data-icon="more" aria-hidden="true"></span>
+                    </button>
+                    <div id="mobile-collection-menu" class="ui-popover collection-detail-menu hidden" role="menu" aria-label="Ações da coleção">
+                        <button type="button" id="mobile-collection-delete-menu-btn" class="ui-popover-item collection-menu-danger" role="menuitem">
+                            <span class="app-icon-slot icon--16" data-icon="trash" aria-hidden="true"></span>
+                            <span>Excluir coleção</span>
+                        </button>
+                    </div>
+                </div>
+                <button type="button" id="mobile-collection-close-btn" class="btn btn--icon" aria-label="Fechar coleção">
+                    <span class="app-icon-slot icon--20" data-icon="x" aria-hidden="true"></span>
+                </button>
+            </div>
+        </div>
+        <div class="ui-dialog-body collection-mobile-body">
+            <ul id="mobile-collection-item-list" class="collection-item-list"></ul>
+        </div>
+        <div class="ui-dialog-footer">
+            <button type="button" id="mobile-collection-done-btn" class="btn btn--secondary">Fechar</button>
+            <button type="button" id="mobile-open-new-item-btn" class="btn btn--primary">
+                <span class="app-icon-slot icon--16" data-icon="plus" aria-hidden="true"></span>
+                <span>Adicionar item</span>
+            </button>
+        </div>
+    </div>
+</div>

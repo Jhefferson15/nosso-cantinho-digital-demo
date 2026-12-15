@@ -1,0 +1,402 @@
+/* ---- PAGINA PLANOS E METAS (§2.6) ---- */
+
+.plans-page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.plans-settings-btn {
+  width: var(--target);
+  min-width: var(--target);
+  height: var(--target);
+  min-height: var(--target);
+}
+
+/* ---- RESUMO EM UMA LINHA ---- */
+
+.plans-summary-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: var(--s-4);
+}
+
+.plans-summary-text {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--text-2);
+  margin: 0;
+}
+
+.plans-progress-track {
+  height: 6px;
+  width: 100%;
+}
+
+/* ---- MENU DE OPCOES ---- */
+
+.settings-dropdown {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 48px;
+  z-index: calc(var(--z-nav) + 20);
+  min-width: 210px;
+}
+
+.settings-dropdown.show {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 599px) {
+  .settings-dropdown {
+    position: fixed;
+    right: var(--s-3);
+    top: calc(var(--topbar-h) + var(--s-1));
+  }
+}
+
+.plans-file-input {
+  display: none;
+}
+
+/* ---- LISTA E ITENS DE PLANOS ---- */
+
+.plans-list,
+.subtask-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.plans-empty-item {
+  list-style: none;
+}
+
+.plans-empty-card {
+  padding: var(--s-6);
+}
+
+.plans-empty-state {
+  text-align: center;
+  color: var(--text-2);
+  font-size: 15px;
+  padding: var(--s-6) var(--s-4);
+}
+
+.plans-group-header {
+  list-style: none;
+  padding: var(--s-3) var(--s-1) 0;
+}
+
+.plans-group-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text-3);
+}
+
+.plan-item {
+  background-color: var(--surface);
+  background-image: url("../../../assets/img/textura/papel.svg");
+  background-size: 256px 256px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  box-shadow: var(--e-card), inset 0 -2px 0 var(--paper-edge);
+  min-height: 64px;
+  padding: var(--s-3) var(--s-4);
+  display: flex;
+  align-items: center;
+  transition: border-color 120ms var(--ease-out), box-shadow 120ms var(--ease-out);
+}
+
+@media (prefers-color-scheme: dark) {
+  .plan-item {
+    background-image: url("../../../assets/img/textura/papel-escuro.svg");
+  }
+}
+
+.plan-item:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--e-lift), inset 0 -2px 0 var(--paper-edge);
+}
+
+@media (forced-colors: active) {
+  .plan-item {
+    background-image: none;
+    box-shadow: none;
+  }
+}
+
+.plan-item.dragging {
+  opacity: 0.55;
+  background-color: var(--sunken);
+}
+
+.plan-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-width: 0;
+}
+
+.plan-checkbox {
+  width: var(--target);
+  height: var(--target);
+  min-width: var(--target);
+  min-height: var(--target);
+  padding: 0;
+  border: none;
+  background: transparent;
+  border-radius: var(--r-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex: none;
+}
+
+@media (pointer: coarse), (max-width: 599px) {
+  .plan-checkbox {
+    width: var(--target-mobile);
+    height: var(--target-mobile);
+    min-width: var(--target-mobile);
+    min-height: var(--target-mobile);
+  }
+}
+
+.plan-checkbox:hover .plan-checkbox-box {
+  color: var(--primary);
+}
+
+.plan-checkbox-box {
+  width: 24px;
+  height: 24px;
+  color: var(--text-3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 120ms var(--ease-out);
+}
+
+.plan-checkbox.is-checked .plan-checkbox-box,
+.plan-item.completed .plan-checkbox-box,
+.sub-plan-item.completed .plan-checkbox-box {
+  color: var(--primary);
+}
+
+.plan-details {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.plan-body-btn {
+  width: 100%;
+  min-height: var(--target);
+  padding: var(--s-1) var(--s-2);
+  border: none;
+  background: transparent;
+  border-radius: var(--r-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--s-1);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 120ms var(--ease-out);
+}
+
+.plan-body-btn:hover {
+  background-color: var(--hover);
+}
+
+.plan-text {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text);
+  word-break: break-word;
+}
+
+.plan-item.completed .plan-text,
+.sub-plan-item.completed .plan-text {
+  color: var(--text-2);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+.plan-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-3);
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--text-3);
+}
+
+.plan-date-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+}
+
+.plan-subtask-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.plan-mini-progress {
+  display: inline-block;
+  width: 48px;
+  height: 6px;
+  border-radius: var(--r-pill);
+  background-color: var(--track);
+  overflow: hidden;
+  flex: none;
+}
+
+.plan-mini-progress-fill {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background-color: var(--primary);
+  border-radius: inherit;
+  clip-path: polygon(0 0, 100% 12%, 98% 100%, 0 100%);
+  transition: width var(--dur-5) var(--ease-out);
+}
+
+.plan-mini-progress-fill.is-complete {
+  background-color: var(--success);
+}
+
+.plan-more-anchor {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+}
+
+.plan-more-btn {
+  display: inline-flex;
+  width: var(--target);
+  min-width: var(--target);
+  height: var(--target);
+  min-height: var(--target);
+  flex: none;
+}
+
+@media (pointer: coarse), (max-width: 599px) {
+  .plan-more-btn {
+    width: var(--target-mobile);
+    min-width: var(--target-mobile);
+    height: var(--target-mobile);
+    min-height: var(--target-mobile);
+  }
+}
+
+.plan-actions-popover {
+  position: absolute;
+  right: 0;
+  top: calc(100% + var(--s-2));
+  z-index: calc(var(--z-nav) + 20);
+  min-width: 210px;
+  display: flex;
+  flex-direction: column;
+}
+
+.plan-actions-popover.hidden {
+  display: none;
+}
+
+.plan-actions-divider {
+  border: 0;
+  height: 1px;
+  background-color: var(--border);
+  margin: var(--s-1) 0;
+}
+
+.plan-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  flex: none;
+}
+
+.plan-actions .delete-btn:hover:not(:disabled) {
+  background-color: var(--danger-soft);
+  color: var(--danger);
+}
+
+/* ---- DIALOGOS E SUBTAREFAS ---- */
+
+.plan-dialog-form {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1 1 auto;
+}
+
+.plan-dialog-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.subtask-dialog-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.subtask-add-row {
+  display: flex;
+  gap: var(--s-2);
+  align-items: center;
+}
+
+.subtask-add-row .input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.sub-plan-item {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 52px;
+  padding: var(--s-2) var(--s-2) var(--s-2) var(--s-1);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background-color: var(--surface-2);
+}
+
+.sub-plan-item .plan-text {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.plan-actions-sheet-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  padding: var(--s-3) var(--s-4);
+}
+
+.plan-actions-danger {
+  color: var(--danger);
+}
+
+.plan-actions-danger:hover {
+  background-color: var(--danger-soft);
+}

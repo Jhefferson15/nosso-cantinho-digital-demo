@@ -1,0 +1,499 @@
+/* ---- DIARIO: HABITOS (§2.7) ---- */
+
+.habits-page {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.habits-month-bar {
+  margin-bottom: 0;
+}
+
+.habit-tracker-container {
+  width: 100%;
+}
+
+.habits-chart-card.hidden {
+  display: none;
+}
+
+.habits-chart-head {
+  padding-bottom: var(--s-3);
+  border-bottom: 1px solid var(--border);
+}
+
+/* ---- DESKTOP (>= 1024px): MATRIZ SEM ROLAGEM HORIZONTAL ---- */
+
+.habits-matrix-wrap {
+  display: none;
+  padding: var(--s-4) var(--s-5);
+}
+
+.habits-cards-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+@media (min-width: 600px) and (max-width: 1023px) {
+  .habits-cards-wrap {
+    gap: var(--s-3);
+  }
+}
+
+@media (min-width: 1024px) {
+  .habits-page {
+    gap: var(--s-5);
+  }
+
+  .habits-matrix-wrap {
+    display: block;
+    overflow-x: auto;
+  }
+
+  .habits-cards-wrap {
+    display: none;
+  }
+}
+
+.habit-tracker-grid {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.habit-tracker-grid thead th {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-3);
+  text-align: center;
+  padding: var(--s-2) 0 var(--s-3);
+  border-bottom: 1px solid var(--border);
+}
+
+.habit-tracker-grid thead th.habit-col-head {
+  width: 200px;
+  text-align: left;
+  padding-right: var(--s-3);
+  position: sticky;
+  left: 0;
+  background-color: var(--surface);
+  z-index: 2;
+}
+
+.habit-today-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 22px;
+  padding: 0 5px;
+  border-radius: var(--r-pill);
+  background-color: var(--wash-terra);
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+
+.habit-tracker-grid tbody tr {
+  border-bottom: 1px solid var(--border);
+}
+
+.habit-tracker-grid tbody tr:last-child {
+  border-bottom: none;
+}
+
+.habit-name-cell {
+  width: 200px;
+  position: sticky;
+  left: 0;
+  background-color: var(--surface);
+  z-index: 1;
+  padding: var(--s-2) var(--s-3) var(--s-2) 0;
+  text-align: left;
+  font-weight: 500;
+}
+
+.habit-name-cell {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-2);
+}
+
+.habit-name-text {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.habit-count-text {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-3);
+  white-space: nowrap;
+  flex: none;
+}
+
+.habit-day-cell {
+  padding: 2px 0;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.habit-day-cell.is-today {
+  background-color: var(--wash-terra);
+}
+
+.habit-day-btn {
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  border-radius: var(--r-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.habit-matrix-mark {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: transform var(--dur-2) var(--ease-out), background-color 120ms var(--ease-out);
+}
+
+.habit-day-cell:not(.completed) .habit-matrix-mark::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: var(--ink-faint);
+  transition: border-color 120ms var(--ease-out), transform 120ms var(--ease-out);
+}
+
+.habit-day-cell:not(.completed) .habit-day-btn:hover .habit-matrix-mark {
+  border: 1.5px solid var(--border-input);
+}
+
+.habit-day-cell.completed .habit-matrix-mark {
+  background-color: var(--wash-teal);
+  border: 1.5px solid var(--primary);
+  color: var(--primary-ink);
+  animation: habitCheckPop 160ms var(--ease-out);
+}
+
+.habit-check-svg {
+  stroke-width: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .habit-day-cell.completed .habit-matrix-mark,
+  .habit-card-check-circle {
+    animation: none;
+  }
+}
+
+@keyframes habitCheckPop {
+  from {
+    transform: scale(0.8);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* ---- TABLET E MOBILE (<= 1023px): COMPACTO SEMANAL + EXPANSOR MENSAL ---- */
+
+.habit-mobile-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: var(--s-2);
+}
+
+.habit-mobile-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+  min-height: 44px;
+}
+
+.habit-mobile-card-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.habit-mobile-card-title {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text);
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.habit-mobile-card-meta {
+  font-size: 12px;
+  line-height: 1.25;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+
+.habit-expand-btn {
+  min-height: 44px;
+  padding: 0 var(--s-2);
+  font-size: 13px;
+  font-weight: 600;
+  flex: none;
+  white-space: nowrap;
+}
+
+@media (pointer: coarse), (max-width: 599px) {
+  .habit-mobile-card-head {
+    min-height: var(--target-mobile);
+  }
+
+  .habit-expand-btn {
+    min-height: var(--target-mobile);
+  }
+}
+
+.habit-week-row {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 1px;
+  margin-inline: -4px;
+}
+
+.habit-week-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.habit-week-day-btn {
+  width: 100%;
+  min-width: 40px;
+  min-height: 48px;
+  padding: 2px 0;
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background: transparent;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+}
+
+.habit-week-day-btn:hover:not(:disabled) {
+  background-color: var(--hover);
+}
+
+.habit-week-day-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.habit-week-dow {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--text-3);
+}
+
+.habit-week-cell.is-today .habit-week-day-btn {
+  border-color: transparent;
+  background-color: transparent;
+}
+
+.habit-week-cell.is-today .habit-card-day-num {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.habit-week-cell.is-today .habit-card-day-num::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background-color: var(--accent);
+  -webkit-mask: url("../../../assets/img/doodles/anel-caneta.svg") center / contain no-repeat;
+  mask: url("../../../assets/img/doodles/anel-caneta.svg") center / contain no-repeat;
+  pointer-events: none;
+}
+
+.habit-week-day-btn .habit-card-check-circle {
+  width: 26px;
+  height: 26px;
+}
+
+.habit-month-expand.hidden {
+  display: none;
+}
+
+.habit-month-expand {
+  padding-top: var(--s-2);
+  border-top: 1px solid var(--border);
+}
+
+.habit-card-calendar {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0;
+  padding-top: var(--s-1);
+}
+
+@media (min-width: 600px) {
+  .habit-mobile-card {
+    padding: var(--s-3) var(--s-4);
+    gap: var(--s-2);
+  }
+
+  .habit-card-calendar {
+    gap: var(--s-1);
+  }
+}
+
+.habit-card-weekday {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-3);
+  text-align: center;
+  padding-bottom: var(--s-1);
+}
+
+.habit-col-start-1 { grid-column-start: 1; }
+.habit-col-start-2 { grid-column-start: 2; }
+.habit-col-start-3 { grid-column-start: 3; }
+.habit-col-start-4 { grid-column-start: 4; }
+.habit-col-start-5 { grid-column-start: 5; }
+.habit-col-start-6 { grid-column-start: 6; }
+.habit-col-start-7 { grid-column-start: 7; }
+
+.habit-card-day-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background-image: none;
+}
+
+.habit-card-day-btn {
+  width: 100%;
+  min-width: 40px;
+  max-width: 48px;
+  height: var(--target);
+  min-height: var(--target);
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background: transparent;
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+@media (min-width: 600px) and (max-width: 1023px) {
+  .habit-card-day-btn {
+    width: 52px;
+    max-width: 52px;
+  }
+}
+
+@media (max-width: 599px) {
+  .habit-week-row {
+    gap: 0;
+    margin-inline: calc(-1 * var(--s-2));
+  }
+
+  .habit-card-calendar {
+    margin-inline: calc(-1 * var(--s-2));
+  }
+
+  .habit-card-day-btn {
+    max-width: none;
+  }
+}
+
+@media (min-width: 356px) and (max-width: 599px) {
+  .habit-week-day-btn,
+  .habit-card-day-btn {
+    min-width: var(--target-mobile);
+  }
+}
+
+.habit-card-day-btn:hover {
+  background-color: var(--hover);
+}
+
+.habit-card-day-cell.is-today .habit-card-day-btn {
+  position: relative;
+  border-color: transparent;
+  background-color: transparent;
+}
+
+.habit-card-day-cell.is-today .habit-card-day-btn::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 36px;
+  height: 36px;
+  transform: translate(-50%, -50%);
+  background-color: var(--accent);
+  -webkit-mask: url("../../../assets/img/doodles/anel-caneta.svg") center / contain no-repeat;
+  mask: url("../../../assets/img/doodles/anel-caneta.svg") center / contain no-repeat;
+  pointer-events: none;
+}
+
+.habit-card-day-cell.is-today .habit-card-day-num {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.habit-card-day-num {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-2);
+}
+
+.habit-card-check-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--wash-teal);
+  border: 1.5px solid var(--primary);
+  color: var(--primary-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  animation: habitCheckPop 160ms var(--ease-out);
+}

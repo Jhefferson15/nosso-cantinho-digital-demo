@@ -1,0 +1,31 @@
+/* ---- FONTES LOCAIS SIL OFL (ZERO CDN) ---- */
+
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  size-adjust: 100%;
+  ascent-override: 96%;
+  src: url("../../../assets/fonts/fraunces-roman.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Fraunces";
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  size-adjust: 100%;
+  ascent-override: 96%;
+  src: url("../../../assets/fonts/fraunces-italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Caveat";
+  font-style: normal;
+  font-weight: 500 600;
+  font-display: swap;
+  size-adjust: 108%;
+  ascent-override: 92%;
+  src: url("../../../assets/fonts/caveat.woff2") format("woff2");
+}

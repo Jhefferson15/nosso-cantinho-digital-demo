@@ -1,0 +1,353 @@
+/* ---- SISTEMA DE ICONES "TRACO DE CANETA" (PEN-24, ZERO CDN) ---- */
+
+.app-icon,
+.app-icon-slot > svg {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: middle;
+  color: inherit;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--ic-sw, 1.75);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.app-icon-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: 0;
+}
+
+.app-icon .ic-wash {
+  fill: var(--wash-teal);
+  stroke: none;
+  opacity: 0;
+  transition: opacity var(--dur-1) var(--ease-out);
+}
+
+.app-icon .ic-accent {
+  color: var(--accent);
+}
+
+.icon--16 { width: 16px; height: 16px; --ic-sw: 1.9; }
+.icon--20 { width: 20px; height: 20px; --ic-sw: 1.75; }
+.icon--24 { width: 24px; height: 24px; --ic-sw: 1.75; }
+.icon--28 { width: 28px; height: 28px; --ic-sw: 1.7; }
+.icon--32 { width: 32px; height: 32px; --ic-sw: 1.65; }
+.icon--48 { width: 48px; height: 48px; --ic-sw: 1.5; }
+
+.is-active .app-icon .ic-wash,
+.active .app-icon .ic-wash,
+[aria-current="page"] .app-icon .ic-wash,
+[aria-selected="true"] .app-icon .ic-wash,
+[aria-pressed="true"] .app-icon .ic-wash,
+.app-icon--duo .ic-wash {
+  opacity: 0.72;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-icon .ic-wash {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .app-icon .ic-wash {
+    display: none;
+  }
+  .app-icon .ic-accent {
+    color: Highlight;
+  }
+}
+
+/* ---- VINHETAS E ILUSTRACOES VETORIAIS (ART.JS) ---- */
+
+.app-art {
+  display: inline-block;
+  flex-shrink: 0;
+  color: var(--primary-ink);
+  stroke: currentColor;
+  fill: none;
+}
+
+.app-art--vignette {
+  width: 96px;
+  height: 72px;
+}
+
+@media (min-width: 768px) {
+  .app-art--vignette {
+    width: 120px;
+    height: 90px;
+  }
+}
+
+.app-art .art-wash {
+  fill: var(--wash-teal);
+  stroke: none;
+}
+
+.app-art .art-wash--terra {
+  fill: var(--wash-terra);
+  stroke: none;
+}
+
+.app-art .art-wash--ochre {
+  fill: var(--wash-ochre);
+  stroke: none;
+}
+
+.app-art .art-accent {
+  color: var(--accent);
+}
+
+@media (forced-colors: active) {
+  .app-art .art-wash {
+    display: none;
+  }
+  .app-art .art-accent {
+    color: Highlight;
+  }
+}
+
+/* ---- LEGADO: ICONES LOCAIS SVG VIA MASK-IMAGE (PRESERVADO PARA COMPATIBILIDADE) ---- */
+
+.fas,
+.fa-solid,
+.fa-regular,
+.fab {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.125em;
+    flex-shrink: 0;
+    background-color: currentColor;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+}
+
+.fa-spin {
+    animation: pwaIconSpin 1s linear infinite;
+}
+
+@keyframes pwaIconSpin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fa-spin {
+        animation: none;
+    }
+}
+
+.fa-home {
+    -webkit-mask-image: url('../../../assets/icons/ui/home.svg');
+    mask-image: url('../../../assets/icons/ui/home.svg');
+}
+
+.fa-camera-retro {
+    -webkit-mask-image: url('../../../assets/icons/ui/camera-retro.svg');
+    mask-image: url('../../../assets/icons/ui/camera-retro.svg');
+}
+
+.fa-images {
+    -webkit-mask-image: url('../../../assets/icons/ui/images.svg');
+    mask-image: url('../../../assets/icons/ui/images.svg');
+}
+
+.fa-list-check {
+    -webkit-mask-image: url('../../../assets/icons/ui/list-check.svg');
+    mask-image: url('../../../assets/icons/ui/list-check.svg');
+}
+
+.fa-book-open {
+    -webkit-mask-image: url('../../../assets/icons/ui/book-open.svg');
+    mask-image: url('../../../assets/icons/ui/book-open.svg');
+}
+
+.fa-microphone-alt {
+    -webkit-mask-image: url('../../../assets/icons/ui/microphone-alt.svg');
+    mask-image: url('../../../assets/icons/ui/microphone-alt.svg');
+}
+
+.fa-cogs {
+    -webkit-mask-image: url('../../../assets/icons/ui/cogs.svg');
+    mask-image: url('../../../assets/icons/ui/cogs.svg');
+}
+
+.fa-play {
+    -webkit-mask-image: url('../../../assets/icons/ui/play.svg');
+    mask-image: url('../../../assets/icons/ui/play.svg');
+}
+
+.fa-pause {
+    -webkit-mask-image: url('../../../assets/icons/ui/pause.svg');
+    mask-image: url('../../../assets/icons/ui/pause.svg');
+}
+
+.fa-list-ul {
+    -webkit-mask-image: url('../../../assets/icons/ui/list-ul.svg');
+    mask-image: url('../../../assets/icons/ui/list-ul.svg');
+}
+
+.fa-plus-circle {
+    -webkit-mask-image: url('../../../assets/icons/ui/plus-circle.svg');
+    mask-image: url('../../../assets/icons/ui/plus-circle.svg');
+}
+
+.fa-check-square {
+    -webkit-mask-image: url('../../../assets/icons/ui/check-square.svg');
+    mask-image: url('../../../assets/icons/ui/check-square.svg');
+}
+
+.fa-square {
+    -webkit-mask-image: url('../../../assets/icons/ui/square.svg');
+    mask-image: url('../../../assets/icons/ui/square.svg');
+}
+
+.fa-pencil-alt {
+    -webkit-mask-image: url('../../../assets/icons/ui/pencil-alt.svg');
+    mask-image: url('../../../assets/icons/ui/pencil-alt.svg');
+}
+
+.fa-trash-alt {
+    -webkit-mask-image: url('../../../assets/icons/ui/trash-alt.svg');
+    mask-image: url('../../../assets/icons/ui/trash-alt.svg');
+}
+
+.fa-circle-info {
+    -webkit-mask-image: url('../../../assets/icons/ui/circle-info.svg');
+    mask-image: url('../../../assets/icons/ui/circle-info.svg');
+}
+
+.fa-circle-check {
+    -webkit-mask-image: url('../../../assets/icons/ui/circle-check.svg');
+    mask-image: url('../../../assets/icons/ui/circle-check.svg');
+}
+
+.fa-triangle-exclamation {
+    -webkit-mask-image: url('../../../assets/icons/ui/triangle-exclamation.svg');
+    mask-image: url('../../../assets/icons/ui/triangle-exclamation.svg');
+}
+
+.fa-circle-exclamation {
+    -webkit-mask-image: url('../../../assets/icons/ui/circle-exclamation.svg');
+    mask-image: url('../../../assets/icons/ui/circle-exclamation.svg');
+}
+
+.fa-times {
+    -webkit-mask-image: url('../../../assets/icons/ui/times.svg');
+    mask-image: url('../../../assets/icons/ui/times.svg');
+}
+
+.fa-heart {
+    -webkit-mask-image: url('../../../assets/icons/ui/heart.svg');
+    mask-image: url('../../../assets/icons/ui/heart.svg');
+}
+
+.fa-chevron-left {
+    -webkit-mask-image: url('../../../assets/icons/ui/chevron-left.svg');
+    mask-image: url('../../../assets/icons/ui/chevron-left.svg');
+}
+
+.fa-chevron-right {
+    -webkit-mask-image: url('../../../assets/icons/ui/chevron-right.svg');
+    mask-image: url('../../../assets/icons/ui/chevron-right.svg');
+}
+
+.fa-clone {
+    -webkit-mask-image: url('../../../assets/icons/ui/clone.svg');
+    mask-image: url('../../../assets/icons/ui/clone.svg');
+}
+
+.fa-th {
+    -webkit-mask-image: url('../../../assets/icons/ui/th.svg');
+    mask-image: url('../../../assets/icons/ui/th.svg');
+}
+
+.fa-plus {
+    -webkit-mask-image: url('../../../assets/icons/ui/plus.svg');
+    mask-image: url('../../../assets/icons/ui/plus.svg');
+}
+
+.fa-upload {
+    -webkit-mask-image: url('../../../assets/icons/ui/upload.svg');
+    mask-image: url('../../../assets/icons/ui/upload.svg');
+}
+
+.fa-camera {
+    -webkit-mask-image: url('../../../assets/icons/ui/camera.svg');
+    mask-image: url('../../../assets/icons/ui/camera.svg');
+}
+
+.fa-ellipsis-v {
+    -webkit-mask-image: url('../../../assets/icons/ui/ellipsis-v.svg');
+    mask-image: url('../../../assets/icons/ui/ellipsis-v.svg');
+}
+
+.fa-download {
+    -webkit-mask-image: url('../../../assets/icons/ui/download.svg');
+    mask-image: url('../../../assets/icons/ui/download.svg');
+}
+
+.fa-undo {
+    -webkit-mask-image: url('../../../assets/icons/ui/undo.svg');
+    mask-image: url('../../../assets/icons/ui/undo.svg');
+}
+
+.fa-user {
+    -webkit-mask-image: url('../../../assets/icons/ui/user.svg');
+    mask-image: url('../../../assets/icons/ui/user.svg');
+}
+
+.fa-arrow-right {
+    -webkit-mask-image: url('../../../assets/icons/ui/arrow-right.svg');
+    mask-image: url('../../../assets/icons/ui/arrow-right.svg');
+}
+
+.fa-google {
+    -webkit-mask-image: url('../../../assets/icons/ui/google.svg');
+    mask-image: url('../../../assets/icons/ui/google.svg');
+}
+
+.fa-google-drive {
+    -webkit-mask-image: url('../../../assets/icons/ui/google-drive.svg');
+    mask-image: url('../../../assets/icons/ui/google-drive.svg');
+}
+
+.fa-brain {
+    -webkit-mask-image: url('../../../assets/icons/ui/brain.svg');
+    mask-image: url('../../../assets/icons/ui/brain.svg');
+}
+
+.fa-heartbeat {
+    -webkit-mask-image: url('../../../assets/icons/ui/heartbeat.svg');
+    mask-image: url('../../../assets/icons/ui/heartbeat.svg');
+}
+
+.fa-sync {
+    -webkit-mask-image: url('../../../assets/icons/ui/sync.svg');
+    mask-image: url('../../../assets/icons/ui/sync.svg');
+}
+
+.fa-wifi {
+    -webkit-mask-image: url('../../../assets/icons/ui/wifi.svg');
+    mask-image: url('../../../assets/icons/ui/wifi.svg');
+}
+
+.fa-mobile-install {
+    -webkit-mask-image: url('../../../assets/icons/ui/mobile-install.svg');
+    mask-image: url('../../../assets/icons/ui/mobile-install.svg');
+}

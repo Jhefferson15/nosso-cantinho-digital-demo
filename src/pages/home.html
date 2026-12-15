@@ -1,0 +1,67 @@
+<div class="home-page">
+    <header class="page-head home-header">
+        <div class="page-head-main home-greeting-copy">
+            <h1 id="home-greeting" class="home-greeting-title"><span id="home-greeting-prefix">Boa tarde, </span><em id="home-greeting-name" class="home-greeting-name">Visitante Demo</em></h1>
+            <p id="home-date" class="home-greeting-date"></p>
+        </div>
+        <div class="page-head-actions home-header-actions">
+            <span class="doodle doodle--ramo home-header-ramo" aria-hidden="true"></span>
+            <button type="button" id="home-open-add-btn" class="btn btn--primary">
+                <span class="app-icon-slot icon--20" data-icon="plus" aria-hidden="true"></span>
+                <span>Adicionar registro</span>
+            </button>
+        </div>
+    </header>
+
+    <div class="home-grid">
+        <div class="home-col-main">
+            <section id="home-today-card" class="ui-card home-card home-card--taped" aria-labelledby="home-today-heading">
+                <span class="washi-tape washi-tape--teal home-card-tape home-card-tape--left" aria-hidden="true"></span>
+                <div class="home-card-head">
+                    <h2 id="home-today-heading" class="home-card-title">Hoje</h2>
+                    <span id="home-today-counter" class="home-card-meta tabular-nums">0 de 0 feitos</span>
+                </div>
+                <ul id="home-today-list" class="daily-log-list home-today-list"></ul>
+                <div class="home-card-footer">
+                    <a href="#/journal" class="btn btn--ghost btn--sm home-card-link" data-link>
+                        <span class="home-card-link-text">Ver todos os registros</span>
+                        <span class="app-icon-slot icon--16" data-icon="arrow-right" aria-hidden="true"></span>
+                    </a>
+                </div>
+            </section>
+
+            <section id="home-habits-card" class="ui-card home-card" aria-labelledby="home-habits-heading">
+                <div class="home-card-head">
+                    <h2 id="home-habits-heading" class="home-card-title">Hábitos de hoje</h2>
+                    <span id="home-habits-counter" class="home-card-meta tabular-nums">0 de 0</span>
+                </div>
+                <ul id="home-habits-list" class="home-habits-list"></ul>
+            </section>
+        </div>
+
+        <div class="home-col-side">
+            <section id="home-plans-card" class="ui-card home-card home-card--taped" aria-labelledby="home-plans-heading">
+                <span class="washi-tape washi-tape--terra home-card-tape home-card-tape--right" aria-hidden="true"></span>
+                <div class="home-card-head">
+                    <h2 id="home-plans-heading" class="home-card-title">Planos</h2>
+                    <a href="#/planos" class="btn btn--ghost btn--sm home-card-link" data-link>
+                        <span class="home-card-link-text">Ver todos</span>
+                        <span class="app-icon-slot icon--16" data-icon="arrow-right" aria-hidden="true"></span>
+                    </a>
+                </div>
+                <ul id="home-plans-list" class="home-plans-list"></ul>
+            </section>
+
+            <section id="home-moments-card" class="ui-card home-card" aria-labelledby="home-moments-heading">
+                <div class="home-card-head">
+                    <h2 id="home-moments-heading" class="home-card-title">Momentos recentes</h2>
+                    <a href="#/momentos" class="btn btn--ghost btn--sm home-card-link" data-link>
+                        <span class="home-card-link-text">Ver todos</span>
+                        <span class="app-icon-slot icon--16" data-icon="arrow-right" aria-hidden="true"></span>
+                    </a>
+                </div>
+                <div id="home-moments-grid" class="home-moments-grid"></div>
+            </section>
+        </div>
+    </div>
+</div>

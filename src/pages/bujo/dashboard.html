@@ -1,0 +1,181 @@
+<div id="dashboard-container" class="dashboard-page">
+    <section id="month-cover" class="month-cover" aria-labelledby="month-cover-title">
+        <div class="month-cover-sheet">
+            <span class="washi-tape washi-tape--terra month-cover-tape" aria-hidden="true"></span>
+            <div class="month-cover-heading">
+                <p class="month-cover-kicker">Diário de</p>
+                <div class="month-cover-title-row">
+                    <h2 id="month-cover-title" class="month-cover-title">Dezembro</h2>
+                    <p id="month-cover-year" class="month-cover-year tabular-nums">2026</p>
+                </div>
+                <ol id="month-dots" class="month-dots" aria-label="Progresso do mês"></ol>
+                <p id="month-cover-caption" class="month-cover-caption tabular-nums"></p>
+            </div>
+            <ul id="month-cover-stats" class="month-cover-stats" aria-label="Resumo numérico do mês"></ul>
+            <span class="month-cover-torn" aria-hidden="true"></span>
+            <p id="month-cover-note" class="month-cover-note"></p>
+            <span class="doodle doodle--ramo month-cover-ramo" aria-hidden="true"></span>
+        </div>
+    </section>
+
+    <div class="dashboard-grid">
+        <div class="dashboard-col-primary">
+            <!-- Card: Hoje -->
+            <section id="widget-daily-log" class="bujo-card dashboard-widget dashboard-widget--today" aria-labelledby="dashboard-today-title">
+                <div class="ui-card-head dashboard-card-head">
+                    <div class="dashboard-today-head">
+                        <h2 id="dashboard-today-title" class="bujo-card-title">Hoje</h2>
+                        <p id="dashboard-today-date" class="dashboard-today-date"></p>
+                    </div>
+                    <span id="dashboard-today-counter" class="dashboard-today-counter tabular-nums">0 registros</span>
+                </div>
+                <ul id="daily-log-widget-list" class="daily-log-list"></ul>
+            </section>
+
+            <!-- Card: Hábitos do mês -->
+            <section id="widget-habits" class="bujo-card dashboard-widget dashboard-widget--habits" aria-labelledby="dashboard-habits-title">
+                <div class="ui-card-head dashboard-card-head">
+                    <h2 id="dashboard-habits-title" class="bujo-card-title">Hábitos do mês</h2>
+                    <button type="button" id="dashboard-go-habits-btn" class="btn btn--ghost btn--sm">Ver hábitos</button>
+                </div>
+                <div id="habits-summary-widget"></div>
+            </section>
+        </div>
+
+        <div class="dashboard-col-secondary">
+            <!-- Card: Finanças do mês -->
+            <section id="widget-finances" class="bujo-card dashboard-widget dashboard-widget--finances" aria-labelledby="dashboard-finances-title">
+                <div class="ui-card-head dashboard-card-head">
+                    <h2 id="dashboard-finances-title" class="bujo-card-title">Finanças do mês</h2>
+                    <button type="button" id="dashboard-go-finances-btn" class="btn btn--ghost btn--sm">Ver finanças</button>
+                </div>
+                <div id="finances-summary-widget" class="finances-summary-container"></div>
+            </section>
+        </div>
+    </div>
+
+    <div class="dashboard-reflection-grid">
+        <!-- Card: Humor do mês -->
+        <section id="widget-mood" class="bujo-card dashboard-widget dashboard-widget--mood" aria-labelledby="dashboard-mood-title">
+            <div class="ui-card-head dashboard-card-head">
+                <div class="dashboard-mood-head">
+                    <h2 id="dashboard-mood-title" class="dashboard-serif-title">Humor do mês</h2>
+                    <p id="dashboard-mood-counter" class="dashboard-mood-counter tabular-nums"></p>
+                </div>
+                <button type="button" id="dashboard-edit-mood-btn" class="btn btn--ghost btn--sm">Registrar hoje</button>
+            </div>
+            <div id="mood-today-summary" class="mood-today-summary"></div>
+            <div id="mood-legend" class="mood-legend" aria-label="Legenda de humor"></div>
+            <div id="mood-calendar-grid" class="mood-calendar-grid" role="region" aria-label="Calendário de humor do mês"></div>
+        </section>
+
+        <!-- Card: Gratidão de hoje -->
+        <section id="widget-gratitude" class="bujo-card dashboard-widget dashboard-widget--gratitude" aria-labelledby="dashboard-gratitude-title">
+            <div class="ui-card-head dashboard-card-head">
+                <div class="dashboard-gratitude-head">
+                    <p class="dashboard-gratitude-kicker">três coisas boas</p>
+                    <h2 id="dashboard-gratitude-title" class="dashboard-serif-title">Gratidão de hoje</h2>
+                </div>
+                <button type="button" id="dashboard-edit-gratitude-btn" class="btn btn--ghost btn--sm">
+                    <span class="app-icon-slot icon--16" data-icon="pen" aria-hidden="true"></span>
+                    <span id="dashboard-edit-gratitude-label">Escrever hoje</span>
+                </button>
+            </div>
+            <div id="gratitude-summary-widget" class="gratitude-summary-widget"></div>
+            <span class="washi-tape washi-tape--ochre gratitude-card-tape" aria-hidden="true"></span>
+        </section>
+    </div>
+</div>
+
+<!-- Diálogo / Sheet: Registrar Humor de Hoje -->
+<div id="mood-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="mood-modal-title" aria-hidden="true">
+    <div class="ui-dialog">
+        <div class="ui-dialog-header">
+            <h2 id="mood-modal-title">Humor de hoje</h2>
+            <button type="button" id="mood-modal-close-btn" class="btn btn--icon" aria-label="Fechar diálogo">
+                <span class="app-icon-slot icon--20" data-icon="x" aria-hidden="true"></span>
+            </button>
+        </div>
+        <form id="mood-form" class="bujo-dialog-form">
+            <div class="ui-dialog-body bujo-dialog-body">
+                <div class="mood-dialog-head">
+                    <p class="mood-dialog-prompt">Como foi hoje?</p>
+                    <p id="mood-dialog-date" class="mood-dialog-date"></p>
+                </div>
+                <div id="mood-options-group" class="mood-radio-grid" role="radiogroup" aria-labelledby="mood-modal-title">
+                    <button type="button" class="mood-radio-btn active" role="radio" aria-checked="true" tabindex="0" value="4">
+                        <span class="app-icon-slot icon--24 mood-glyph mood-tone--4" data-icon="mood-4" aria-hidden="true"></span>
+                        <span class="mood-radio-label">Ótimo</span>
+                    </button>
+                    <button type="button" class="mood-radio-btn" role="radio" aria-checked="false" tabindex="-1" value="3">
+                        <span class="app-icon-slot icon--24 mood-glyph mood-tone--3" data-icon="mood-3" aria-hidden="true"></span>
+                        <span class="mood-radio-label">Bom</span>
+                    </button>
+                    <button type="button" class="mood-radio-btn" role="radio" aria-checked="false" tabindex="-1" value="2">
+                        <span class="app-icon-slot icon--24 mood-glyph mood-tone--2" data-icon="mood-2" aria-hidden="true"></span>
+                        <span class="mood-radio-label">Mais ou menos</span>
+                    </button>
+                    <button type="button" class="mood-radio-btn" role="radio" aria-checked="false" tabindex="-1" value="1">
+                        <span class="app-icon-slot icon--24 mood-glyph mood-tone--1" data-icon="mood-1" aria-hidden="true"></span>
+                        <span class="mood-radio-label">Difícil</span>
+                    </button>
+                </div>
+            </div>
+            <div class="ui-dialog-footer dashboard-dialog-footer">
+                <button type="button" id="mood-clear-btn" class="btn btn--danger hidden">Limpar</button>
+                <div class="dashboard-dialog-actions">
+                    <button type="button" id="mood-cancel-btn" class="btn btn--secondary">Cancelar</button>
+                    <button type="submit" id="mood-save-btn" class="btn btn--primary">Salvar</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Diálogo / Sheet: Gratidão de Hoje -->
+<div id="gratitude-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="gratitude-modal-title" aria-hidden="true">
+    <div class="ui-dialog">
+        <div class="ui-dialog-header">
+            <h2 id="gratitude-modal-title">Gratidão de hoje</h2>
+            <button type="button" id="gratitude-modal-close-btn" class="btn btn--icon" aria-label="Fechar diálogo">
+                <span class="app-icon-slot icon--20" data-icon="x" aria-hidden="true"></span>
+            </button>
+        </div>
+        <form id="gratitude-form" class="bujo-dialog-form">
+            <div class="ui-dialog-body bujo-dialog-body">
+                <p class="gratitude-dialog-kicker">três coisas boas de hoje</p>
+                <div class="gratitude-fields">
+                    <div class="field gratitude-field-row">
+                        <label for="gratitude-input-1" class="field-label gratitude-field-label">
+                            <span class="gratitude-line-num tabular-nums" aria-hidden="true">1</span>
+                            <span>Primeira coisa boa</span>
+                        </label>
+                        <input type="text" id="gratitude-input-1" class="input gratitude-input" maxlength="80" placeholder="Ex.: Um café tranquilo pela manhã">
+                    </div>
+                    <div class="field gratitude-field-row">
+                        <label for="gratitude-input-2" class="field-label gratitude-field-label">
+                            <span class="gratitude-line-num tabular-nums" aria-hidden="true">2</span>
+                            <span>Segunda coisa boa</span>
+                        </label>
+                        <input type="text" id="gratitude-input-2" class="input gratitude-input" maxlength="80" placeholder="Ex.: Uma pausa ao ar livre">
+                    </div>
+                    <div class="field gratitude-field-row">
+                        <label for="gratitude-input-3" class="field-label gratitude-field-label">
+                            <span class="gratitude-line-num tabular-nums" aria-hidden="true">3</span>
+                            <span>Terceira coisa boa</span>
+                        </label>
+                        <input type="text" id="gratitude-input-3" class="input gratitude-input" maxlength="80" placeholder="Ex.: Uma conversa ou leitura leve">
+                    </div>
+                </div>
+                <p class="field-help">Até 80 caracteres por linha. Preencha de uma a três linhas.</p>
+            </div>
+            <div class="ui-dialog-footer dashboard-dialog-footer">
+                <button type="button" id="gratitude-clear-btn" class="btn btn--danger hidden">Remover</button>
+                <div class="dashboard-dialog-actions">
+                    <button type="button" id="gratitude-cancel-btn" class="btn btn--secondary">Cancelar</button>
+                    <button type="submit" id="gratitude-save-btn" class="btn btn--primary">Salvar</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

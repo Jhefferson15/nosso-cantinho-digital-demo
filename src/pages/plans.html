@@ -1,0 +1,160 @@
+<div class="plans-page">
+    <header class="page-head">
+        <div class="page-head-main">
+            <h1>Planos e metas</h1>
+        </div>
+        <div class="page-head-actions">
+            <button type="button" id="new-plan-btn" class="btn btn--primary">
+                <span class="app-icon-slot icon--20" data-icon="plus" aria-hidden="true"></span>
+                <span>Novo plano</span>
+            </button>
+            <button type="button" id="settings-btn" class="btn btn--icon btn--ghost plans-settings-btn" title="Opções dos planos" aria-label="Opções dos planos" aria-haspopup="menu" aria-expanded="false" aria-controls="settings-dropdown">
+                <span class="app-icon-slot icon--20" data-icon="more" aria-hidden="true"></span>
+            </button>
+        </div>
+    </header>
+
+    <div id="settings-dropdown" class="ui-popover settings-dropdown" role="menu" aria-label="Opções de planos">
+        <button type="button" id="dropdown-export-btn" class="ui-popover-item" role="menuitem">
+            <span class="app-icon-slot icon--16" data-icon="download" aria-hidden="true"></span>
+            <span>Exportar JSON</span>
+        </button>
+        <button type="button" id="dropdown-import-btn" class="ui-popover-item" role="menuitem">
+            <span class="app-icon-slot icon--16" data-icon="upload" aria-hidden="true"></span>
+            <span>Importar JSON</span>
+        </button>
+        <button type="button" id="dropdown-reset-plans-btn" class="ui-popover-item" role="menuitem">
+            <span class="app-icon-slot icon--16" data-icon="rotate-ccw" aria-hidden="true"></span>
+            <span>Restaurar demo</span>
+        </button>
+    </div>
+    <input type="file" id="import-file-input" class="plans-file-input" accept=".json,application/json">
+
+    <section class="plans-summary-row" aria-label="Resumo de progresso dos planos">
+        <p id="plans-progress-text" class="plans-summary-text tabular-nums">0 planos · 0 de 0 etapas</p>
+        <div id="plans-progress-container" class="ui-progress-track plans-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="plans-progress-text">
+            <div id="plans-progress-bar" class="ui-progress-fill"></div>
+        </div>
+    </section>
+
+    <section class="plans-list-section" aria-label="Lista de planos e metas">
+        <ul id="plans-list" class="plans-list"></ul>
+    </section>
+
+    <div id="plan-actions-popover" class="ui-popover plan-actions-popover hidden" role="menu" aria-label="Ações do plano">
+        <button type="button" id="popover-plan-subtasks-btn" class="ui-popover-item" role="menuitem">
+            <span class="app-icon-slot icon--16" data-icon="list" aria-hidden="true"></span>
+            <span>Etapas do plano</span>
+        </button>
+        <button type="button" id="popover-plan-up-btn" class="ui-popover-item" role="menuitem">
+            <span class="app-icon-slot icon--16" data-icon="arrow-up" aria-hidden="true"></span>
+            <span>Mover para cima</span>
+        </button>
+        <button type="button" id="popover-plan-down-btn" class="ui-popover-item" role="menuitem">
+            <span class="app-icon-slot icon--16" data-icon="arrow-down" aria-hidden="true"></span>
+            <span>Mover para baixo</span>
+        </button>
+        <button type="button" id="popover-plan-edit-btn" class="ui-popover-item" role="menuitem">
+            <span class="app-icon-slot icon--16" data-icon="pencil" aria-hidden="true"></span>
+            <span>Editar plano</span>
+        </button>
+        <hr class="plan-actions-divider">
+        <button type="button" id="popover-plan-delete-btn" class="ui-popover-item plan-actions-danger" role="menuitem">
+            <span class="app-icon-slot icon--16" data-icon="trash" aria-hidden="true"></span>
+            <span>Excluir plano</span>
+        </button>
+    </div>
+</div>
+
+<!-- Diálogo de Criar / Editar Plano -->
+<div id="plan-form-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="plan-form-modal-title" aria-hidden="true">
+    <div class="ui-dialog">
+        <div class="ui-dialog-header">
+            <h2 id="plan-form-modal-title">Novo plano</h2>
+            <button type="button" id="plan-form-close-btn" class="btn btn--icon" aria-label="Fechar diálogo">
+                <span class="app-icon-slot icon--20" data-icon="x" aria-hidden="true"></span>
+            </button>
+        </div>
+        <form id="add-plan-form" class="plan-dialog-form">
+            <div class="ui-dialog-body plan-dialog-body">
+                <div class="field">
+                    <label for="new-plan-text" class="field-label">Nome do plano</label>
+                    <input type="text" id="new-plan-text" class="input" placeholder="Ex: Roteiro de viagem de fim de semana" required>
+                </div>
+                <div class="field">
+                    <label for="new-plan-date" class="field-label">Data meta (opcional)</label>
+                    <input type="date" id="new-plan-date" class="input">
+                </div>
+            </div>
+            <div class="ui-dialog-footer">
+                <button type="button" id="plan-form-cancel-btn" class="btn btn--secondary">Cancelar</button>
+                <button type="submit" id="plan-form-submit-btn" class="btn btn--primary">Salvar plano</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Diálogo de Detalhes e Etapas -->
+<div id="subtask-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="ui-dialog ui-dialog--wide">
+        <div class="ui-dialog-header">
+            <h2 id="modal-title">Etapas do plano</h2>
+            <button type="button" id="modal-close-btn" class="btn btn--icon" aria-label="Fechar janela">
+                <span class="app-icon-slot icon--20" data-icon="x" aria-hidden="true"></span>
+            </button>
+        </div>
+        <div class="ui-dialog-body subtask-dialog-body">
+            <form id="modal-add-subtask-form" class="modal-add-form">
+                <div class="field subtask-add-field">
+                    <label for="new-subtask-text" class="field-label">Nova etapa</label>
+                    <div class="subtask-add-row">
+                        <input type="text" id="new-subtask-text" class="input" placeholder="Descreva uma etapa do plano..." required>
+                        <button type="submit" class="btn btn--primary" aria-label="Adicionar etapa" title="Adicionar etapa">
+                            <span class="app-icon-slot icon--20" data-icon="plus" aria-hidden="true"></span>
+                            <span>Adicionar</span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+            <ul id="modal-subtask-list" class="subtask-list"></ul>
+        </div>
+        <div class="ui-dialog-footer">
+            <button type="button" id="subtask-modal-done-btn" class="btn btn--secondary">Fechar</button>
+        </div>
+    </div>
+</div>
+
+<!-- Bottom Sheet de Ações do Plano (Mobile) -->
+<div id="plan-actions-sheet" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="plan-actions-sheet-title" aria-hidden="true">
+    <div class="ui-dialog ui-dialog--sm">
+        <div class="ui-dialog-header">
+            <h2 id="plan-actions-sheet-title">Ações do plano</h2>
+            <button type="button" id="plan-actions-close-btn" class="btn btn--icon" aria-label="Fechar ações">
+                <span class="app-icon-slot icon--20" data-icon="x" aria-hidden="true"></span>
+            </button>
+        </div>
+        <div class="ui-dialog-body plan-actions-sheet-body">
+            <button type="button" id="sheet-plan-subtasks-btn" class="ui-popover-item">
+                <span class="app-icon-slot icon--20" data-icon="list" aria-hidden="true"></span>
+                <span>Etapas do plano</span>
+            </button>
+            <button type="button" id="sheet-plan-up-btn" class="ui-popover-item">
+                <span class="app-icon-slot icon--20" data-icon="arrow-up" aria-hidden="true"></span>
+                <span>Mover para cima</span>
+            </button>
+            <button type="button" id="sheet-plan-down-btn" class="ui-popover-item">
+                <span class="app-icon-slot icon--20" data-icon="arrow-down" aria-hidden="true"></span>
+                <span>Mover para baixo</span>
+            </button>
+            <button type="button" id="sheet-plan-edit-btn" class="ui-popover-item">
+                <span class="app-icon-slot icon--20" data-icon="pencil" aria-hidden="true"></span>
+                <span>Editar plano</span>
+            </button>
+            <hr class="plan-actions-divider">
+            <button type="button" id="sheet-plan-delete-btn" class="ui-popover-item plan-actions-danger">
+                <span class="app-icon-slot icon--20" data-icon="trash" aria-hidden="true"></span>
+                <span>Excluir plano</span>
+            </button>
+        </div>
+    </div>
+</div>

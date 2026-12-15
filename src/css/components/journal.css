@@ -1,0 +1,335 @@
+/* ---- ESTILOS GERAIS DO DIARIO / BULLET JOURNAL (§6.6, §5.4, §5.11) ---- */
+
+.journal-page {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.journal-page .page-head {
+  margin-bottom: var(--s-4);
+}
+
+@media (max-width: 599px) {
+  .journal-page .page-head {
+    margin-bottom: 0;
+  }
+}
+
+.bujo-tab-nav {
+  margin-bottom: var(--s-5);
+}
+
+#bujo-content {
+  min-width: 0;
+  animation: tabPanelFade 160ms var(--ease-out);
+}
+
+/* ---- CARDS E COMPONENTES BASE DO BUJO ---- */
+
+.bujo-card {
+  position: relative;
+  background-color: var(--surface);
+  background-image: url("../../../assets/img/textura/papel.svg");
+  background-size: 256px 256px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  padding: var(--s-4);
+  box-shadow: var(--e-card), inset 0 -2px 0 var(--paper-edge);
+  text-align: left;
+  min-width: 0;
+}
+
+@media (prefers-color-scheme: dark) {
+  .bujo-card {
+    background-image: url("../../../assets/img/textura/papel-escuro.svg");
+  }
+}
+
+@media (forced-colors: active) {
+  .bujo-card {
+    background-image: none;
+    box-shadow: none;
+  }
+}
+
+@media (min-width: 600px) {
+  .bujo-card {
+    padding: var(--s-5);
+  }
+}
+
+@media (min-width: 1024px) {
+  .bujo-card {
+    padding: var(--s-6);
+  }
+}
+
+.bujo-card-title {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.bujo-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  min-height: 40px;
+  padding: 0 var(--s-4);
+  border-radius: var(--r-ctl);
+  border: 1px solid transparent;
+  background-color: var(--primary);
+  color: var(--on-primary);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 120ms var(--ease-out), transform var(--dur-1) var(--ease-out);
+}
+
+.bujo-button:hover:not(:disabled) {
+  background-color: var(--primary-hover);
+}
+
+.bujo-button:active:not(:disabled) {
+  background-color: var(--primary-active);
+  transform: scale(0.98);
+}
+
+@media (pointer: coarse), (max-width: 599px) {
+  .bujo-button {
+    min-height: var(--target);
+    font-size: 16px;
+  }
+}
+
+/* ---- CABECALHO MENSAL EM LINHA UNICA (§5.11, §6.6) ---- */
+
+.calendar-header {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-width: 0;
+}
+
+.calendar-header h2,
+.calendar-header h3 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text);
+  text-align: center;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.bujo-month-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--s-3);
+  margin-bottom: var(--s-5);
+}
+
+.bujo-month-bar .calendar-header .btn--icon {
+  width: var(--target);
+  min-width: var(--target);
+  height: var(--target);
+  min-height: var(--target);
+}
+
+@media (pointer: coarse), (max-width: 599px) {
+  .bujo-month-bar .calendar-header .btn--icon,
+  .calendar-header .btn--icon {
+    width: var(--target-mobile);
+    min-width: var(--target-mobile);
+    height: var(--target-mobile);
+    min-height: var(--target-mobile);
+  }
+}
+
+/* ---- LISTA DE REGISTROS DIARIOS COM MARCADORES GEOMETRICOS (§6.6) ---- */
+
+.daily-log-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.bujo-log-item {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: var(--target);
+  padding: var(--s-1) 0;
+  border-bottom: 1px solid var(--border);
+  word-break: break-word;
+}
+
+.bujo-log-item:last-child {
+  border-bottom: none;
+}
+
+.bujo-log-text {
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--text);
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.bujo-log-item.completed .bujo-log-text {
+  color: var(--text-3);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+.bujo-entry-checkbox {
+  appearance: none;
+  position: relative;
+  flex: none;
+  width: var(--target);
+  height: var(--target);
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Glifos bullet journal (pen-24 via SVG mask para preservar input[type="checkbox"]) */
+.bujo-entry-checkbox::before {
+  content: '';
+  display: block;
+  width: 20px;
+  height: 20px;
+  background-color: var(--text-2);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  transition:
+    background-color 120ms var(--ease-out),
+    transform 120ms var(--ease-out);
+}
+
+.bujo-entry-checkbox--task:not(:checked)::before {
+  background-color: var(--text);
+  -webkit-mask-image: url("../../../assets/icons/ui/bullet-task.svg");
+  mask-image: url("../../../assets/icons/ui/bullet-task.svg");
+}
+
+.bujo-entry-checkbox--event:not(:checked)::before {
+  background-color: var(--text);
+  -webkit-mask-image: url("../../../assets/icons/ui/bullet-event.svg");
+  mask-image: url("../../../assets/icons/ui/bullet-event.svg");
+}
+
+.bujo-entry-checkbox--note:not(:checked)::before {
+  background-color: var(--text-2);
+  -webkit-mask-image: url("../../../assets/icons/ui/bullet-note.svg");
+  mask-image: url("../../../assets/icons/ui/bullet-note.svg");
+}
+
+.bujo-entry-checkbox:not(:checked):hover::before {
+  background-color: var(--primary);
+}
+
+.bujo-entry-checkbox:checked::before {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  -webkit-mask-image: none;
+  mask-image: none;
+  background-color: var(--wash-teal);
+}
+
+.bujo-entry-checkbox:checked::after {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background-color: var(--primary);
+  -webkit-mask: url("../../../assets/icons/ui/bullet-done.svg") center / contain no-repeat;
+  mask: url("../../../assets/icons/ui/bullet-done.svg") center / contain no-repeat;
+}
+
+@media (forced-colors: active) {
+  .bujo-entry-checkbox:not(:checked)::before {
+    background-color: ButtonText;
+  }
+  .bujo-entry-checkbox:checked::before {
+    background-color: Highlight;
+  }
+  .bujo-entry-checkbox:checked::after {
+    background-color: HighlightText;
+  }
+}
+
+.log-entry-placeholder {
+  color: var(--text-3);
+  text-align: center;
+  padding: var(--s-6) var(--s-3);
+  font-size: 15px;
+}
+
+.log-empty-item {
+  list-style: none;
+}
+
+/* ---- INDICADORES GEOMETRICOS NO SEGMENTED ---- */
+
+.bujo-glyph {
+  display: inline-block;
+  flex: none;
+}
+
+.bujo-glyph--task {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+.bujo-glyph--event {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+}
+
+.bujo-glyph--note {
+  width: 10px;
+  height: 2px;
+  border-radius: 1px;
+  background-color: currentColor;
+}
+
+.bujo-dialog-form {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.bujo-dialog-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
