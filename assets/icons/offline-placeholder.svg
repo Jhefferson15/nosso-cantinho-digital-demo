@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" role="img" aria-label="Ilustração indisponível offline">
+  <rect width="240" height="160" rx="12" fill="#fdf6f0"/>
+  <rect x="16" y="16" width="208" height="128" rx="8" fill="#ffffff" stroke="#e5c3bc" stroke-width="2"/>
+  <path d="M56 112l38-42 30 32 22-24 38 34H56z" fill="#e5c3bc"/>
+  <circle cx="88" cy="56" r="10" fill="#c24141"/>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Nosso Cantinho Digital">
+  <rect width="512" height="512" rx="112" fill="#F6F1E9"/>
+  <rect x="20" y="20" width="472" height="472" rx="94" fill="none" stroke="#E4DBCB" stroke-width="6"/>
+  <g fill="none" stroke="#1E5B57" stroke-width="24" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M104 166a38 38 0 0 1 38-38h114v246H142a38 38 0 0 0-38 38V166z" fill="#FFFDF9"/>
+    <path d="M408 166a38 38 0 0 0-38-38H256v246h114a38 38 0 0 1 38 38V166z" fill="#FBF8F2"/>
+    <line x1="150" y1="204" x2="216" y2="204"/>
+    <line x1="150" y1="252" x2="212" y2="252"/>
+    <line x1="296" y1="204" x2="362" y2="204"/>
+    <line x1="296" y1="252" x2="352" y2="252"/>
+  </g>
+  <circle cx="388" cy="144" r="34" fill="#B04526"/>
+</svg>
