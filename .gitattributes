@@ -1,0 +1,45 @@
+# Normalizacao de finais de linha e classificacao de arquivos
+* text=auto eol=lf
+
+# Codigo-fonte, estilos, templates e configuracoes textuais
+*.js text eol=lf
+*.mjs text eol=lf
+*.cjs text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.md text eol=lf
+*.svg text eol=lf
+*.txt text eol=lf
+.editorconfig text eol=lf
+.gitattributes text eol=lf
+.gitignore text eol=lf
+CODEOWNERS text eol=lf
+LICENSE text eol=lf
+
+# Midia e ativos binarios
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.avif binary
+*.ico binary
+*.wav binary
+*.mp3 binary
+*.ogg binary
+*.woff binary
+*.woff2 binary
+
+# Artefatos gerados localmente
+coverage/** linguist-generated=true
+
+# Excluir metadados de desenvolvimento ao gerar arquivos de distribuicao via git archive
+.editorconfig export-ignore
+.gitattributes export-ignore
+.gitignore export-ignore
+.github/ export-ignore
+tests/ export-ignore
+coverage/ export-ignore

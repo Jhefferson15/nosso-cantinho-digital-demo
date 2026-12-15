@@ -1,0 +1,19 @@
+{
+  "name": "nosso-cantinho-digital-demo",
+  "version": "1.0.0",
+  "description": "Versao publica de demonstracao (portfolio) do Nosso Cantinho Digital: SPA/PWA em Vanilla JavaScript com Bullet Journal, planos, momentos e galeria.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "lint": "node scripts/lint.js",
+    "audit:deps": "node scripts/audit-dependencies.js",
+    "test": "node --test tests/*.test.js",
+    "test:coverage": "node scripts/coverage.js"
+  },
+  "license": "MIT",
+  "author": "Jhefferson",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

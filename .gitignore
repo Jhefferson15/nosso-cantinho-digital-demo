@@ -1,0 +1,40 @@
+# Dependencias e builds
+node_modules/
+dist/
+coverage/
+
+# Logs, ambiente e segredos
+*.log
+npm-debug.log*
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.npmrc
+
+# Temporarios, backups e artefatos de teste
+*.bak
+*.swp
+*~
+*.tmp
+*.orig
+*.zip
+*.tgz
+screenshots/
+playwright-report/
+test-results/
+tmp/
+
+# Sistema operacional, editor e agentes locais
+.DS_Store
+Desktop.ini
+Thumbs.db
+.vscode/
+.idea/
+.history/
+.gemini/
+.claude/
+.antigravity/
